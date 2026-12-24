@@ -305,7 +305,7 @@ const now=()=>Date.now()+S.skip;
 function left(){const ms=Math.max(0,S.wonAt+HOLD_H*3600e3-now());return{h:Math.floor(ms/3600e3),m:Math.floor(ms/6e4)%60,s:Math.floor(ms/1e3)%60,ms}}
 const claimFrac=h=>CLAIM_MAX*(1-Math.exp(-h/CLAIM_T));
 const RACE_T=Date.UTC(2027,2,14,15,0);const vt=t=>RACE_T+(t-S.wonAt);
-const dshort=t=>new Date(vt(t)).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+', '+new Date(vt(t)).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+const dshort=t=>new Date(vt(t)).toLocaleDateString('en-GB',{weekday:'short',month:'short',day:'numeric'})+', '+new Date(vt(t)).toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit'});
 
 function gallery(d,key){return `<div class="gwrap"><div class="gal" id="gal" tabindex="0" aria-label="Product images">
  <figure>${teeSVG({id:key+'f',side:'front',no:d.no,name:d.up,label:'Black T-shirt, front: '+d.up+' '+d.no+', race winner Bahrain 2027'})}</figure>
@@ -382,7 +382,7 @@ function renderFan(){
       <button class="btn" type="submit">Place order · ${usd(PRICE+ship)}</button></div>
     </form>`;
   } else {
-    const [ship,lo,hi]=SHIP[S.region],dd=n=>new Date(vt(S.orderAt)+n*864e5).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const [ship,lo,hi]=SHIP[S.region],dd=n=>new Date(vt(S.orderAt)+n*864e5).toLocaleDateString('en-GB',{month:'short',day:'numeric'});
     body=`<div class="done enter"><span class="tag"><span class="dot"></span>Order C1-${String(myPlace()).padStart(5,'0')}</span><h2>Thanks, ${esc(S.name.trim()||'there')}. Your order is confirmed.</h2><p>We'll email tracking to ${esc(S.email||'you')}. Estimated delivery ${dd(lo)}–${dd(hi)}.</p></div>
     <div class="item" style="border-top:1px solid var(--line);margin-top:12px">${thumb(d,1)}<div><p>Bahrain 2027 race winner tee</p><p>${esc(d.last)} ${d.no} · ${S.size}</p></div><span class="num">${usd(PRICE)}</span></div>
     <div class="sum" style="padding-top:8px;padding-bottom:12px;border-bottom:1px solid var(--line)"><div class="r"><span>Shipping to ${esc(S.region)}</span><span class="num">${usd(ship)}</span></div><div class="r t"><span>Paid</span><span class="num">${usd(PRICE+ship)}</span></div><p class="note">Concept checkout: $0.00 was charged.</p></div>
