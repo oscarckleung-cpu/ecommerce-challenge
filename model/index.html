@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Impact model | E-commerce challenge tools by Oscar Leung</title>
-<meta name="description" content="An illustrative first-year business case for five e-commerce initiatives. Every input is visible and adjustable.">
+<meta name="description" content="An illustrative full-year business case for five e-commerce initiatives. Every input is visible and adjustable.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
@@ -292,10 +292,10 @@ main p.src{align-self:center}
 
 <main class="wrap" id="main">
 <nav class="crumb" aria-label="Breadcrumb"><a href="../">Tools</a> / <span aria-current="page">Impact model</span></nav>
-<h1>Base case: about $459,000 of added sales and $174,000 of contribution in year one</h1>
+<h1>Base case: about $459,000 of added sales and $174,000 of contribution in a full year</h1>
 <p class="lede">An illustrative estimate. Every volume and margin on this page is my assumption, not a team figure. Change any input and the totals update.</p>
-<p class="lede2">The model covers five initiatives in their first year, in US dollars. Four inputs are counts and prices from the <a href="../stock/">stock tracker</a> snapshot of the public stores on 23 December 2026, and they are tagged Store snapshot. Every other input is tagged Assumption.</p>
-<noscript><p>This page needs JavaScript to recalculate. The base case is about $459,000 of added sales and $174,000 of contribution in year one, and the full model is in the <a href="../files/initiative-model.xlsx">workbook (Excel)</a>.</p></noscript>
+<p class="lede2">The model covers one full year with all five initiatives running, in US dollars, so the first year would come in lower. Four inputs are counts and prices from the <a href="../stock/">stock tracker</a> snapshot of the public stores on 23 December 2026, and they are tagged Store snapshot. Every other input is tagged Assumption.</p>
+<noscript><p>This page needs JavaScript to recalculate. The base case is about $459,000 of added sales and $174,000 of contribution in a full year, and the full model is in the <a href="../files/initiative-model.xlsx">workbook (Excel)</a>.</p></noscript>
 
 <div class="bar" id="bar" role="region" aria-label="Scenario and totals">
 <div class="scen">
@@ -315,7 +315,7 @@ main p.src{align-self:center}
 
 <section class="blk" id="by-initiative" aria-labelledby="h-ch">
 <h2 id="h-ch">Contribution by initiative</h2>
-<p class="sub">Year one, before set-up cost. Each bar is the contribution with the inputs as they are now. The thin line behind it runs from every input at low to every input at high.</p>
+<p class="sub">A full year, before set-up cost. Each bar is the contribution with the inputs as they are now. The thin line behind it runs from every input at low to every input at high.</p>
 <div class="cgrid">
 <figure class="ch">
 <div id="chart"></div>
@@ -326,7 +326,7 @@ main p.src{align-self:center}
 </ul>
 </figure>
 <table class="sumt" id="sumt" role="table">
-<caption class="vh">Added sales and contribution by initiative, year one, US dollars</caption>
+<caption class="vh">Added sales and contribution by initiative, a full year, US dollars</caption>
 <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Initiative</th><th scope="col" role="columnheader">Added sales</th><th scope="col" role="columnheader">Contribution</th><th scope="col" role="columnheader">Contribution, low case</th><th scope="col" role="columnheader">Contribution, high case</th></tr></thead>
 <tbody id="sumb" role="rowgroup"></tbody>
 <tfoot role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Total</th><td role="cell" id="sR" data-l="Added sales"></td><td role="cell" id="sC" data-l="Contribution"></td><td role="cell" id="sL" data-l="Contribution, low case"></td><td role="cell" id="sH" data-l="Contribution, high case"></td></tr></tfoot>
@@ -420,7 +420,7 @@ main p.src{align-self:center}
 <ul>
 <li>Set-up cost and team time for any of the five, because I cannot see them.</li>
 <li>Overlap between initiatives. The total is a straight sum of the five.</li>
-<li>Anything after the first year.</li>
+<li>The slower start while the five are set up, and anything after one full year.</li>
 <li>Any running cost that is not listed under what is included.</li>
 </ul>
 </div>
@@ -489,7 +489,7 @@ const INPUTS=[
 ];
 // All inputs at one case: 'lo', 'base' or 'hi'.
 function preset(k){const v={};INPUTS.forEach(d=>{v[d.id]=d[k]});return v}
-// The five initiatives. r is added sales, c is contribution, in US dollars for year one.
+// The five initiatives. r is added sales, c is contribution, in US dollars for a full year.
 function calc(v){
 const gm=v.gm/100;
 const r1=v.s1*v.u1*v.p1, c1=v.s1*v.u1*(v.p1*gm-v.x1), b1=v.p1*gm;
@@ -709,8 +709,8 @@ const X0=1, X1=W-1, X=x=>Math.round(X0+(x-d0)/(d1-d0)*(X1-X0));
 const step=nice((d1-d0)/Math.max(2,Math.floor(W/120)));
 const ticks=[];
 for(let t=Math.ceil(d0/step)*step;t<=d1+step*1e-9;t+=step)ticks.push(Math.abs(t)<step*1e-9?0:t);
-const desc='Contribution in year one with the inputs as they are now. '+INI.map((I,i)=>`${I.n} ${I.t}: ${usd0(val[i])}, between ${usd0(lo[i])} with every input at low and ${usd0(hi[i])} with every input at high.`).join(' ');
-let s=`<title id="cht">Contribution by initiative in year one, US dollars</title><desc id="chd">${desc}</desc>`;
+const desc='Contribution in a full year with the inputs as they are now. '+INI.map((I,i)=>`${I.n} ${I.t}: ${usd0(val[i])}, between ${usd0(lo[i])} with every input at low and ${usd0(hi[i])} with every input at high.`).join(' ');
+let s=`<title id="cht">Contribution by initiative in a full year, US dollars</title><desc id="chd">${desc}</desc>`;
 INI.forEach((I,i)=>{
 const y=i*ROW, top=y+BY0, cy=top+BH/2, v=val[i], z=X(0), xv=X(v);
 const a=Math.min(lo[i],hi[i]), b=Math.max(lo[i],hi[i]);
