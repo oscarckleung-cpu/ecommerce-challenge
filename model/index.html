@@ -294,7 +294,7 @@ main p.src{align-self:center}
 <nav class="crumb" aria-label="Breadcrumb"><a href="../">Tools</a> / <span aria-current="page">Impact model</span></nav>
 <h1>Base case: about $459,000 of added sales and $174,000 of contribution in a full year</h1>
 <p class="lede">An illustrative estimate. Every volume and margin on this page is my assumption, not a team figure. Change any input and the totals update.</p>
-<p class="lede2">The model covers one full year with all five initiatives running, in US dollars, so the first year would come in lower. Four inputs are counts and prices from the <a href="../stock/">stock tracker</a> snapshot of the public stores on 23 December 2026, and they are tagged Store snapshot. Every other input is tagged Assumption.</p>
+<p class="lede2">The model covers one full year, in US dollars, with all five initiatives running, so the first year would come in lower. Four inputs are counts and prices from the <a href="../stock/">stock tracker</a> snapshot of the public stores on 23 December 2026, and they are tagged Store snapshot. Every other input is tagged Assumption.</p>
 <noscript><p>This page needs JavaScript to recalculate. The base case is about $459,000 of added sales and $174,000 of contribution in a full year, and the full model is in the <a href="../files/initiative-model.xlsx">workbook (Excel)</a>.</p></noscript>
 
 <div class="bar" id="bar" role="region" aria-label="Scenario and totals">
@@ -437,7 +437,7 @@ main p.src{align-self:center}
 <ul>
 <li>Illustrative. Every volume and margin is my assumption and should be replaced with the store's own figures.</li>
 <li>The four Store snapshot inputs are from one day, 23 December 2026.</li>
-<li>US dollars at US list prices.</li>
+<li>US dollars. The snapshot prices are what the US store charged that day, marked-down prices included.</li>
 <li>Figures are rounded for display, so parts can differ from a total by a dollar.</li>
 </ul>
 </div>
@@ -461,7 +461,7 @@ main p.src{align-self:center}
 const MINE='My assumption.';
 const STOCK='<a href="../stock/">Stock tracker</a>, <span class="nw">23 Dec 2026</span>.';
 const INPUTS=[
-{id:'gm',g:0,k:'pct',lo:45,base:50,hi:55,min:30,max:70,step:1,tag:'a',label:'Gross margin on a full-price item',note:MINE},
+{id:'gm',g:0,k:'pct',lo:45,base:50,hi:55,min:30,max:70,step:1,tag:'a',label:'Gross margin, as a share of price',note:MINE},
 {id:'s1',g:1,k:'n',u:'sizes',lo:198,base:198,hi:198,min:0,max:400,step:1,tag:'s',label:'Sizes sold out in the US, in stock in the UK',note:STOCK},
 {id:'p1',g:1,k:'usd',lo:95.66,base:95.66,hi:95.66,min:45.66,max:145.66,step:1,tag:'s',label:'Average US price of those sizes',note:STOCK},
 {id:'u1',g:1,k:'n',u:'orders',lo:4,base:10,hi:20,min:0,max:30,step:1,tag:'a',label:'US orders per size in a year',note:MINE},
