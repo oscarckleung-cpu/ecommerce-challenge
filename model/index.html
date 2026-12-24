@@ -292,10 +292,10 @@ main p.src{align-self:center}
 
 <main class="wrap" id="main">
 <nav class="crumb" aria-label="Breadcrumb"><a href="../">Tools</a> / <span aria-current="page">Impact model</span></nav>
-<h1>Base case: about $459,000 of added sales and $174,000 of contribution in a full year</h1>
+<h1>Base case: about $372,000 of added sales and $141,000 of contribution in a full year</h1>
 <p class="lede">An illustrative estimate. Every volume and margin on this page is my assumption, not a team figure. Change any input and the totals update.</p>
-<p class="lede2">The model covers one full year, in US dollars, with all five initiatives running, so the first year would come in lower. Four inputs are counts and prices from the <a href="../stock/">stock tracker</a> snapshot of the public stores on 23 December 2026, and they are tagged Store snapshot. Every other input is tagged Assumption.</p>
-<noscript><p>This page needs JavaScript to recalculate. The base case is about $459,000 of added sales and $174,000 of contribution in a full year, and the full model is in the <a href="../files/initiative-model.xlsx">workbook (Excel)</a>.</p></noscript>
+<p class="lede2">The model covers one full year, in US dollars, with all five initiatives running, so the first year would come in lower. Four inputs are counts and prices from the <a href="../stock/">stock tracker</a> snapshot of the public stores on 23 December 2026, and they are tagged Store snapshot. The two prices are the typical (median) price of those sizes, because a few pieces at $200 or more lift the average. Every other input is tagged Assumption.</p>
+<noscript><p>This page needs JavaScript to recalculate. The base case is about $372,000 of added sales and $141,000 of contribution in a full year, and the full model is in the <a href="../files/initiative-model.xlsx">workbook (Excel)</a>.</p></noscript>
 
 <div class="bar" id="bar" role="region" aria-label="Scenario and totals">
 <div class="scen">
@@ -306,8 +306,8 @@ main p.src{align-self:center}
 <button type="button" id="reset">Reset to base</button>
 </div>
 <dl class="tot" id="tot">
-<div><dt>Added sales</dt><dd id="tR">$458,847</dd></div>
-<div><dt>Contribution</dt><dd id="tC">$173,866</dd></div>
+<div><dt>Added sales</dt><dd id="tR">$371,592</dd></div>
+<div><dt>Contribution</dt><dd id="tC">$140,813</dd></div>
 <div><dt>Inputs</dt><dd id="tS">Base case</dd></div>
 </dl>
 </div>
@@ -354,7 +354,7 @@ main p.src{align-self:center}
 
 <section class="blk" id="us-cost" aria-labelledby="h-us">
 <h2 id="h-us">Why initiative 1 moves stock in bulk</h2>
-<p class="sub">What it costs to get one average item from UK stock to a US customer, sent two ways. This is my estimate. The starting inputs describe the average of the 198 sizes in initiative 1: $95.66 and 0.328&nbsp;kg.</p>
+<p class="sub">What it costs to get one typical item from UK stock to a US customer, sent two ways. This is my estimate. The starting inputs describe the typical (median) item among the 198 sizes in initiative 1: $75.00 and 0.258&nbsp;kg.</p>
 <div class="cgrid c2">
 <div>
 <figure>
@@ -370,7 +370,7 @@ main p.src{align-self:center}
 </div>
 <div>
 <table id="ctab">
-<caption class="vh">Cost of getting one average item to a US customer, low and high estimate, US dollars</caption>
+<caption class="vh">Cost of getting one typical item to a US customer, low and high estimate, US dollars</caption>
 <thead><tr><th scope="col">Per item</th><th scope="col">Low</th><th scope="col">High</th></tr></thead>
 <tbody id="ctb"></tbody>
 </table>
@@ -438,6 +438,7 @@ main p.src{align-self:center}
 <li>Illustrative. Every volume and margin is my assumption and should be replaced with the store's own figures.</li>
 <li>The four Store snapshot inputs are from one day, 23 December 2026.</li>
 <li>US dollars. The snapshot prices are what the US store charged that day, marked-down prices included.</li>
+<li>The two prices are medians. The averages are $95.66 and $123.68, because 15 of the 198 sizes and 48 of the 433 cost $200 or more.</li>
 <li>Figures are rounded for display, so parts can differ from a total by a dollar.</li>
 </ul>
 </div>
@@ -463,11 +464,11 @@ const STOCK='<a href="../stock/">Stock tracker</a>, <span class="nw">23 Dec 2026
 const INPUTS=[
 {id:'gm',g:0,k:'pct',lo:45,base:50,hi:55,min:30,max:70,step:1,tag:'a',label:'Gross margin, as a share of price',note:MINE},
 {id:'s1',g:1,k:'n',u:'sizes',lo:198,base:198,hi:198,min:0,max:400,step:1,tag:'s',label:'Sizes sold out in the US, in stock in the UK',note:STOCK},
-{id:'p1',g:1,k:'usd',lo:95.66,base:95.66,hi:95.66,min:45.66,max:145.66,step:1,tag:'s',label:'Average US price of those sizes',note:STOCK},
+{id:'p1',g:1,k:'usd',lo:75,base:75,hi:75,min:25,max:125,step:1,tag:'s',label:'Typical (median) US price of those sizes',note:STOCK+' The median, because 15 of the 198 sizes cost $200 or more and lift the average to $95.66.'},
 {id:'u1',g:1,k:'n',u:'orders',lo:4,base:10,hi:20,min:0,max:30,step:1,tag:'a',label:'US orders per size in a year',note:MINE},
-{id:'x1',g:1,k:'usd',lo:26,base:19,hi:12,min:0,max:60,step:.5,tag:'a',label:'Extra duty, freight and handling per item',note:'My estimate for a weekly bulk transfer: $12 to $26 an item, with the base at the midpoint. The low case uses the higher cost. See <a href="#us-cost">the US cost section</a>.'},
+{id:'x1',g:1,k:'usd',lo:22,base:16,hi:10,min:0,max:60,step:.5,tag:'a',label:'Extra duty, freight and handling per item',note:'My estimate for a weekly bulk transfer: $10 to $22 an item, with the base at the midpoint. The low case uses the higher cost. See <a href="#us-cost">the US cost section</a>.'},
 {id:'s2',g:2,k:'n',u:'sizes',lo:433,base:433,hi:433,min:0,max:800,step:1,tag:'s',label:'Sizes sold out in both stores',note:STOCK},
-{id:'p2',g:2,k:'usd',lo:123.68,base:123.68,hi:123.68,min:73.68,max:173.68,step:1,tag:'s',label:'Average US price of those sizes',note:STOCK},
+{id:'p2',g:2,k:'usd',lo:88,base:88,hi:88,min:38,max:138,step:1,tag:'s',label:'Typical (median) US price of those sizes',note:STOCK+' The median, because 48 of the 433 sizes cost $200 or more and lift the average to $123.68.'},
 {id:'h2',g:2,k:'pct',lo:10,base:20,hi:30,min:0,max:50,step:1,tag:'a',label:'Share worth buying deeper',note:MINE},
 {id:'u2',g:2,k:'n',u:'units',lo:10,base:15,hi:20,min:0,max:40,step:1,tag:'a',label:'Extra units sold per size',note:MINE},
 {id:'l2',g:2,k:'pct',lo:30,base:20,hi:10,min:0,max:60,step:1,tag:'a',label:'Extra units left over and written off',note:'My assumption, as a share of the extra units sold. The low case writes off more.'},
@@ -513,11 +514,11 @@ return {id:d.id,g:d.g,k:d.k,label:d.label,vlo:d.lo,vhi:d.hi,lo:lo,hi:hi,base:bas
 }
 // US cost of one item sent from UK stock. Inputs with a low and a high estimate have two values.
 const COST=[
-{id:'price',k:'usd',v:95.66,min:1,max:500,label:'Average US price of the item',note:STOCK+' The average of the 198 sizes in initiative 1.'},
+{id:'price',k:'usd',v:75,min:1,max:500,label:'Typical US price of the item',note:STOCK+' The median of the 198 sizes in initiative 1. The average is $95.66.'},
 {id:'gmc',k:'pct',v:50,min:1,max:90,label:'Gross margin',note:'My assumption, the same as the base case above.'},
 {id:'duty',k:'pct1',lo:26.5,hi:44.5,min:0,max:100,label:'US duty rate',note:'Low: cotton T-shirt from Bangladesh, 16.5% + 10%. High: man-made fibre T-shirt from Vietnam, 32% + 12.5% (US tariff schedule; Falmoran, 15 Oct 2026).'},
 {id:'share',k:'pct',lo:35,hi:50,min:0,max:100,label:'Stock value used for duty in bulk, as a share of the US price',note:MINE},
-{id:'freight',k:'usd',lo:3,hi:5,min:0,max:50,label:'Air freight and handling in bulk, per item',note:'Average weight of 0.328&nbsp;kg (store product data, 23 Dec 2026) at $7 to $14 a kg, rounded up for handling. These are the USA to UK air rates AVIO publishes (Dec 2026), used as a guide for the UK to USA lane.'},
+{id:'freight',k:'usd',lo:3,hi:5,min:0,max:50,label:'Air freight and handling in bulk, per item',note:'Typical weight of 0.258&nbsp;kg (store product data, 23 Dec 2026) at $7 to $14 a kg is about $2 to $4, plus about $1 an item for handling, which is my assumption. These are the USA to UK air rates AVIO publishes (Dec 2026), used as a guide for the UK to USA lane.'},
 {id:'post',k:'gbp',lo:12.17,hi:14.25,min:0,max:50,label:'Postage for a single parcel',note:'Royal Mail online price, small parcel up to 250&nbsp;g and 500&nbsp;g, 2026.'},
 {id:'fee',k:'gbp',v:.5,min:0,max:10,label:'Handling fee for prepaid duty',note:'Royal Mail, per parcel.'},
 {id:'fx',k:'fx',v:1.277,min:.5,max:3,label:'Exchange rate, US dollars for one pound',note:'Wise, 24 Dec 2026.'}
@@ -569,14 +570,14 @@ const RANGE={lo:calc(preset('lo')),hi:calc(preset('hi'))};
 const INI=[
 {n:1,t:'Share stock between stores',logic:'US orders for sizes that are sold out in the US but in stock in the UK are filled from UK stock, so each one is an added sale, less the extra duty, freight and handling.',
 calc:[
-{k:'Added sales',main:1,w:`sizes ${TIMES} US orders per size ${TIMES} average US price`,x:v=>`${N(v.s1)} ${TIMES} ${N(v.u1)} ${TIMES} ${D(v.p1)}`,val:(v,m)=>usd0(m.r[0]),neg:(v,m)=>m.r[0]},
-{k:'Contribution',main:1,w:`sizes ${TIMES} US orders per size ${TIMES} (average US price ${TIMES} gross margin ${MINUS} extra cost per item)`,x:v=>`${N(v.s1)} ${TIMES} ${N(v.u1)} ${TIMES} (${D(v.p1)} ${TIMES} ${P(v.gm)} ${MINUS} ${D(v.x1)})`,val:(v,m)=>usd0(m.c[0]),neg:(v,m)=>m.c[0]},
-{k:'Break-even extra cost per item',w:`average US price ${TIMES} gross margin`,x:v=>`${D(v.p1)} ${TIMES} ${P(v.gm)}`,val:(v,m)=>usd2(m.b1),neg:(v,m)=>m.b1,
+{k:'Added sales',main:1,w:`sizes ${TIMES} US orders per size ${TIMES} typical US price`,x:v=>`${N(v.s1)} ${TIMES} ${N(v.u1)} ${TIMES} ${D(v.p1)}`,val:(v,m)=>usd0(m.r[0]),neg:(v,m)=>m.r[0]},
+{k:'Contribution',main:1,w:`sizes ${TIMES} US orders per size ${TIMES} (typical US price ${TIMES} gross margin ${MINUS} extra cost per item)`,x:v=>`${N(v.s1)} ${TIMES} ${N(v.u1)} ${TIMES} (${D(v.p1)} ${TIMES} ${P(v.gm)} ${MINUS} ${D(v.x1)})`,val:(v,m)=>usd0(m.c[0]),neg:(v,m)=>m.c[0]},
+{k:'Break-even extra cost per item',w:`typical US price ${TIMES} gross margin`,x:v=>`${D(v.p1)} ${TIMES} ${P(v.gm)}`,val:(v,m)=>usd2(m.b1),neg:(v,m)=>m.b1,
 y:(v,m)=>{const k=roundTo(m.b1-v.x1,2);return `At ${D(v.x1)} of extra cost, each item ${k>0?'keeps '+D(k):k<0?'loses '+D(-k):'breaks even'}.`}}
 ]},
 {n:2,t:'Spot size demand early',logic:'Spotting demand by size early lets the store buy deeper on a share of the sizes that sell out in both stores, so each of those sizes sells extra units, less the cost of any extra units left over.',
 calc:[
-{k:'Added sales',main:1,w:`sizes sold out in both stores ${TIMES} share worth buying deeper ${TIMES} extra units sold per size ${TIMES} average US price`,x:v=>`${N(v.s2)} ${TIMES} ${P(v.h2)} ${TIMES} ${N(v.u2)} ${TIMES} ${D(v.p2)}`,val:(v,m)=>usd0(m.r[1]),neg:(v,m)=>m.r[1]},
+{k:'Added sales',main:1,w:`sizes sold out in both stores ${TIMES} share worth buying deeper ${TIMES} extra units sold per size ${TIMES} typical US price`,x:v=>`${N(v.s2)} ${TIMES} ${P(v.h2)} ${TIMES} ${N(v.u2)} ${TIMES} ${D(v.p2)}`,val:(v,m)=>usd0(m.r[1]),neg:(v,m)=>m.r[1]},
 {k:'Cost of extra units left over',w:`added sales ${TIMES} (1 ${MINUS} gross margin) ${TIMES} extra units left over and written off`,x:(v,m)=>`${usd0(m.r[1])} ${TIMES} (1 ${MINUS} ${P(v.gm)}) ${TIMES} ${P(v.l2)}`,val:(v,m)=>usd0(m.left2),neg:()=>0},
 {k:'Contribution',main:1,w:`added sales ${TIMES} gross margin ${MINUS} cost of extra units left over`,x:(v,m)=>`${usd0(m.r[1])} ${TIMES} ${P(v.gm)} ${MINUS} ${usd0(m.left2)}`,val:(v,m)=>usd0(m.c[1]),neg:(v,m)=>m.c[1]}
 ]},
@@ -817,7 +818,7 @@ h+='</div>';
 const cc=$('cc');
 cc.innerHTML=h;
 cc.setAttribute('role','img');
-cc.setAttribute('aria-label',`Cost per average item. Single parcel per order: ${usd2(Math.min(...r.one))} to ${usd2(Math.max(...r.one))}. Weekly bulk transfer: ${usd2(Math.min(...r.bulk))} to ${usd2(Math.max(...r.bulk))}. Margin before extra cost: ${usd2(m)} at ${P(kstate.gmc)}.`);
+cc.setAttribute('aria-label',`Cost per typical item. Single parcel per order: ${usd2(Math.min(...r.one))} to ${usd2(Math.max(...r.one))}. Weekly bulk transfer: ${usd2(Math.min(...r.bulk))} to ${usd2(Math.max(...r.bulk))}. Margin before extra cost: ${usd2(m)} at ${P(kstate.gmc)}.`);
 $('keyover').hidden=!over;
 const tr=(name,x,cls)=>`<tr${cls?' class="sumrow"':''}><th scope="row">${name}</th><td>${usd2(x[0])}</td><td>${usd2(x[1])}</td></tr>`;
 $('ctb').innerHTML=tr('Single parcel: US duty',r.oneDuty)+tr('Single parcel: postage and fee',r.onePost)+tr('Single parcel: total',r.one,1)
