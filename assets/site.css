@@ -1,0 +1,40 @@
+/* Shared frame for every page of this site: top navigation, notice strip and footer.
+   Load it after a page's own styles. Colours follow the visitor's light or dark setting. */
+:root{--s-bg:#fff;--s-sub:#f3f3f3;--s-ink:#0a0a0a;--s-soft:#6b6b6b;--s-line:#e3e3e3;--s-silver:#c3c8cf;--s-teal:#0e9e92}
+@supports (color:light-dark(#000,#fff)){
+:root{--s-bg:light-dark(#fff,#0b0b0b);--s-sub:light-dark(#f3f3f3,#161616);--s-ink:light-dark(#0a0a0a,#f2f2f2);--s-soft:light-dark(#6b6b6b,#9a9a9a);--s-line:light-dark(#e3e3e3,#2a2a2a);--s-silver:light-dark(#c3c8cf,#5d636b);--s-teal:light-dark(#0e9e92,#25d0bf)}
+}
+.sitenav,.sitenote,.sitefoot{box-sizing:border-box}
+.sitenav *,.sitenote *,.sitefoot *{box-sizing:border-box}
+.sitenav[data-theme=dark],.sitenote[data-theme=dark],.sitefoot[data-theme=dark]{color-scheme:dark}
+.sitenav[data-theme=light],.sitenote[data-theme=light],.sitefoot[data-theme=light]{color-scheme:light}
+.sitenav{margin:0;background:var(--s-bg);color:var(--s-ink);border-bottom:1px solid var(--s-line);padding:0 max(4vw,16px);font:14px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-align:left;letter-spacing:0}
+.sitenav .in{max-width:1280px;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;min-height:56px}
+.sitenav a{color:var(--s-ink);text-decoration:none;border-bottom:2px solid transparent;padding:17px 0 15px;white-space:nowrap;font-weight:400}
+.sitenav a:hover{border-bottom-color:var(--s-silver)}
+.sitenav a[aria-current]{border-bottom-color:var(--s-ink);font-weight:600}
+.sitenav a:focus-visible{outline:2px solid var(--s-teal);outline-offset:2px}
+.sitenav a.brand{font:700 15px/1.5 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:.04em;margin-right:auto;text-transform:uppercase}
+.sitenav a.brand:hover{border-bottom-color:transparent}
+.sitenav a.brand small{font:400 13px/1.5 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--s-soft);margin-left:8px;text-transform:none}
+.sitenav .links{display:flex;align-items:center;gap:0 24px;margin:0;padding:0;list-style:none}
+/* pages that reset min-width on every element would let the links shrink until their labels overlap */
+.sitenav,.sitenav *{min-width:auto}
+.sitenav .links a{flex:none}
+@media(max-width:860px){
+.sitenav .in{gap:0}
+.sitenav a.brand{flex:0 0 100%;padding:12px 0 0}
+.sitenav .links{flex:0 0 100%;flex-wrap:wrap;gap:0 20px}
+.sitenav .links a{padding:10px 0 8px}
+}
+@media(max-width:420px){
+.sitenav a.brand{white-space:normal}
+.sitenav a.brand small{display:block;margin-left:0}
+}
+.sitenote{margin:0;padding:8px max(4vw,16px);background:var(--s-sub);border-bottom:1px solid var(--s-line);font:13px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--s-soft);text-align:left}
+.sitenote span{display:block;max-width:1280px;margin:0 auto}
+.sitefoot{margin:48px 0 0;border-top:1px solid var(--s-line);background:var(--s-sub);color:var(--s-soft);font:13px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:20px max(4vw,16px);text-align:left}
+.sitefoot .in{max-width:1280px;margin:0 auto}
+.sitefoot p{margin:0 0 6px;max-width:90ch}
+.sitefoot p:last-child{margin:0}
+.sitefoot a{color:inherit;text-underline-offset:3px}

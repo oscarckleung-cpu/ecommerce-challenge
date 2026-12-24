@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demand forecast | E-commerce challenge tools by Oscar Leung</title>
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0b0b);--quiet:light-dark(#f3f3f3,#161616);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#6b6b6b,#9a9a9a);
+--rule:light-dark(#e3e3e3,#2a2a2a);--silver:light-dark(#c3c8cf,#5d636b);--teal:light-dark(#0e9e92,#25d0bf);--red:light-dark(#c8102e,#ff5a6e);
+--btn:light-dark(#0a0a0a,#f2f2f2);--btnt:light-dark(#ffffff,#0a0a0a);--ease:cubic-bezier(.16,1,.3,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;font-feature-settings:"tnum" 1,"cv11" 1}
+::selection{background:var(--ink);color:var(--bg)}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;letter-spacing:-.015em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,3.2vw,36px)}
+h2{font-size:20px}
+h3{font-size:16px}
+p{margin:0 0 10px;max-width:72ch}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.demos{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--rule);padding:0 max(4vw,16px);font-size:14px}
+.demos .wrap{max-width:1280px;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:56px}
+.demos .brand{font:700 15px "Inter Tight",sans-serif;letter-spacing:.04em;margin-right:auto}
+.demos .brand small{font:400 13px Inter,sans-serif;letter-spacing:0;color:var(--soft);margin-left:8px}
+.demos a{color:var(--ink);text-decoration:none;padding:17px 0 15px;border-bottom:2px solid transparent}
+.demos a:hover{border-bottom-color:var(--silver)}.demos a[aria-current]{border-bottom-color:var(--ink);font-weight:600}
+.unoff{background:var(--quiet);color:var(--soft);font-size:13px;padding:7px max(4vw,16px);border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);background:var(--quiet);color:var(--soft);font-size:13px;padding:20px max(4vw,16px);margin-top:48px}
+.crumb{font-size:13px;color:var(--soft);padding-top:20px}
+.crumb span{color:var(--ink)}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;padding:8px 0 20px}
+.top h1{margin-right:auto}
+.top .acts{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:4px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:background-color .15s,color .15s,transform .15s var(--ease)}
+button:hover{background:var(--quiet)}
+button:active{transform:scale(.98)}
+button.pri{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+button.pri:hover{background:light-dark(#2a2a2a,#d9d9d9)}
+button svg{width:12px;height:12px;fill:currentColor}
+/* product row */
+.prod{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);padding:0 0 28px;border-bottom:1px solid var(--rule)}
+@media(max-width:820px){.prod{grid-template-columns:minmax(0,1fr)}}
+.gal{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
+.gal .thumbs{display:grid;gap:8px;align-content:start}
+.gal .thumbs button{padding:0;min-height:0;border:1px solid transparent;background:#f3f3f3;aspect-ratio:4/5;border-radius:0}
+.gal .thumbs button[aria-pressed=true]{border-color:var(--ink)}
+.gal .thumbs svg{width:100%;height:100%;fill:initial}
+.gal .main{background:#f3f3f3;aspect-ratio:4/5;position:relative;overflow:hidden}
+.gal .main svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .18s ease-out}
+.gal .main svg.off{opacity:0}
+.gal .tag{position:absolute;left:12px;top:12px;font-size:12px;background:var(--bg);padding:3px 7px;border:1px solid var(--rule)}
+.info .name{font:600 22px/1.2 "Inter Tight",sans-serif;margin:2px 0 4px}
+.info .meta{color:var(--soft);font-size:14px;margin-bottom:18px}
+.answer{font-size:17px;line-height:1.5;margin:0 0 18px;max-width:60ch}
+.answer b{font-weight:600}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0}
+.sum div{padding:12px 14px 12px 0;border-right:1px solid var(--rule);margin-right:14px}
+.sum div:last-child{border-right:0;margin-right:0}
+.sum dt{font-size:13px;color:var(--soft)}
+.sum dd{margin:2px 0 0;font:600 20px/1.2 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.sum dd.red{color:var(--red)}
+@media(max-width:600px){.sum div{border-right:0;margin-right:0;border-bottom:1px solid var(--rule)}.sum{border-bottom:0}}
+.note{font-size:13px;color:var(--soft);margin-top:8px}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:14px 18px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:end}
+.filters label,.f{display:grid;gap:6px;font-size:13px;color:var(--soft)}
+select,input{font:15px Inter,system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:4px;border:1px solid transparent;background:var(--quiet);color:var(--ink);text-transform:none;letter-spacing:0}
+select:hover,input:hover{border-color:var(--rule)}
+select:focus-visible,input:focus-visible{background:var(--bg)}
+input[type=number]{width:96px}
+.seg{display:flex;background:var(--quiet);border-radius:4px;padding:3px;gap:2px}
+.seg button{border:0;border-radius:3px;min-height:38px;padding:0 14px;font-weight:500;background:transparent}
+.seg button:hover{background:light-dark(#e8e8e8,#222)}
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+details.more{font-size:14px}
+details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+details.more .adv{display:flex;flex-wrap:wrap;gap:14px 18px;padding:6px 0 4px}
+/* season */
+.season{padding:24px 0 8px}
+.shead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:12px}
+.shead h2{margin-right:auto}
+.cap{font-size:14px;color:var(--soft);min-height:1.5em}
+.cap b{color:var(--ink);font-weight:600}
+.live{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:2px;opacity:0}
+.playing .live{opacity:1;animation:pulse 1.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--teal) 60%,transparent)}100%{box-shadow:0 0 0 7px transparent}}
+.grid{overflow:hidden;display:grid;grid-template-columns:92px repeat(12,minmax(0,1fr)) 128px;border-top:1px solid var(--ink)}
+.grid>div{border-bottom:1px solid var(--rule);padding:6px 4px;position:relative}
+.grid .lab{padding-left:0;font-size:13px;display:flex;flex-direction:column;justify-content:center}
+.grid .lab b{font:600 16px "Inter Tight",sans-serif}
+.grid .lab span{color:var(--soft);font-size:12px}
+.grid .end{font-size:13px;display:flex;align-items:center;justify-content:flex-end;text-align:right;line-height:1.3;padding-right:0}
+.grid .end.red{color:var(--red)}
+.wk{cursor:pointer;text-align:center;font-size:12px;line-height:1.3;color:var(--soft);background:none;border-left:1px solid transparent}
+.wk:hover{background:var(--quiet)}
+.wk .c{display:block;font:600 13px "Inter Tight",sans-serif;color:var(--ink)}
+.wk .r{display:block;color:var(--ink)}
+.wk .r.win{font-weight:600}
+.col.now{background:var(--quiet)}
+.wk.now{box-shadow:inset 0 2px 0 var(--ink)}
+.dem{height:56px}
+.dem i{position:absolute;left:50%;width:10px;margin-left:-5px;bottom:6px;height:calc(100% - 20px);transform-origin:bottom;transform:scaleY(var(--h));transition:transform .45s var(--ease),background-color .2s;background:var(--silver);border-radius:2px 2px 0 0}
+.dem.win i{background:light-dark(#7d838b,#b4b9c0)}
+.dem .v{position:absolute;left:0;right:0;top:0;font-size:11px;text-align:center;color:var(--soft);opacity:0;transition:opacity .2s}
+.dem.now .v{opacity:1;color:var(--ink)}
+.run{grid-column:2 / span 12;height:74px;padding:0!important}
+.run svg{position:absolute;inset:18px 0 6px 0;width:100%;height:calc(100% - 24px);overflow:visible;clip-path:inset(-20px var(--cut) -4px 0);transition:clip-path .7s linear}
+.run .ar{fill:color-mix(in srgb,var(--ink) 9%,transparent)}
+.run .ln{fill:none;stroke:var(--ink);stroke-width:1.75;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.run .z{stroke:var(--red);stroke-width:3;vector-effect:non-scaling-stroke}
+.run .bl{stroke:var(--rule);stroke-width:1;vector-effect:non-scaling-stroke}
+.run .q{position:absolute;top:1px;transform:translateX(-50%);font-size:11px;font-weight:600;color:var(--teal);white-space:nowrap;transition:opacity .2s}
+.run .q::after{content:"";position:absolute;left:50%;top:15px;width:1px;height:52px;background:var(--teal);opacity:.55}
+.run .q.hide{opacity:0}
+.run .ph{position:absolute;top:8px;bottom:0;width:1px;background:var(--ink);opacity:.35;transition:left .7s linear}
+.run .ph.off{opacity:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--soft);padding:10px 0 0}
+.legend em{font-style:normal}
+.legend span::before{content:"";display:inline-block;width:12px;height:10px;margin-right:6px;vertical-align:-2px;background:var(--ink)}
+.legend .lg2::before{background:var(--silver)}
+.legend .lg5::before{background:light-dark(#7d838b,#b4b9c0)}
+.legend .lg3::before{width:1px;height:12px;background:var(--teal)}
+.legend .lg1::before{height:2px;vertical-align:3px}
+.legend .lg4::before{height:3px;vertical-align:3px;background:var(--red)}
+@media(max-width:760px){.grid{grid-template-columns:50px repeat(12,minmax(0,1fr)) 0}.grid .end{padding:0;font-size:0;overflow:hidden;border:0}.wk .d{display:none}.wk{padding:6px 0;font-size:10px}.wk .c{font-size:10px}.wk .r{display:none}.grid .lab b{font-size:12px}.grid .lab span{display:none}.dem .v{display:none}.dem i{width:6px;margin-left:-3px}.run .q{font-size:9px}}
+/* sections */
+section.blk{padding:32px 0 0}
+section.blk>h2{padding-top:18px;border-top:1px solid var(--rule);margin-bottom:6px}
+.sub{color:var(--soft);font-size:14px;margin-bottom:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap;vertical-align:middle}
+th:first-child,td:first-child{padding-left:0}
+th.l,td.l,th:first-child,td:first-child{text-align:left}
+thead th{font-size:13px;color:var(--soft);font-weight:500;border-bottom-color:var(--ink)}
+tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--ink)}
+td.red{color:var(--red);font-weight:500}
+tr.q td{color:var(--soft)}
+#cal select{min-height:36px;font-size:14px}
+.stock{display:flex;flex-wrap:wrap;gap:12px}
+.stock label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+.stock label span{font:600 14px "Inter Tight",sans-serif;color:var(--ink)}
+.f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+@media(max-width:760px){.f2{grid-template-columns:minmax(0,1fr)}}
+.f2 section{border-top:1px solid var(--rule);padding:14px 0}
+.f2 h3{margin-bottom:6px}
+.eq{background:var(--quiet);padding:9px 12px;font-size:14px;font-weight:500;margin:6px 0 8px;overflow-x:auto;white-space:nowrap}
+.small,.ex{font-size:14px;color:var(--soft)}
+.ex b{color:var(--ink)}
+.exsel{display:flex;gap:10px;align-items:center;font-size:14px;margin:4px 0 8px}
+.tiny{font-size:13px;color:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--soft)}.stack td:empty{display:none}.stack tfoot td{border:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="../assets/site.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').tHead?.rows[0]?.cells[i];c.dataset.l=h?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="sitenav" aria-label="E-commerce challenge tools"><div class="in">
+<a class="brand" href="../">E-commerce challenge tools <small>by Oscar Leung</small></a>
+<div class="links">
+<a href="../stock/">Stock tracker</a>
+<a href="../forecast/" aria-current="page">Demand forecast</a>
+<a href="../drop/">Race-win drop</a>
+<a href="../pole-pass/">Pole Pass</a>
+<a href="../model/">Impact model</a>
+</div></div></nav>
+<div class="unoff">Unofficial concept by Oscar Leung. Not affiliated with or endorsed by the Mercedes F1 team. Real race results, illustrative sales numbers. No real payments.</div>
+
+<main class="wrap">
+<div class="crumb">Products / Winner's tee 2026 / <span>Demand forecast</span></div>
+<div class="top">
+<h1>Demand forecast</h1>
+<div class="acts">
+<button type="button" class="pri" id="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 L11 6 L2 11 Z"/></svg><span>Play the season</span></button>
+<button type="button" id="toEnd">Show week 12</button>
+</div>
+</div>
+
+<div class="prod">
+<div class="gal">
+<div class="thumbs">
+<button type="button" aria-pressed="true" data-v="f" aria-label="Front view" id="thF"></button>
+<button type="button" aria-pressed="false" data-v="b" aria-label="Back view" id="thB"></button>
+</div>
+<div class="main" id="gmain"><span class="tag">Concept design</span></div>
+</div>
+<div class="info">
+<div class="name">Winner's tee 2026, black</div>
+<div class="meta">Unisex cotton tee · XS to XXL · <span id="mprice">$45</span> · Mercedes F1 team concept · Back print lists the team's 13 race wins of 2026</div>
+<p class="answer" id="answer">Working out the forecast…</p>
+<dl class="sum" id="sum"></dl>
+<div class="note">Race dates and results are real (2026 season). Sales, stock and prices are sample data.</div>
+</div>
+</div>
+
+<form class="filters" id="controls" onsubmit="return false">
+<label>Stretch of 2026
+<select id="win"></select></label>
+<label>Region
+<select id="region">
+<option value="all">All regions</option>
+<option value="na">North America</option>
+<option value="latam">Latin America</option>
+<option value="uki">UK &amp; Ireland</option>
+<option value="eu">Europe</option>
+<option value="apac">Asia-Pacific</option>
+<option value="me">Middle East</option>
+</select></label>
+<label>Price ($)
+<input id="price" type="number" min="20" max="120" step="1" value="45" inputmode="decimal"></label>
+<label>Lead time (wks)
+<input id="lead" type="number" min="1" max="8" step="1" value="3" inputmode="numeric"></label>
+<label>Plan unrun races as
+<select id="planas"><option value="pod">Podium</option><option value="pts" selected>Points</option><option value="nop">No points</option></select></label>
+<div class="f">Results
+<div class="seg" id="presets">
+<button type="button" data-p="real" class="on">Real 2026</button>
+<button type="button" data-p="dream">Win all</button>
+<button type="button" data-p="tough">Tough year</button>
+</div></div>
+<details class="more">
+<summary>More settings</summary>
+<div class="adv">
+<label>Service level
+<select id="svc"><option value="1.282">90%</option><option value="1.645" selected>95%</option><option value="2.054">98%</option></select></label>
+<label>Demand swing (CV %)
+<input id="cv" type="number" min="0" max="80" step="5" value="30" inputmode="numeric"></label>
+<label>Price sensitivity
+<input id="elas" type="number" min="0" max="4" step="0.1" value="1.6" inputmode="decimal"></label>
+<label>Weeks an order covers
+<input id="cover" type="number" min="2" max="12" step="1" value="6" inputmode="numeric"></label>
+<label>Carton size
+<input id="pack" type="number" min="1" max="100" step="1" value="12" inputmode="numeric"></label>
+</div>
+</details>
+</form>
+
+<section class="season" id="season">
+<div class="shead">
+<h2>Stock on hand by size, week by week</h2>
+<div class="cap" aria-live="polite"><span class="live" aria-hidden="true"></span><span id="cap"></span></div>
+</div>
+<div class="grid" id="grid"></div>
+<div class="legend"><span class="lg1">Units on hand</span><span class="lg2">Fans' demand that week</span><span class="lg5">Race-win week</span><span class="lg3">Reorder arrives</span><span class="lg4">Sold out</span><em>Click a week to jump to it. Arrow keys step through.</em></div>
+</section>
+
+<section class="blk">
+<h2>Reorder plan</h2>
+<p class="sub" id="planIntro"></p>
+<div class="scroll"><table class="stack" id="plan"></table></div>
+</section>
+
+<section class="blk">
+<h2>Race results</h2>
+<p class="sub">Each race starts on the team's real best finish that weekend (Antonelli #12, Russell #63, 2026 race numbers). Change any result to ask what if. The Saudi Arabian GP was cancelled and the Bahrain GP was held at Sepang in October, so April has no races.</p>
+<div class="scroll"><table class="stack" id="cal"></table></div>
+<p class="tiny" style="margin-top:8px">Results checked against formula1.com, f1-fansite.com and Wikipedia on 23 Dec 2026.</p>
+</section>
+
+<section class="blk">
+<h2>Weekly demand by size</h2>
+<p class="sub">Tees fans want each week before any stock limit, using the results above. Sample data.</p>
+<div class="scroll"><table id="weekly"></table></div>
+</section>
+
+<section class="blk">
+<h2>Starting stock</h2>
+<p class="sub">Units on hand at the start of the stretch. Changing the region loads that region's usual opening stock. Sample data.</p>
+<div class="stock" id="stock"></div>
+</section>
+
+<section class="blk">
+<h2>How each number is worked out</h2>
+<p class="sub">Every formula runs live on this page. Worked examples use your current inputs for <b id="exLabel">size M, week 1</b>.</p>
+<label class="exsel">Examples for size <select id="exSize"></select></label>
+<div class="f2" id="formulas"></div>
+<h3 style="margin:24px 0 6px">Sample starting assumptions</h3>
+<p class="small">Base demand is tees per week across all sizes at the $45 reference price, with no race effect. Size mix is each size's share of that region's sales.</p>
+<div class="scroll"><table id="assume"></table></div>
+<h3 style="margin:24px 0 6px">What this model leaves out</h3>
+<p class="small">Fans switching to the next size when theirs is gone, returns, markdowns, other designs competing for the same shopper, and stock split across warehouses. Real demand also swings around the forecast; here that swing only sets the safety stock. Each would be the next thing to add with real sales data.</p>
+</section>
+</main>
+
+<footer><div class="wrap" style="padding:0">Unofficial concept by Oscar Leung for an F1 e-commerce application. Not affiliated with or endorsed by the Mercedes F1 team; no official logos. Race facts are real; sales, fan and stock figures are sample data. No real payments.</div></footer>
+
+<script>
+{
+const SIZES=['XS','S','M','L','XL','XXL'];
+const REG={
+ na:{n:'North America',base:380,mix:[3,11,24,30,21,11]},
+ latam:{n:'Latin America',base:150,mix:[5,17,31,27,14,6]},
+ uki:{n:'UK & Ireland',base:260,mix:[4,13,27,30,18,8]},
+ eu:{n:'Europe',base:420,mix:[4,14,28,29,18,7]},
+ apac:{n:'Asia-Pacific',base:340,mix:[6,20,30,26,13,5]},
+ me:{n:'Middle East',base:90,mix:[4,15,29,28,17,7]}
+};
+const STOCKWKS=[13,11,8,6.5,9,13];
+// Real 2026 calendar and Mercedes finishes (Antonelli #12, Russell #63). Positions: number, or 'Ret'.
+// Sources: formula1.com 2026 results, f1-fansite.com 2026 grid, Wikipedia 2026 season page (checked Dec 23 2026).
+const CAL=[
+ ['2026-03-08','Melbourne','Australian GP','apac',2,1],['2026-03-15','Shanghai','Chinese GP','apac',1,2],
+ ['2026-03-29','Suzuka','Japanese GP','apac',1,4],['2026-05-03','Miami','Miami GP','na',1,4],
+ ['2026-05-24','Montreal','Canadian GP','na',1,'Ret'],['2026-06-07','Monaco','Monaco GP','eu',1,12],
+ ['2026-06-14','Barcelona','Barcelona-Catalunya GP','eu',16,2],['2026-06-28','Spielberg','Austrian GP','eu',3,1],
+ ['2026-07-05','Silverstone','British GP','uki',15,2],['2026-07-19','Spa','Belgian GP','eu',1,'Ret'],
+ ['2026-07-26','Budapest','Hungarian GP','eu',3,7],['2026-08-23','Zandvoort','Dutch GP','eu',2,3],
+ ['2026-09-06','Monza','Italian GP','eu',1,2],['2026-09-13','Madrid','Spanish GP','eu',1,5],
+ ['2026-09-26','Baku','Azerbaijan GP','me',5,1],['2026-10-04','Sepang','Bahrain GP (held in Malaysia)','apac',2,20],
+ ['2026-10-11','Singapore','Singapore GP','apac',3,9],['2026-10-25','Austin','United States GP','na',1,8],
+ ['2026-11-01','Mexico City','Mexico City GP','latam',3,6],['2026-11-08','São Paulo','São Paulo GP','latam',5,4],
+ ['2026-11-21','Las Vegas','Las Vegas GP','na',4,9],['2026-11-29','Lusail','Qatar GP','me',1,2],
+ ['2026-12-06','Abu Dhabi','Abu Dhabi GP','me',3,4]
+].map(([d,c,g,r,a,ru],i)=>{const [y,m,dd]=d.split('-').map(Number);return{d,c,g,r,a,ru,k:'MEL SHA SUZ MIA MTL MON BCN AUT GBR SPA HUN NED MZA MAD BAK SEP SIN USA MEX SAO LV QAT ABU'.split(' ')[i],w:Math.round((Date.UTC(y,m-1,dd)-Date.UTC(2026,2,8))/864e5/7)}});
+const NWEEKS=40,MON=w=>{const t=new Date(Date.UTC(2026,2,2+7*w));return t.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][t.getUTCMonth()]};
+const pos=p=>typeof p==='number'?'P'+p:p;
+function bestRes(r){const n=[r.a,r.ru].filter(p=>typeof p==='number');if(!n.length)return'dnf';const b=Math.min(...n);return b===1?'win':b<=3?'pod':b<=10?'pts':'nop'}
+let START=8,RACES=[];
+function setWindow(s){START=s;RACES=Array.from({length:12},(_,i)=>CAL.find(r=>r.w===s+i)||null)}
+setWindow(START);
+const RES={win:{n:'Win',s:'W',f:1.9},pod:{n:'Podium',s:'P',f:1.45},pts:{n:'Points',s:'Pts',f:1.1},nop:{n:'No points',s:'—',f:0.95},dnf:{n:'DNF',s:'DNF',f:0.85}};
+const NORACE=0.9,CARRY=0.4,HOME=1.25,REF=45;
+const PRESET={
+ real:()=>RACES.map(r=>r?bestRes(r):0),
+ dream:()=>RACES.map(r=>r?'win':0),
+ tough:()=>RACES.map((r,i)=>r?(i%3===1?'dnf':'nop'):0)
+};
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const money=n=>'$'+Math.round(n).toLocaleString('en-US');
+
+// build controls
+$('win').innerHTML=CAL.filter(r=>r.w+12<=NWEEKS).map(r=>`<option value="${r.w}"${r.w===START?' selected':''}>${r.c} (week of ${MON(r.w)})</option>`).join('');
+function buildCal(){$('cal').innerHTML=`<thead><tr><th>Wk</th><th class="l">Week of</th><th class="l">Race</th><th class="l">Region</th><th class="l">Real result</th><th class="l">Result used</th></tr></thead><tbody>`+RACES.map((r,i)=>r
+ ?`<tr><td>${i+1}</td><td class="l">${MON(r.w)}</td><td class="l">${r.g}</td><td class="l">${REG[r.r].n}</td><td class="l">Antonelli ${pos(r.a)} · Russell ${pos(r.ru)}</td><td class="l"><select id="r${i}" aria-label="Result used for ${r.g}">${Object.entries(RES).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select></td></tr>`
+ :`<tr class="q"><td>${i+1}</td><td class="l">${MON(START+i)}</td><td class="l">No race</td><td class="l">—</td><td class="l">—</td><td class="l">Quiet week, demand ×${NORACE}</td></tr>`).join('')+'</tbody>'}
+buildCal();
+$('stock').innerHTML=SIZES.map(s=>`<label><span>${s}</span><input id="st-${s}" type="number" min="0" step="1" inputmode="numeric"></label>`).join('');
+$('exSize').innerHTML=SIZES.map(s=>`<option${s==='M'?' selected':''}>${s}</option>`).join('');
+
+function regionsOf(r){return r==='all'?Object.keys(REG):[r]}
+function defaultStock(r){return SIZES.map((s,i)=>regionsOf(r).reduce((a,k)=>a+Math.round(REG[k].base*REG[k].mix[i]/100*STOCKWKS[i]/12)*12,0))}
+function setStock(r){defaultStock(r).forEach((v,i)=>$('st-'+SIZES[i]).value=v)}
+function setPreset(p){PRESET[p]().forEach((v,i)=>{if(v)$('r'+i).value=v});document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))}
+setPreset('real');setStock('all');
+
+function num(id,d){const v=parseFloat($(id).value);return isFinite(v)?v:d}
+function read(){
+ return{region:$('region').value,price:Math.max(1,num('price',45)),lead:Math.max(1,Math.round(num('lead',3))),
+ z:parseFloat($('svc').value),cv:Math.max(0,num('cv',30))/100,e:Math.max(0,num('elas',1.6)),
+ cover:Math.max(1,Math.round(num('cover',6))),pack:Math.max(1,Math.round(num('pack',12))),
+ res:RACES.map((r,i)=>r?$('r'+i).value:null),assume:$("planas").value,
+ stock:SIZES.map(s=>Math.max(0,Math.round(num('st-'+s,0))))}
+}
+
+// the model
+function demandFor(x,res){
+ const W=12,fp=(x.price/REF)**(-x.e);
+ const R=res.map(k=>k?RES[k].f:NORACE);
+ const lift=R.map((f,w)=>f+(w>0?CARRY*(R[w-1]-1):0));
+ const home=(w,k)=>RACES[w]&&RACES[w].r===k?HOME:1;
+ const D=SIZES.map((s,i)=>Array.from({length:W},(_,w)=>regionsOf(x.region).reduce((a,k)=>a+REG[k].base*REG[k].mix[i]/100*fp*lift[w]*home(w,k),0)).map(Math.round));
+ return{fp,R,lift,D};
+}
+function model(x){
+ const W=12,act=demandFor(x,x.res);
+ // what the planner believes at each weekly check: results so far are known, races not yet run use the planning assumption
+ const fcAt=Array.from({length:W},(_,w)=>demandFor(x,x.res.map((k,j)=>k?(j<w?k:x.assume):null)).D);
+ const out=SIZES.map((s,i)=>{
+  const d=act.D[i],f0=fcAt[0][i],avg0=f0.reduce((a,b)=>a+b,0)/W,avg=d.reduce((a,b)=>a+b,0)/W;
+  const ss=Math.ceil(x.z*x.cv*avg0*Math.sqrt(x.lead+1));
+  const E=[x.stock[i]];for(let w=1;w<=W;w++)E[w]=Math.max(0,E[w-1]-d[w-1]);
+  const sell=sim(d,x.stock[i],null);
+  const orders=planOrders(w=>fcAt[w][i],d,x.stock[i],x,ss);
+  const plan=sim(d,x.stock[i],orders);
+  return{s:SIZES[i],d,f0,avg,avg0,ss,E,sell,order:orders[0]||null,orders,plan,tot:d.reduce((a,b)=>a+b,0)};
+ });
+ return{fp:act.fp,R:act.R,lift:act.lift,D:act.D,out,x};
+}
+// weekly-review reorder policy. Checked now (w=0) and at the end of each week.
+// fcFn(w) = the planner's forecast at that check, act = what fans actually buy.
+// An order placed at check w lands at the start of week w+lead+1, and the next check is a week later,
+// so the reorder point covers lead+1 weeks.
+function planOrders(fcFn,act,start,x,ss){
+ const W=12,orders=[];let st=start;
+ for(let w=0;w<W;w++){
+  if(w>0){orders.forEach(o=>{if(o.a===w)st+=o.q});st=Math.max(0,st-act[w-1])}
+  const fc=fcFn(w),fa=Math.round(fc.reduce((a,b)=>a+b,0)/W),ext=k=>k<W?fc[k]:fa;
+  const pend=orders.filter(o=>o.a>w).reduce((a,o)=>a+o.q,0),pos=st+pend;
+  let ldL=0;for(let k=w;k<w+x.lead;k++)ldL+=ext(k);
+  const ld=ldL+ext(w+x.lead),rop=ld+ss;
+  if(pos<=rop){
+   let cd=0;for(let k=w+x.lead;k<w+x.lead+x.cover;k++)cd+=ext(k);
+   const S=ldL+cd+ss,raw=Math.max(0,S-pos),q=Math.ceil(raw/x.pack)*x.pack;
+   if(q>0)orders.push({w,a:w+x.lead+1,q,rop,ld,ldL,cd,S,pos,st,pend,raw});
+  }
+ }
+ return orders;
+}
+function sim(d,start,orders){
+ let st=start,lost=0,sold=0,first=null;const cells=[];
+ d.forEach((dem,w)=>{
+  (orders||[]).forEach(o=>{if(o.a===w+1)st+=o.q});
+  const avail=st,s=Math.min(dem,avail);
+  sold+=s;lost+=dem-s;st=avail-s;
+  let c='ok',p=100;
+  if(dem>avail){
+   if(first===null)first={w:w+1,day:Math.min(7,Math.max(1,Math.ceil(avail/dem*7)))};
+   if(avail>0){c='part';p=Math.round(avail/dem*100)}else c='out';
+  }
+  cells.push({c,p,st});
+ });
+ return{lost,sold,first,cells,end:st};
+}
+
+function soldOutTxt(f){return f?`Wk ${f.w}, day ${f.day}`:'No'}
+function orderBy(o){return o.w===0?'Now':`End of wk ${o.w}`}
+
+function normPct(z){return{1.282:90,1.645:95,2.054:98}[z]||95}
+
+function renderFormulas(m){
+ const x=m.x,si=SIZES.indexOf($('exSize').value),r=m.out[si],regs=regionsOf(x.region);
+ const k0=regs[0],R0=REG[k0];
+ // example week: first week with a race in the region if any, else week 1
+ const w=0,res=x.res[w];
+ $('exLabel').textContent=`size ${r.s}, week 1`;
+ const homeNote=regs.length>1?`For all regions, the page works out each region on its own and adds them up, so the home boost only applies to that race's region.`:'';
+ const ex1=`(${x.price} ÷ ${REF})<sup>−${x.e}</sup> = <b>×${m.fp.toFixed(3)}</b>`;
+ const ex2=`Week 1 is ${RACES[0].c}, result ${RES[res].n}: R = ${RES[res].f}, no week before, so lift = <b>×${m.lift[0].toFixed(2)}</b>. Week 2: ${m.R[1]} + ${CARRY} × (${m.R[0]} − 1) = <b>×${m.lift[1].toFixed(2)}</b>.`;
+ const parts=regs.map(k=>{const h=RACES[0]&&RACES[0].r===k?HOME:1;return{k,v:REG[k].base*REG[k].mix[si]/100*m.fp*m.lift[0]*h,h}});
+ const ex3=(regs.length===1
+  ?`${R0.base} × ${R0.mix[si]}% × ${m.fp.toFixed(3)} × ${m.lift[0].toFixed(2)} × ${parts[0].h} = ${parts[0].v.toFixed(1)} → <b>${fmt(r.d[0])}</b> shirts`
+  :parts.map(p=>`${REG[p.k].n}: ${REG[p.k].base} × ${REG[p.k].mix[si]}% × ${m.fp.toFixed(3)} × ${m.lift[0].toFixed(2)} × ${p.h} = ${p.v.toFixed(1)}`).join('<br>')+`<br>Sum, rounded: <b>${fmt(r.d[0])}</b> shirts`);
+ const f=r.sell.first;
+ const ex5=f?`Size ${r.s} starts week ${f.w} with ${fmt(r.E[f.w-1])} units against demand of ${fmt(r.d[f.w-1])}: ${fmt(r.E[f.w-1])} ÷ ${fmt(r.d[f.w-1])} × 7 = ${(r.E[f.w-1]/r.d[f.w-1]*7).toFixed(1)}, rounded up to <b>day ${f.day}</b>.`:`Size ${r.s} never runs out in these 12 weeks, so there is no sell-out day.`;
+ const ex6=`${x.z} × (${Math.round(x.cv*100)}% × ${r.avg0.toFixed(1)}) × √(${x.lead} + 1) = ${(x.z*x.cv*r.avg0*Math.sqrt(x.lead+1)).toFixed(1)} → <b>${fmt(r.ss)}</b> units`;
+ const o=r.order;
+ const ex7=o?`At ${o.w===0?'the start (now)':'the end of week '+o.w}, stock is ${fmt(o.st)} with ${fmt(o.pend)} on order, and the forecast for the next ${x.lead+1} weeks is ${fmt(o.ld)}, plus ${fmt(r.ss)} safety = <b>${fmt(o.rop)}</b>. ${fmt(o.pos)} is at or below that, so the first order goes in ${o.w===0?'now':'then'}.`:`Size ${r.s}'s stock never drops to its reorder point in this window, so no order is placed.`;
+ const ex8=o?`Target = ${fmt(o.ldL)} (lead time) + ${fmt(o.cd)} (${x.cover} cover weeks) + ${fmt(r.ss)} safety = ${fmt(o.S)}. Minus ${fmt(o.pos)} on hand and on order = ${fmt(o.raw)} → cartons of ${x.pack}: <b>${fmt(o.q)}</b>, landing at the start of week ${o.a}.${r.orders.length>1?` Size ${r.s} needs ${r.orders.length} orders in total.`:''}`:`No order, so no quantity.`;
+ const exRoll=(()=>{const wi=x.res.findIndex(k=>k&&k!==x.assume);if(wi<0)return`Every race in this season matches the assumption, so the forecast never changes.`;return`Week ${wi+1} (${RACES[wi].c}) was planned as ${RES[x.assume].n} but came in as <b>${RES[x.res[wi]].n}</b>. From the check after that race, size ${r.s}'s forecast for week ${wi+1} and on changes, and the next order is sized to it.`})();
+ const ex4=`Week 1: start ${fmt(x.stock[si])}, demand ${fmt(r.d[0])}, sold ${fmt(Math.min(r.d[0],x.stock[si]))}, end ${fmt(r.E[1])}.`;
+ const F=[
+  ['Price effect','Price factor = (Price ÷ $45)<sup>−sensitivity</sup>','A higher price sells fewer shirts. Sensitivity 1.6 means a 10% price rise cuts units by about 14%.',ex1],
+  ['Race lift','Lift<sub>week</sub> = R<sub>this race</sub> + 0.4 × (R<sub>last week</sub> − 1)',`R is ×${RES.win.f} for a win, ×${RES.pod.f} podium, ×${RES.pts.f} points, ×${RES.nop.f} no points, ×${RES.dnf.f} DNF and ×${NORACE} in a week with no race. 40% of last week's boost or dip carries over.`,ex2],
+  ['Weekly demand','Demand = Base<sub>region</sub> × Size share × Price factor × Lift × Home','Home is ×1.25 when the race is in that region, otherwise ×1. Rounded to whole shirts. '+homeNote,ex3],
+  ['Rolling forecast','Forecast at each check = real results so far + the planning assumption for races not yet run',`Nobody knows results in advance. The plan assumes every future race goes like "${RES[x.assume].n}", then swaps in the real result after each race and plans again. Sales always follow the real results you picked.`,exRoll],
+  ['Stock each week','Sold = min(Demand, Stock) · Stock<sub>end</sub> = Stock<sub>start</sub> + Arrivals − Sold','Anything fans wanted but couldn\'t buy counts as a missed sale (Demand − Sold).',ex4],
+  ['Sell-out day','Day = ⌈ Stock at start of week ÷ Demand that week × 7 ⌉','Assumes sales are spread evenly across the 7 days of the week it runs out.',ex5],
+  ['Safety stock','Safety = z × (Swing × Average weekly forecast) × √(Lead time + 1)','z is 1.28, 1.645 or 2.05 for a 90%, 95% or 98% service level. Swing (CV) is how much a week can miss the forecast. The +1 is the week until the next stock check. The √ grows the buffer for longer waits.',ex6],
+  ['When to order','Reorder point = Forecast over the next (Lead time + 1) weeks + Safety · order when Stock + On order ≤ Reorder point','Stock is checked now and at the end of every week. An order placed today lands after the lead time, and the next chance to order is a week away, so the reorder point covers both. Counting what is already on order stops the same gap being ordered twice. Weeks past week 12 use the average.',ex7],
+  ['How much to order','Order = ⌈ (Demand over lead time + Demand over cover weeks + Safety − Stock − On order) ÷ Carton ⌉ × Carton','This tops stock up to enough for the wait plus the cover weeks. It lands at the start of the week after the lead time ends; missed sales can still happen while it is on its way.',ex8]
+ ];
+ $('formulas').innerHTML=F.map(([h,eq,why,ex],n)=>`<section><h3>${n+1}. ${h}</h3><div class="eq">${eq}</div><p class="small">${why}</p><p class="ex">${ex}</p></section>`).join('');
+ $('assume').innerHTML=`<thead><tr><th>Region</th><th>Base / week</th>${SIZES.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>`+Object.values(REG).map(g=>`<tr><td>${g.n}</td><td>${fmt(g.base)}</td>${g.mix.map(v=>`<td>${v}%</td>`).join('')}</tr>`).join('')+`</tbody>`;
+}
+// ---------- product imagery: flat-lay tee, drawn ----------
+const WINS=CAL.filter(r=>r.a===1||r.ru===1).map(r=>r.k);
+// shared flat-lay generator from the drop demo (same garment on all three builds), with this page's print
+// Shared flat-lay T-shirt drawing for the F1 e-commerce concepts (v2: driver-tee style).
+// teeSVG({id, side:'front'|'back', no, name, color:'black'|'white', label, print})
+// Front without no/name gives the plain RACE WINNER print. Pass print (SVG markup) to use your own artwork.
+function teeSVG(o){
+  const id=o.id||'t', dark=(o.color||'black')==='black';
+  const base=dark?'#1b1c1f':'#f4f4f2', base2=dark?'#121315':'#e4e4e1', hi='#ffffff', sh='#000000';
+  const ink=dark?'#f2f2f2':'#111111', acc=dark?'#25d0bf':'#0e9e92';
+  const nd=o.side==='back'?126:152;
+  const body=`M330 106 C352 ${nd} 448 ${nd} 470 106 L590 132 C640 152 700 190 748 238 C754 246 752 256 746 262 L694 378 C690 386 680 388 672 384 L612 350 C610 520 612 690 618 858 C618 870 610 876 598 877 C470 886 330 886 202 877 C190 876 182 870 182 858 C188 690 190 520 188 350 L128 384 C120 388 110 386 106 378 L54 262 C48 256 46 246 52 238 C100 190 160 152 210 132 Z`;
+  const inner=`M346 104 C366 ${nd-18} 434 ${nd-18} 454 104 C430 94 370 94 346 104 Z`;
+  const band=`M330 106 C352 ${nd} 448 ${nd} 470 106 L454 104 C434 ${nd-18} 366 ${nd-18} 346 104 Z`;
+  const folds=[['M196 360 C230 420 236 600 220 860 L186 860 C190 690 192 520 196 360 Z','s',1],['M604 360 C570 420 564 600 580 860 L614 860 C610 690 608 520 604 360 Z','s',1],
+    ['M196 352 C260 380 300 430 320 500 C280 470 240 420 196 352 Z','s',.8],['M604 352 C540 380 500 430 480 500 C520 470 560 420 604 352 Z','s',.8],
+    ['M250 240 C330 214 470 214 550 240 C470 262 330 262 250 240 Z','h',1],['M280 600 C360 630 450 628 530 596 C450 650 360 652 280 600 Z','h',.6],
+    ['M200 820 C330 846 470 846 600 818 C600 862 200 866 200 820 Z','s',.6],['M96 250 C140 220 180 190 212 170 L222 196 C190 220 150 250 112 282 Z','h',.8],
+    ['M704 250 C660 220 620 190 588 170 L578 196 C610 220 650 250 688 282 Z','h',.7],['M120 300 C150 300 170 320 190 345 L180 356 C160 334 140 318 120 300 Z','s',.8],
+    ['M680 300 C650 300 630 320 610 345 L620 356 C640 334 660 318 680 300 Z','s',.8]];
+  const stitch=d=>`<path d="${d}" fill="none" stroke="${dark?'#000':'#9a9a96'}" stroke-opacity="${dark?.55:.6}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  const front=o.side!=='back';
+  const sv=dark?`url(#${id}sv)`:'#2a2b2f', F='font-family="Inter Tight,Inter,Arial,sans-serif" text-anchor="middle"';
+  const num=(y,size)=>`<text x="${400+size*.025}" y="${y+size*.025}" font-size="${size}" font-weight="700" letter-spacing="-4" fill="none" stroke="${acc}" stroke-width="2.5" ${F}>${o.no}</text><text x="400" y="${y}" font-size="${size}" font-weight="700" letter-spacing="-4" fill="${sv}" ${F}>${o.no}</text>`;
+  const pin=`<path d="M326 122 L206 148 C160 168 110 202 66 246" fill="none" stroke="#c3c8cf" stroke-width="5" opacity=".85"/><path d="M328 132 L208 158 C162 178 114 212 72 256" fill="none" stroke="${acc}" stroke-width="3"/><path d="M474 122 L594 148 C640 168 690 202 734 246" fill="none" stroke="#c3c8cf" stroke-width="5" opacity=".85"/><path d="M472 132 L592 158 C638 178 686 212 728 256" fill="none" stroke="${acc}" stroke-width="3"/>`;
+  const print=o.print?o.print:(front&&o.no==null)?`<g fill="${ink}" ${F}><text x="400" y="292" font-size="26" font-weight="700" letter-spacing="7">RACE WINNER</text><rect x="352" y="310" width="96" height="4" fill="${acc}"/><text x="400" y="352" font-size="20" font-weight="500" letter-spacing="5">BAHRAIN · 14.03.2027</text></g>`
+   :front?`${pin}<g ${F}><text x="400" y="262" font-size="22" font-weight="600" letter-spacing="9" fill="#c3c8cf">${o.name}</text>${num(470,190)}<rect x="356" y="508" width="88" height="3" fill="${acc}"/><text x="400" y="544" font-size="15" font-weight="500" letter-spacing="5" fill="${ink}">RACE WINNER · BAHRAIN 2027</text></g>`
+   :`${pin}<g ${F}><text x="400" y="236" font-size="36" font-weight="700" letter-spacing="9" fill="${ink}">${o.name}</text>${num(470,240)}<rect x="300" y="506" width="200" height="5" fill="${acc}"/><text x="400" y="556" font-size="18" font-weight="500" letter-spacing="4" fill="${ink}">BAHRAIN GRAND PRIX · P1</text></g>`;
+  return `<svg viewBox="0 0 800 1000" role="img" aria-label="${o.label||'T-shirt'}"><defs>
+<filter id="${id}b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="${id}b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="${id}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 0"/></filter>
+<filter id="${id}pr"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.45 1.12" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${base}"/><stop offset=".55" stop-color="${base}"/><stop offset="1" stop-color="${base2}"/></linearGradient>
+<linearGradient id="${id}sv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0f3"/><stop offset=".55" stop-color="#c3c8cf"/><stop offset="1" stop-color="#8c939c"/></linearGradient><pattern id="${id}rib" width="5" height="10" patternUnits="userSpaceOnUse"><rect width="5" height="10" fill="${base2}"/><rect width="2" height="10" fill="${dark?'#2a2b2f':'#d6d6d2'}"/></pattern>
+<clipPath id="${id}c"><path d="${body}"/></clipPath></defs>
+<rect width="800" height="1000" fill="#f3f3f3"/>
+<path d="${body}" transform="translate(6 14)" fill="#000" opacity=".22" filter="url(#${id}b)"/>
+<path d="${body}" fill="url(#${id}g)"/>
+<g clip-path="url(#${id}c)">${folds.map(([d,k,a])=>`<path d="${d}" fill="${k==='h'?hi:sh}" opacity="${((k==='h')?(dark?.08:.6):(dark?.55:.1))*a}" filter="url(#${id}b2)"/>`).join('')}
+<rect width="800" height="1000" filter="url(#${id}n)" opacity="${dark?.05:.06}"/><g filter="url(#${id}pr)" opacity=".94">${print}</g></g>
+<path d="${inner}" fill="${dark?'#0c0d0e':'#d9d9d5'}"/><path d="${band}" fill="url(#${id}rib)"/>
+${stitch(`M326 112 C350 ${nd+8} 450 ${nd+8} 474 112`)}${stitch('M186 846 C330 858 470 858 614 846')}${stitch('M116 366 L64 252')}${stitch('M684 366 L736 252')}${stitch('M210 132 C204 210 196 290 188 350')}${stitch('M590 132 C596 210 604 290 612 350')}
+</svg>`;
+}
+
+function tee(side,id){
+ const ink='#f2f2f2',acc='#25d0bf',sv=`url(#${id}sv)`,F='font-family="Inter Tight,Inter,Arial,sans-serif" text-anchor="middle"';
+ // shoulder pinstripes, same as the shared driver tee
+ const pin=`<path d="M326 122 L206 148 C160 168 110 202 66 246" fill="none" stroke="#c3c8cf" stroke-width="5" opacity=".85"/><path d="M328 132 L208 158 C162 178 114 212 72 256" fill="none" stroke="${acc}" stroke-width="3"/><path d="M474 122 L594 148 C640 168 690 202 734 246" fill="none" stroke="#c3c8cf" stroke-width="5" opacity=".85"/><path d="M472 132 L592 158 C638 178 686 212 728 256" fill="none" stroke="${acc}" stroke-width="3"/>`;
+ const big=(v,y,sz)=>`<text x="${400+sz*.025}" y="${y+sz*.025}" font-size="${sz}" font-weight="700" letter-spacing="-4" fill="none" stroke="${acc}" stroke-width="2.5" ${F}>${v}</text><text x="400" y="${y}" font-size="${sz}" font-weight="700" letter-spacing="-4" fill="${sv}" ${F}>${v}</text>`;
+ const print=side==='b'
+  ?`${pin}<g ${F}><text x="400" y="232" font-size="22" font-weight="600" letter-spacing="9" fill="#c3c8cf">2026 RACE WINS</text>
+    <rect x="356" y="252" width="88" height="3" fill="${acc}"/>
+    ${WINS.map((k,i)=>`<text x="${400+((i%4)-(Math.min(4,WINS.length-i+i%4)-1)/2)*80}" y="${318+Math.floor(i/4)*50}" font-size="28" font-weight="700" letter-spacing="3" fill="${ink}">${k}</text>`).join('')}
+    ${big('12 · 63',318+Math.ceil(WINS.length/4)*50+96,104)}</g>`
+  :`${pin}<g ${F}><text x="400" y="262" font-size="22" font-weight="600" letter-spacing="9" fill="#c3c8cf">2026 SEASON</text>${big(WINS.length,470,190)}<rect x="356" y="508" width="88" height="3" fill="${acc}"/><text x="400" y="544" font-size="15" font-weight="500" letter-spacing="5" fill="${ink}">RACE WINS · ANTONELLI · RUSSELL</text></g>`;
+ return teeSVG({id,side:side==='b'?'back':'front',color:'black',print,label:(side==='b'?'Back':'Front')+" of the black winner's tee"}).replace('<svg ','<svg class="'+id+'" ');
+}
+$('gmain').insertAdjacentHTML('beforeend',tee('f','gf')+tee('b','gb'));
+$('gmain').querySelector('.gb').classList.add('off');
+$('thF').innerHTML=tee('f','tf');$('thB').innerHTML=tee('b','tb');
+document.querySelector('.thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('gmain').querySelector('.gf').classList.toggle('off',b.dataset.v!=='f');$('gmain').querySelector('.gb').classList.toggle('off',b.dataset.v!=='b')});
+
+// ---------- dates ----------
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dOf=off=>{const t=new Date(Date.UTC(2026,2,2+off));return t.getUTCDate()+' '+MN[t.getUTCMonth()]};
+const monW=w=>dOf(7*(START+w-1));          // Monday that starts window week w (1-based)
+const sunW=w=>dOf(7*(START+w-1)+6);        // Sunday that ends window week w
+const outDay=f=>dOf(7*(START+f.w-1)+f.day-1);
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---------- render ----------
+const bestDrv=r=>{const a=typeof r.a==='number'?r.a:99,b=typeof r.ru==='number'?r.ru:99;return a===99&&b===99?'DNF':a<=b?'ANT P'+a:'RUS P'+b};
+let M=null,PW=12,timer=null;
+function render(){
+ const x=read(),m=model(x),o=m.out;M=m;
+ $('mprice').textContent='$'+x.price;
+ const sum=f=>o.reduce((a,r)=>a+f(r),0);
+ const tot=sum(r=>r.tot),lostP=sum(r=>r.plan.lost),reo=sum(r=>r.orders.filter(q=>q.a<=12).reduce((b,q)=>b+q.q,0)),soldP=sum(r=>r.plan.sold);
+ const outs=o.filter(r=>r.sell.first).sort((a,b)=>a.sell.first.w-b.sell.first.w||a.sell.first.day-b.sell.first.day);
+ const first=outs[0],od=first&&first.order;
+ // the answer, in plain words
+ let ans;
+ if(!first)ans=`Every size lasts the 12 weeks at $${x.price} without a reorder.`;
+ else ans=`Without a reorder, size <b>${first.s}</b> sells out first, around <b>${outDay(first.sell.first)}</b>. `+(od?`Order <b>${fmt(od.q)}</b> ${od.w===0?'<b>now</b>':'by <b>'+sunW(od.w)+'</b>'} so it lands the week of ${monW(od.a)}.`:'');
+ if(first)ans+=lostP?` Even with every reorder on time, ${fmt(lostP)} sales are missed while stock is in transit.`:` With the plan, no sales are missed.`;
+ $('answer').innerHTML=ans;
+ $('sum').innerHTML=[
+  ['Fans want, 12 wks',fmt(tot)],
+  ['Reorder, 12 wks',fmt(reo)+' units'],
+  ['Missed with plan',fmt(lostP),lostP?'red':''],
+  ['Revenue with plan',money(soldP*x.price)],
+  ['Sell out with no reorder',outs.length+' of 6 sizes']
+ ].map(([a,b,c])=>`<div><dt>${a}</dt><dd class="${c||''}">${b}</dd></div>`).join('');
+ // season grid
+ const dmax=Math.max(...m.D[0].map((_,w)=>m.D.reduce((a,d)=>a+d[w],0)));
+ let g=`<div class="lab"><b>Week</b><span>Race, best finish</span></div>`;
+ g+=RACES.map((r,w)=>{const k=x.res[w];const res=r?bestDrv(r):'';
+  return`<div class="wk col" data-w="${w+1}" role="button" tabindex="0" aria-label="Jump to week ${w+1}, ${monW(w+1)}${r?', '+r.g+', '+RES[k].n:', no race'}"><span class="d">${monW(w+1).replace(' ','&nbsp;')}</span><span class="c">${r?r.k:'—'}</span><span class="r ${k==='win'?'win':''}">${r?(k===bestRes(r)?res:RES[k].s):'off'}</span></div>`}).join('');
+ g+=`<div class="end"></div>`;
+ g+=`<div class="lab"><b>Demand</b><span>All sizes, tees</span></div>`;
+ g+=m.D[0].map((_,w)=>{const t=m.D.reduce((a,d)=>a+d[w],0);return`<div class="dem col ${x.res[w]==='win'?'win':''}" data-w="${w+1}"><span class="v">${fmt(t)}</span><i style="--h:${(t/dmax).toFixed(3)}"></i></div>`}).join('');
+ g+=`<div class="end tiny">${fmt(tot)} in 12 wks</div>`;
+ o.forEach((r,i)=>{
+  const mx=Math.max(x.stock[i],...r.plan.cells.map(c=>c.st),...r.orders.map(q=>q.q),1)*1.04,Y=v=>(100-v/mx*100).toFixed(2);
+  let prev=x.stock[i],pts=[[0,prev]],zs=[];
+  r.plan.cells.forEach((c,w)=>{const X=w*100,arr=r.orders.filter(q=>q.a===w+1).reduce((a,q)=>a+q.q,0);
+   if(arr){prev+=arr;pts.push([X,prev])}
+   if(c.c==='part'){const fx=X+c.p;pts.push([fx,0],[X+100,0]);zs.push([fx,X+100])}
+   else if(c.c==='out'){pts.push([X+100,0]);zs.push([X,X+100])}
+   else pts.push([X+100,c.st]);
+   prev=c.st});
+  const d=pts.map((p,k)=>(k?'L':'M')+p[0].toFixed(1)+' '+Y(p[1])).join(' ');
+  const zz=[];zs.forEach(z=>{const l=zz[zz.length-1];if(l&&Math.abs(l[1]-z[0])<.01)l[1]=z[1];else zz.push([...z])});
+  g+=`<div class="lab"><b>${r.s}</b><span id="oh${i}">${fmt(x.stock[i])} on hand</span></div>`;
+  g+=`<div class="run" id="run${i}"><svg viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><line class="bl" x1="0" x2="1200" y1="100" y2="100"/><path class="ar" d="${d} L1200 100 L0 100 Z"/><path class="ln" d="${d}"/>${zz.map(z=>`<line class="z" x1="${z[0]}" x2="${z[1]}" y1="100" y2="100"/>`).join('')}</svg>${r.orders.filter(q=>q.a<=12).map(q=>`<span class="q" data-a="${q.a}" style="left:${((q.a-1)/12*100).toFixed(2)}%">+${fmt(q.q)}</span>`).join('')}<i class="ph"></i></div>`;
+  g+=`<div class="end ${r.sell.first?'red':''}">${r.sell.first?`Without reorder:<br>out ${outDay(r.sell.first)}`:'Lasts all 12 weeks'}</div>`;
+ });
+ $('grid').innerHTML=g;
+ setPW(PW,true);
+ // plan table
+ $('planIntro').textContent=`Stock plus anything on order is checked every Sunday. Lead time ${x.lead} week${x.lead>1?'s':''}, ${Math.round(normPct(x.z))}% service level, cartons of ${x.pack}. Sample data.`;
+ $('plan').innerHTML=`<thead><tr><th>Size</th><th>Starting stock</th><th>Demand, 12 wks</th><th>Sells out, no reorder</th><th>Safety stock</th><th>Reorder point</th><th class="l">Orders: place by, lands, units</th><th>Missed with plan</th></tr></thead><tbody>`+
+  o.map((r,i)=>`<tr><td><b>${r.s}</b></td><td>${fmt(x.stock[i])}</td><td>${fmt(r.tot)}</td><td class="${r.sell.first?'red':''}">${r.sell.first?outDay(r.sell.first):'No'}</td><td>${fmt(r.ss)}</td><td>${r.order?fmt(r.order.rop):'—'}</td><td class="l">${r.orders.length?r.orders.map(q=>`${q.w===0?'Now':sunW(q.w)} → ${q.a<=12?monW(q.a):'after wk 12'} · ${fmt(q.q)}`).join('<br>'):'Not needed'}</td><td class="${r.plan.lost?'red':''}">${fmt(r.plan.lost)}</td></tr>`).join('')+
+  `</tbody><tfoot><tr><td>Total</td><td>${fmt(x.stock.reduce((a,b)=>a+b,0))}</td><td>${fmt(tot)}</td><td></td><td>${fmt(sum(r=>r.ss))}</td><td></td><td class="l">${fmt(reo)} land in the 12 weeks</td><td>${fmt(lostP)}</td></tr></tfoot>`;
+ // weekly table
+ const mx=Math.max(...m.D.flat());
+ $('weekly').innerHTML=`<thead><tr><th>Wk</th><th class="l">Week of</th><th class="l">Race</th><th class="l">Result used</th><th>Lift</th>${SIZES.map(s=>`<th>${s}</th>`).join('')}<th>Total</th></tr></thead><tbody>`+
+  m.lift.map((l,w)=>{const r=RACES[w],k=x.res[w];const t=m.D.reduce((a,d)=>a+d[w],0);
+   return`<tr><td>${w+1}</td><td class="l">${monW(w+1)}</td><td class="l">${r?r.g:'No race'}</td><td class="l">${r?RES[k].n:'—'}</td><td>×${l.toFixed(2)}</td>${m.D.map(d=>`<td style="background:color-mix(in srgb,var(--silver) ${Math.round(d[w]/mx*70)}%,transparent)">${fmt(d[w])}</td>`).join('')}<td><b>${fmt(t)}</b></td></tr>`}).join('')+
+  `</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td>${o.map(r=>`<td>${fmt(r.tot)}</td>`).join('')}<td>${fmt(tot)}</td></tr></tfoot>`;
+ renderFormulas(m);
+}
+
+// ---------- playback: the season, week by week ----------
+const shown={};
+function tween(el,to,txt){
+ const from=+el.dataset.v||0;el.dataset.v=to;
+ if(RM.matches||from===to){el.textContent=txt(to);return}
+ const t0=performance.now(),d=420;
+ const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3;el.textContent=txt(Math.round(from+(to-from)*e));if(k<1&&el.dataset.v==to)requestAnimationFrame(step)};
+ requestAnimationFrame(step)}
+function setPW(w,instant){
+ PW=w;const m=M,x=m.x;
+ document.querySelectorAll('#grid .col').forEach(c=>{c.classList.toggle('now',+c.dataset.w===w)});
+ document.querySelectorAll('#grid .run').forEach(el=>{el.querySelector('svg').style.setProperty('--cut',((12-w)/12*100).toFixed(2)+'%');const ph=el.querySelector('.ph');ph.style.left=(w/12*100)+'%';ph.classList.toggle('off',w===0||w===12);el.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',+q.dataset.a>w))});
+ m.out.forEach((r,i)=>{const el=$('oh'+i);if(!el)return;const v=w===0?x.stock[i]:r.plan.cells[w-1].st;
+  if(instant){el.dataset.v=v;el.textContent=fmt(v)+' on hand'}else tween(el,v,n=>fmt(n)+' on hand')});
+ const cap=$('cap');
+ if(w===0){cap.innerHTML=`Start of the stretch, week of <b>${monW(1)}</b>. Shelves full.`;return}
+ const r=RACES[w-1],k=x.res[w-1],t=m.D.reduce((a,d)=>a+d[w-1],0);
+ const lands=m.out.filter(o=>o.orders.some(q=>q.a===w)).map(o=>o.s),outs=m.out.filter(o=>o.plan.cells[w-1].c!=='ok').map(o=>o.s);
+ cap.innerHTML=`Week ${w} of 12, <b>${monW(w)}</b>. `+(r?`${r.g}: <b>${k===bestRes(r)?`Antonelli ${pos(r.a)}, Russell ${pos(r.ru)}`:RES[k].n}</b>. `:'No race. ')+`Fans want ${fmt(t)} tees (×${m.lift[w-1].toFixed(2)}).`+(lands.length?` Reorder lands: ${lands.join(', ')}.`:'')+(outs.length?` <span style="color:var(--red)">Sold out: ${outs.join(', ')}.</span>`:'');
+}
+function stop(){clearInterval(timer);timer=null;$('season').classList.remove('playing');$('play').querySelector('span').textContent='Play the season'}
+function play(){
+ if(timer){stop();return}
+ if(RM.matches){setPW(12);return}
+ $('season').classList.add('playing');$('play').querySelector('span').textContent='Pause';
+ if(PW>=12)setPW(0);
+ $('season').scrollIntoView({behavior:'smooth',block:'nearest'});
+ timer=setInterval(()=>{if(PW>=12){stop();return}setPW(PW+1)},700);
+}
+$('play').addEventListener('click',play);
+$('toEnd').addEventListener('click',()=>{stop();setPW(12)});
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.wk');if(!c)return;stop();setPW(+c.dataset.w)});
+$('grid').addEventListener('keydown',e=>{const c=e.target.closest('.wk');if(!c||!/Enter| /.test(e.key))return;e.preventDefault();stop();setPW(+c.dataset.w)});
+addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight'&&PW<12){stop();setPW(PW+1)}if(e.key==='ArrowLeft'&&PW>0){stop();setPW(PW-1)}});
+
+// ---------- inputs ----------
+const rerender=()=>{stop();render()};
+$('controls').addEventListener('input',e=>{if(e.target.id!=='win'&&e.target.id!=='region')rerender()});
+$('controls').addEventListener('change',e=>{if(e.target.id!=='win'&&e.target.id!=='region')rerender()});
+$('cal').addEventListener('change',()=>{document.querySelectorAll('#presets button').forEach(b=>b.classList.remove('on'));rerender()});
+$('stock').addEventListener('input',rerender);
+$('exSize').addEventListener('change',()=>renderFormulas(M));
+$('win').addEventListener('change',()=>{setWindow(+$('win').value);buildCal();setPreset('real');rerender()});
+$('region').addEventListener('change',()=>{setStock($('region').value);rerender()});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPreset(b.dataset.p);rerender()});
+{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();if(!RM.matches&&!timer)setTimeout(play,350)}},{threshold:.45});io.observe($('grid'))}
+window.__model=model;window.__read=read;window.__setPW=setPW;
+render();
+
+}
+</script>
+</body>
+</html>
