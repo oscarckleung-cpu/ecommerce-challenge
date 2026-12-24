@@ -515,12 +515,12 @@ return {id:d.id,g:d.g,k:d.k,label:d.label,vlo:d.lo,vhi:d.hi,lo:lo,hi:hi,base:bas
 const COST=[
 {id:'price',k:'usd',v:95.66,min:1,max:500,label:'Average US price of the item',note:STOCK+' The average of the 198 sizes in initiative 1.'},
 {id:'gmc',k:'pct',v:50,min:1,max:90,label:'Gross margin',note:'My assumption, the same as the base case above.'},
-{id:'duty',k:'pct1',lo:26.5,hi:44.5,min:0,max:100,label:'US duty rate',note:'Low: cotton T-shirt from Bangladesh, 16.5% + 10% (Falmoran, 15 Oct 2026). High: man-made fibre T-shirt from Vietnam, 32% + 12.5%.'},
+{id:'duty',k:'pct1',lo:26.5,hi:44.5,min:0,max:100,label:'US duty rate',note:'Low: cotton T-shirt from Bangladesh, 16.5% + 10%. High: man-made fibre T-shirt from Vietnam, 32% + 12.5% (US tariff schedule; Falmoran, 15 Oct 2026).'},
 {id:'share',k:'pct',lo:35,hi:50,min:0,max:100,label:'Stock value used for duty in bulk, as a share of the US price',note:MINE},
-{id:'freight',k:'usd',lo:3,hi:5,min:0,max:50,label:'Air freight and handling in bulk, per item',note:'Average weight of 0.328&nbsp;kg (store product data, 23 Dec 2026) at $7 to $14 a kg (AVIO, Dec 2026), rounded up for handling.'},
+{id:'freight',k:'usd',lo:3,hi:5,min:0,max:50,label:'Air freight and handling in bulk, per item',note:'Average weight of 0.328&nbsp;kg (store product data, 23 Dec 2026) at $7 to $14 a kg, rounded up for handling. These are the USA to UK air rates AVIO publishes (Dec 2026), used as a guide for the UK to USA lane.'},
 {id:'post',k:'gbp',lo:12.17,hi:14.25,min:0,max:50,label:'Postage for a single parcel',note:'Royal Mail online price, small parcel up to 250&nbsp;g and 500&nbsp;g, 2026.'},
 {id:'fee',k:'gbp',v:.5,min:0,max:10,label:'Handling fee for prepaid duty',note:'Royal Mail, per parcel.'},
-{id:'fx',k:'fx',v:1.274,min:.5,max:3,label:'Exchange rate, US dollars for one pound',note:'Wise, 23 Dec 2026.'}
+{id:'fx',k:'fx',v:1.277,min:.5,max:3,label:'Exchange rate, US dollars for one pound',note:'Wise, 24 Dec 2026.'}
 ];
 function costDefaults(){const k={};COST.forEach(d=>{if('v' in d)k[d.id]=d.v;else{k[d.id+'Lo']=d.lo;k[d.id+'Hi']=d.hi}});return k}
 function costCalc(k){
