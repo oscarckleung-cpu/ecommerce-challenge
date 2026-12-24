@@ -259,7 +259,7 @@ tr.q td{color:var(--soft)}
 
 <section class="blk">
 <h2>Race results</h2>
-<p class="sub">Each race starts on the team's real best finish that weekend (Antonelli #12, Russell #63, 2026 race numbers). Change any result to ask what if. The Saudi Arabian GP was cancelled and the Bahrain GP was held at Sepang in October, so April has no races.</p>
+<p class="sub">Each race starts on the team's real best finish that weekend (Antonelli #12, Russell #63, 2026 race numbers). Change any result to ask what if. The Saudi Arabian GP did not take place and the Bahrain GP was held at Sepang in October, so April has no races.</p>
 <div class="scroll"><table class="stack" id="cal"></table></div>
 <p class="tiny" style="margin-top:8px">Results checked against formula1.com, f1-fansite.com and Wikipedia on 23 Dec 2026.</p>
 </section>
@@ -352,10 +352,13 @@ function setPreset(p){PRESET[p]().forEach((v,i)=>{if(v)$('r'+i).value=v});docume
 setPreset('real');setStock('all');
 
 function num(id,d){const v=parseFloat($(id).value);return isFinite(v)?v:d}
+// a typed number outside the box's own range is held at the nearest end of the range
+function lim(id,d){const e=$(id),lo=parseFloat(e.min),hi=parseFloat(e.max);let v=num(id,d);if(isFinite(lo)&&v<lo)v=lo;if(isFinite(hi)&&v>hi)v=hi;return v}
+function tidy(t){if(!t||t.type!=='number'||!t.id||t.id.indexOf('st-')===0)return;let v=lim(t.id,parseFloat(t.defaultValue));if(t.step==='1')v=Math.round(v);if(String(v)!==t.value)t.value=v}
 function read(){
- return{region:$('region').value,price:Math.max(1,num('price',45)),lead:Math.max(1,Math.round(num('lead',3))),
- z:parseFloat($('svc').value),cv:Math.max(0,num('cv',30))/100,e:Math.max(0,num('elas',1.6)),
- cover:Math.max(1,Math.round(num('cover',6))),pack:Math.max(1,Math.round(num('pack',12))),
+ return{region:$('region').value,price:lim('price',45),lead:Math.round(lim('lead',3)),
+ z:parseFloat($('svc').value),cv:lim('cv',30)/100,e:lim('elas',1.6),
+ cover:Math.round(lim('cover',6)),pack:Math.round(lim('pack',12)),
  res:RACES.map((r,i)=>r?$('r'+i).value:null),assume:$("planas").value,
  stock:SIZES.map(s=>Math.max(0,Math.round(num('st-'+s,0))))}
 }
@@ -635,7 +638,7 @@ addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))retu
 // ---------- inputs ----------
 const rerender=()=>{stop();render()};
 $('controls').addEventListener('input',e=>{if(e.target.id!=='win'&&e.target.id!=='region')rerender()});
-$('controls').addEventListener('change',e=>{if(e.target.id!=='win'&&e.target.id!=='region')rerender()});
+$('controls').addEventListener('change',e=>{tidy(e.target);if(e.target.id!=='win'&&e.target.id!=='region')rerender()});
 $('cal').addEventListener('change',()=>{document.querySelectorAll('#presets button').forEach(b=>b.classList.remove('on'));rerender()});
 $('stock').addEventListener('input',rerender);
 $('exSize').addEventListener('change',()=>renderFormulas(M));
