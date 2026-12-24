@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Impact model | E-commerce challenge tools by Oscar Leung</title>
+<meta name="description" content="An illustrative first-year business case for five e-commerce initiatives. Every input is visible and adjustable.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+/* Plain light values first. Browsers that know light-dark() also follow the visitor's dark setting. */
+:root{color-scheme:light;--bg:#fff;--quiet:#f3f3f3;--ink:#0a0a0a;--soft:#6b6b6b;--rule:#e3e3e3;--silver:#c3c8cf;--mid:#7d838b;--teal:#0e9e92;--red:#c8102e;--btn:#0a0a0a;--btnt:#fff;--btnh:#2a2a2a}
+@supports (color:light-dark(#000,#fff)){
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--quiet:light-dark(#f3f3f3,#161616);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e3e3e3,#2a2a2a);--silver:light-dark(#c3c8cf,#5d636b);--mid:light-dark(#7d838b,#8a9098);--teal:light-dark(#0e9e92,#25d0bf);--red:light-dark(#c8102e,#ff5a6e);--btn:light-dark(#0a0a0a,#f2f2f2);--btnt:light-dark(#fff,#0a0a0a);--btnh:light-dark(#2a2a2a,#d9d9d9)}
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--barh,66px) + 14px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main,main *,main ::before,main ::after{box-sizing:border-box}
+main *{min-width:0}
+main{font-variant-numeric:tabular-nums}
+main h1,main h2,main h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.015em;line-height:1.15;margin:0;text-wrap:balance}
+main h1{font-size:clamp(26px,3.2vw,36px);max-width:26em;padding-bottom:14px}
+main h2{font-size:22px}
+main h3{font-size:19px}
+main h4{font:600 15px/1.4 Inter,system-ui,sans-serif;margin:0}
+main p{margin:0 0 10px;max-width:76ch}
+main ul{margin:0;padding:0 0 0 18px}
+main li{margin:0 0 6px}
+main a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+main :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+main p a,main li a{padding-block:15px}
+main figure{margin:0}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+main [hidden]{display:none!important}
+.neg{color:var(--red)}
+.nw{white-space:nowrap}
+/* The shared brand line is wider than a phone, so on phones its byline drops to a second line. */
+@media(max-width:420px){nav.sitenav a.brand{white-space:normal}nav.sitenav a.brand small{display:block;margin-left:0}}
+.crumb{font-size:13px;color:var(--soft);padding-top:6px}
+.crumb a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin-left:-5px}
+.crumb span{color:var(--ink)}
+.lede{font-size:17px;max-width:62ch}
+.lede2{color:var(--soft)}
+main button,.btn{font:600 15px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:2px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;transition:background-color .15s}
+main button:hover,.btn:hover{background:var(--quiet)}
+main .pri{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+main .pri:hover{background:var(--btnh);border-color:var(--btnh)}
+
+/* scenario control and totals */
+.bar{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin-top:18px;padding:10px 0;background:var(--bg);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.scen{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.scen .k{font-size:13px;color:var(--soft)}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:2px}
+main .seg button{border:0;border-radius:0;min-width:62px;padding:0 14px;font-weight:500}
+main .seg button+button{border-left:1px solid var(--ink)}
+main .seg button:focus-visible{position:relative;z-index:1}
+main .seg button[aria-pressed=true]{background:var(--btn);color:var(--btnt);font-weight:600}
+main .seg button[aria-pressed=true]:hover{background:var(--btnh)}
+.tot{display:flex;margin:0 0 0 auto}
+.tot div{padding-left:20px;margin-left:20px;border-left:1px solid var(--rule)}
+.tot div:first-child{padding-left:0;margin-left:0;border-left:0}
+.tot dt{font-size:13px;line-height:1.4;color:var(--soft)}
+.tot dd{margin:0;font:600 21px/1.2 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+@media(max-width:999px){
+html{scroll-padding-top:14px;scroll-padding-bottom:calc(var(--toth,62px) + 14px)}
+body{padding-bottom:var(--toth,62px)}
+.bar{position:static}
+.scen .k{flex:0 0 100%;margin-bottom:-4px}
+main .seg button{min-width:52px;padding:0 12px}
+main #reset{padding:0 14px}
+.tot{position:fixed;z-index:6;left:0;right:0;bottom:0;margin:0;padding:8px max(4vw,16px) calc(8px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--ink);justify-content:space-between;gap:10px}
+.tot div{padding-left:0;margin-left:0;border-left:0}
+.tot dd{font-size:17px}
+}
+
+/* sections */
+section.blk{padding-top:40px}
+section.blk>h2{padding-top:20px;border-top:1px solid var(--rule);margin-bottom:6px}
+#by-initiative{padding-top:14px}
+#by-initiative>h2{border-top:0}
+.sub{color:var(--soft);margin-bottom:16px}
+.small{font-size:13px;color:var(--soft)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 48px;align-items:start}
+@media(min-width:1160px){.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,640px)}.cgrid.c2{grid-template-columns:minmax(0,1fr) minmax(0,460px)}}
+
+/* contribution chart */
+.ch svg{display:block;max-width:100%;overflow:visible}
+.ch text{font:14px Inter,system-ui,sans-serif;fill:var(--ink)}
+.ch .v{font-weight:600}
+.ch .v.neg{fill:var(--red)}
+.ch .ax{font-size:13px;fill:var(--soft)}
+.ch .grid{stroke:var(--rule);stroke-width:1}
+.ch .zero{stroke:var(--ink);stroke-width:1}
+.ch .axl{stroke:var(--rule);stroke-width:1}
+.ch .b{fill:var(--teal)}
+.ch .b.neg{fill:var(--red)}
+.ch .rng,.key .rng{stroke:var(--mid);stroke-width:1.5;fill:none}
+.ch .rin{stroke:var(--bg);stroke-width:1.5;fill:none}
+.key{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:12px 0 0;padding:0;font-size:13px;color:var(--soft)}
+.key li{margin:0;display:flex;align-items:center;gap:7px}
+.key i{flex:none;display:block;width:14px;height:10px;background:var(--teal)}
+.key i.r{background:var(--red)}
+.key i.lo{background:var(--mid)}
+.key i.hi{background:var(--ink)}
+.key i.ln{width:2px;height:14px;background:var(--ink)}
+.key i.mg{width:2px;height:14px;background:var(--teal)}
+.key svg{flex:none;display:block}
+
+/* tables */
+main table{border-collapse:collapse;width:100%;font-size:14px}
+main th,main td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--rule);vertical-align:baseline;font-weight:400}
+main th:first-child,main td:first-child{padding-left:0;text-align:left}
+main th:last-child,main td:last-child{padding-right:0}
+main thead th{font-size:13px;line-height:1.35;color:var(--soft);font-weight:500;border-bottom-color:var(--ink);vertical-align:bottom}
+main tfoot th,main tfoot td,main tr.sumrow th,main tr.sumrow td{font-weight:600}
+main tfoot th,main tfoot td{border-bottom:0;border-top:1px solid var(--ink)}
+.no{color:var(--soft);margin-right:.35em}
+@media(min-width:640px){.sumt tbody th{white-space:nowrap}}
+@media(max-width:639px){
+.sumt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sumt,.sumt tbody,.sumt tfoot{display:block}
+.sumt tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.sumt tfoot tr{border-bottom:0;border-top:1px solid var(--ink)}
+.sumt th,.sumt td{display:block;padding:0;border:0;text-align:left}
+.sumt tfoot th,.sumt tfoot td{border:0}
+.sumt th[scope=row]{grid-column:1/-1;font-weight:600}
+.sumt td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--soft)}
+}
+
+/* initiative blocks */
+.ini{padding-top:26px;margin-top:30px;border-top:1px solid var(--rule)}
+.ini:first-child{margin-top:8px}
+.inih{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 32px;margin-bottom:8px}
+.inih h3{margin-right:auto}
+.res{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0}
+.res dt{font-size:13px;line-height:1.4;color:var(--soft)}
+.res dd{margin:0;font:600 20px/1.2 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.logic{margin-bottom:14px}
+
+/* one row per input: label, slider, number box, low base high, source */
+.inputs{border-top:1px solid var(--ink)}
+.ihead{display:none}
+.inp{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab num" "sl sl" "lbh lbh" "src src";column-gap:16px;row-gap:2px;align-items:center;padding:12px 0 15px;border-bottom:1px solid var(--rule)}
+.lab{grid-area:lab;font-weight:500}
+.sl{grid-area:sl;position:relative;z-index:0}
+.num{grid-area:num;display:flex;align-items:center;gap:8px}
+.lbh{grid-area:lbh;display:flex;flex-wrap:wrap;gap:2px 18px;margin:0;font-size:13px}
+.lbh div{display:flex;gap:5px;align-items:baseline}
+.lbh dt{color:var(--soft)}
+.lbh dd{margin:0;border-bottom:2px solid transparent}
+.lbh .on dd{font-weight:600;border-bottom-color:var(--ink)}
+main p.src{margin:4px 0 0;max-width:none;font-size:13px;line-height:1.5;color:var(--soft)}
+.inp .src{grid-area:src}
+.tag{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid var(--mid);border-radius:2px;font-size:13px;line-height:1.45;color:var(--ink);white-space:nowrap}
+.tag.snap{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sl input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.sl input::-webkit-slider-runnable-track{height:2px;background:var(--mid);border:0;border-radius:0}
+.sl input::-moz-range-track{height:2px;background:var(--mid);border:0;border-radius:0}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:20px;height:20px;margin-top:-9px;border-radius:50%;background:var(--ink);border:2px solid var(--bg)}
+.sl input::-moz-range-thumb{box-sizing:border-box;width:20px;height:20px;border-radius:50%;background:var(--ink);border:2px solid var(--bg)}
+main .sl input:focus-visible{outline-offset:0}
+.ticks{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.ticks i{position:absolute;top:27px;width:1px;height:8px;margin-left:-.5px;background:var(--mid);left:calc(10px + (100% - 20px)*var(--p))}
+.ticks i.b{top:26px;width:2px;height:11px;margin-left:-1px;background:var(--ink)}
+.box{flex:none;display:flex;align-items:center;gap:3px;width:112px;min-height:46px;padding:0 10px;border:1px solid var(--mid);border-radius:2px;background:var(--bg);font-size:16px;color:var(--soft)}
+.box:focus-within{outline:2px solid var(--teal);outline-offset:1px}
+.box input{flex:1 1 0;width:100%;height:44px;margin:0;padding:0;border:0;background:transparent;color:var(--ink);font:16px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:right;-moz-appearance:textfield;appearance:textfield}
+main .box input:focus-visible{outline:0}
+.box input::-webkit-outer-spin-button,.box input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.u{font-size:13px;color:var(--soft);white-space:nowrap}
+.box:has([aria-invalid=true]){border-color:var(--red)}
+main p.msg{grid-column:1 / -1;margin:6px 0 0;max-width:none;font-size:13px;line-height:1.45;color:var(--red)}
+@media(min-width:700px){
+.inp{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 176px;grid-template-areas:"lab sl num" "src lbh lbh";column-gap:24px;padding:8px 0 13px}
+main p.src{margin:0;align-self:start}
+.lbh{align-self:start}
+}
+@media(min-width:1240px){
+.ihead,.inp{display:grid;grid-template-columns:minmax(0,216px) minmax(0,1fr) 176px 198px minmax(0,296px);column-gap:20px;align-items:center}
+.ihead{padding:8px 0;border-bottom:1px solid var(--ink);font-size:13px;font-weight:500;color:var(--soft)}
+.ihead .yv{grid-column:2 / span 2}
+.ihead .l3,.lbh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;text-align:right}
+.inp{grid-template-areas:"lab sl num lbh src";padding:4px 0}
+.lbh{align-self:center;font-size:14px}
+.lbh div{display:block}
+.lbh dt{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.lbh dd{display:inline-block}
+.lbh.one{display:block}
+.lbh.one dt{position:static;display:inline;width:auto;height:auto;margin:0 5px 0 0;overflow:visible;clip-path:none;font-size:13px}
+main p.src{align-self:center}
+}
+
+/* how each result adds up */
+.addup{margin-top:18px}
+.calc{margin:6px 0 0;border-top:1px solid var(--ink)}
+.calc>div{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.calc dt{grid-column:1;grid-row:1}
+.calc .main dt{font-weight:600}
+.calc dd{margin:0}
+.calc .v{grid-column:2;grid-row:1;text-align:right;font:500 16px/1.3 "Inter Tight",Inter,system-ui,sans-serif}
+.calc .main .v{font-weight:600;font-size:18px}
+.calc .w,.calc .x,.calc .y{grid-column:1 / -1}
+.calc .x,.calc .y{color:var(--soft);font-size:14px}
+@media(min-width:700px){
+.calc>div{grid-template-columns:minmax(0,236px) minmax(0,1fr) minmax(96px,auto);column-gap:24px}
+.calc dt{grid-row:1 / span 3}
+.calc .w,.calc .x,.calc .y{grid-column:2}
+.calc .v{grid-column:3;grid-row:1 / span 3;align-self:center}
+}
+
+/* what moves the total most */
+.tor{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink)}
+.tor li,.torh{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm chg" "tk tk";gap:4px 16px;align-items:center;margin:0;padding:10px 0;border-bottom:1px solid var(--rule)}
+.torh{grid-template-areas:"tk tk";padding:0 0 4px;border-bottom:0;font-size:13px;color:var(--soft)}
+.torh .hn,.torh .hc{display:none}
+.tor .nm{grid-area:nm}
+.tor .nm b{display:block;font-weight:500}
+.tor .nm span{display:block;font-size:13px;color:var(--soft)}
+.tor .chg{grid-area:chg;text-align:right;font:600 16px/1.3 "Inter Tight",Inter,system-ui,sans-serif}
+.tk{grid-area:tk;position:relative;min-height:26px;margin:0 70px}
+.tk i{position:absolute;top:50%;height:16px;margin-top:-8px}
+.tk .lo{background:var(--mid)}
+.tk .hi{background:var(--ink)}
+.tk .bl{top:0;bottom:0;height:auto;margin-top:0;width:1px;margin-left:-.5px;background:var(--ink)}
+.tk .e{position:absolute;top:50%;margin-top:-13px;font-size:13px;line-height:26px;white-space:nowrap}
+.tk .e.l{margin-right:6px}
+.tk .e.r{margin-left:6px}
+.torh .tk{min-height:22px}
+.torh .tk .bt{position:absolute;top:0;transform:translateX(-50%);line-height:22px;white-space:nowrap;color:var(--ink)}
+@media(min-width:900px){
+.tor li,.torh{grid-template-columns:minmax(0,320px) minmax(0,1fr) 104px;grid-template-areas:"nm tk chg";column-gap:24px;padding:8px 0}
+.torh{padding:0 0 4px}
+.torh .hn,.torh .hc{display:block}
+.torh .hc{text-align:right}
+.tor li .tk{align-self:stretch}
+.tk .bl{top:-8px;bottom:-9px}
+}
+
+/* US cost */
+.cc{position:relative}
+.cflag{position:relative;height:24px;font-size:13px}
+.cflag span{position:absolute;top:0;display:flex;align-items:center;gap:6px;white-space:nowrap;line-height:20px}
+.cflag span::before{content:"";flex:none;width:2px;height:14px;background:var(--teal)}
+.cflag span.r{flex-direction:row-reverse;transform:translateX(-100%)}
+.crow2{padding:6px 0 10px}
+.cl{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:5px}
+.cl b{font-weight:600;white-space:nowrap}
+.ctk{position:relative;height:16px;background:var(--quiet)}
+.ctk i{position:absolute;top:0;bottom:0;min-width:2px}
+.ctk .cb{background:var(--ink)}
+.ctk .cov{background:var(--red)}
+.ctk .cm{top:-5px;bottom:-5px;width:2px;min-width:0;margin-left:-1px;background:var(--teal)}
+.cax{position:relative;height:24px;margin-top:2px;font-size:13px;color:var(--soft)}
+.cax span{position:absolute;top:4px;transform:translateX(-50%);white-space:nowrap}
+.cax span:first-child{transform:none}
+.cax span:last-child{transform:translateX(-100%)}
+.concl{font-size:17px;max-width:70ch;margin-top:22px;text-wrap:pretty}
+#ctab{max-width:560px}
+.cin{margin-top:8px;border-top:1px solid var(--ink)}
+.crow{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 24px;align-items:center;padding:12px 0 14px;border-bottom:1px solid var(--rule)}
+.clab{font-weight:500}
+.cpair{display:flex;gap:16px}
+.cbox{display:flex;align-items:center;gap:8px}
+.cap{flex:none;width:30px;font-size:13px;color:var(--soft)}
+.crow p.src{margin:0}
+@media(min-width:900px){
+.crow{grid-template-columns:minmax(0,290px) 316px minmax(0,1fr);padding:6px 0}
+}
+.acts{margin-top:14px}
+.f2{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px;margin-top:10px}
+@media(min-width:800px){.f2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.f2>div{border-top:1px solid var(--rule);padding:16px 0 12px}
+.f2 h3{font-size:17px;margin-bottom:8px}
+.dl{margin-top:20px}
+@media(prefers-reduced-motion:reduce){main *,main ::before,main ::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="sitenav" aria-label="E-commerce challenge tools"><div class="in">
+<a class="brand" href="../">E-commerce challenge tools <small>by Oscar Leung</small></a>
+<div class="links">
+<a href="../stock/">Stock tracker</a>
+<a href="../forecast/">Demand forecast</a>
+<a href="../drop/">Race-win drop</a>
+<a href="../pole-pass/">Pole Pass</a>
+<a href="../model/" aria-current="page">Impact model</a>
+</div></div></nav>
+<p class="sitenote"><span>Unofficial concept by Oscar Leung. Not affiliated with or endorsed by the Mercedes F1 team. Volumes and margins are illustrative assumptions, not team figures.</span></p>
+
+<main class="wrap" id="main">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../">Tools</a> / <span aria-current="page">Impact model</span></nav>
+<h1>Base case: about $459,000 of added sales and $174,000 of contribution in year one</h1>
+<p class="lede">An illustrative estimate. Every volume and margin on this page is my assumption, not a team figure. Change any input and the totals update.</p>
+<p class="lede2">The model covers five initiatives in their first year, in US dollars. Four inputs are counts and prices from the <a href="../stock/">stock tracker</a> snapshot of the public stores on 23 December 2026, and they are tagged Store snapshot. Every other input is tagged Assumption.</p>
+<noscript><p>This page needs JavaScript to recalculate. The base case is about $459,000 of added sales and $174,000 of contribution in year one, and the full model is in the <a href="../files/initiative-model.xlsx">workbook (Excel)</a>.</p></noscript>
+
+<div class="bar" id="bar" role="region" aria-label="Scenario and totals">
+<div class="scen">
+<span class="k" id="scl">Scenario</span>
+<div class="seg" role="group" aria-labelledby="scl">
+<button type="button" data-sc="lo" aria-pressed="false">Low</button><button type="button" data-sc="base" aria-pressed="true">Base</button><button type="button" data-sc="hi" aria-pressed="false">High</button>
+</div>
+<button type="button" id="reset">Reset to base</button>
+</div>
+<dl class="tot" id="tot">
+<div><dt>Added sales</dt><dd id="tR">$458,847</dd></div>
+<div><dt>Contribution</dt><dd id="tC">$173,866</dd></div>
+<div><dt>Inputs</dt><dd id="tS">Base case</dd></div>
+</dl>
+</div>
+<p class="vh" id="live" role="status" aria-live="polite"></p>
+
+<section class="blk" id="by-initiative" aria-labelledby="h-ch">
+<h2 id="h-ch">Contribution by initiative</h2>
+<p class="sub">Year one, before set-up cost. Each bar is the contribution with the inputs as they are now. The thin line behind it runs from every input at low to every input at high.</p>
+<div class="cgrid">
+<figure class="ch">
+<div id="chart"></div>
+<ul class="key">
+<li><i></i>Contribution with the inputs as they are now</li>
+<li><svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><path class="rng" d="M1 1v10M23 1v10M1 6h22"/></svg>Every input at low to every input at high</li>
+<li id="keyneg" hidden><i class="r"></i>A red bar is a loss</li>
+</ul>
+</figure>
+<table class="sumt" id="sumt" role="table">
+<caption class="vh">Added sales and contribution by initiative, year one, US dollars</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Initiative</th><th scope="col" role="columnheader">Added sales</th><th scope="col" role="columnheader">Contribution</th><th scope="col" role="columnheader">Contribution, low case</th><th scope="col" role="columnheader">Contribution, high case</th></tr></thead>
+<tbody id="sumb" role="rowgroup"></tbody>
+<tfoot role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Total</th><td role="cell" id="sR" data-l="Added sales"></td><td role="cell" id="sC" data-l="Contribution"></td><td role="cell" id="sL" data-l="Contribution, low case"></td><td role="cell" id="sH" data-l="Contribution, high case"></td></tr></tfoot>
+</table>
+</div>
+</section>
+
+<section class="blk" id="inputs" aria-labelledby="h-in">
+<h2 id="h-in">Inputs and results, initiative by initiative</h2>
+<p class="sub">Each input has a slider and a number box. The marks under a slider show its low, base and high values, and the tall mark is the base. Each note says where the number comes from.</p>
+<div id="sections"></div>
+</section>
+
+<section class="blk" id="moves" aria-labelledby="h-mv">
+<h2 id="h-mv">What moves the total most</h2>
+<p class="sub" id="mvsub"></p>
+<div id="torbox"></div>
+<ul class="key">
+<li><i class="lo"></i>Input at its low value</li>
+<li><i class="hi"></i>Input at its high value</li>
+<li><i class="ln"></i>Base case</li>
+</ul>
+<p class="small" id="mvrest" style="margin-top:12px"></p>
+</section>
+
+<section class="blk" id="us-cost" aria-labelledby="h-us">
+<h2 id="h-us">Why initiative 1 moves stock in bulk</h2>
+<p class="sub">What it costs to get one average item from UK stock to a US customer, sent two ways. This is my estimate. The starting inputs describe the average of the 198 sizes in initiative 1: $95.66 and 0.328&nbsp;kg.</p>
+<div class="cgrid c2">
+<div>
+<figure>
+<div class="cc" id="cc"></div>
+<ul class="key">
+<li><i class="hi"></i>Cost per item, low to high estimate</li>
+<li id="keyover" hidden><i class="r"></i>Cost above the margin</li>
+<li><i class="mg"></i>Margin before extra cost</li>
+</ul>
+</figure>
+<p class="concl" id="concl"></p>
+<p id="x1ref"></p>
+</div>
+<div>
+<table id="ctab">
+<caption class="vh">Cost of getting one average item to a US customer, low and high estimate, US dollars</caption>
+<thead><tr><th scope="col">Per item</th><th scope="col">Low</th><th scope="col">High</th></tr></thead>
+<tbody id="ctb"></tbody>
+</table>
+</div>
+</div>
+<h3 style="margin-top:28px">Cost inputs</h3>
+<p class="sub" style="margin:6px 0 10px">These inputs feed this section only. Changing them does not change the totals above.</p>
+<div class="cin" id="cin"></div>
+<p class="acts"><button type="button" id="creset">Reset cost inputs</button></p>
+<div class="f2">
+<div>
+<h3>How the cost is worked out</h3>
+<ul>
+<li>Single parcel = US price × duty rate + (postage + handling fee) × exchange rate.</li>
+<li>Weekly bulk transfer = US price × stock value share × duty rate + air freight and handling.</li>
+<li>Margin before extra cost = US price × gross margin.</li>
+<li>A single parcel pays duty because the US duty exemption for small parcels has ended (Federal Register, 24 Jun 2026). The estimate charges it on the full US price.</li>
+</ul>
+</div>
+<div>
+<h3>What I do not know</h3>
+<ul>
+<li>Where each product is made, which sets the real duty rate. The store pages do not show it.</li>
+<li>The value that duty is charged on in a bulk transfer. The share of the US price used here is my assumption.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="blk" id="how" aria-labelledby="h-how">
+<h2 id="h-how">How it is worked out</h2>
+<p class="sub">Each initiative has its own short formula, shown under its inputs. The total is the five results added together.</p>
+<div class="f2">
+<div>
+<h3>What is included</h3>
+<ul>
+<li>The cost of the goods in every initiative, through the gross margin.</li>
+<li>Initiative 1: extra duty, freight and handling on each item sent from UK stock.</li>
+<li>Initiative 2: the cost of extra units that are left over and written off.</li>
+<li>Initiatives 3 and 4: only orders that would not have happened anyway count as added sales.</li>
+<li>Initiative 4: no discount cost, because early access is sold at full price.</li>
+<li>Initiative 5: the postage the store pays for each swap.</li>
+</ul>
+</div>
+<div>
+<h3>What is not included</h3>
+<ul>
+<li>Set-up cost and team time for any of the five, because I cannot see them.</li>
+<li>Overlap between initiatives. The total is a straight sum of the five.</li>
+<li>Anything after the first year.</li>
+<li>Any running cost that is not listed under what is included.</li>
+</ul>
+</div>
+<div>
+<h3>Scenarios</h3>
+<ul>
+<li>Low, Base and High set every input to its low, base or high value at the same time.</li>
+<li>For a cost, the low case uses the higher cost and the high case uses the lower cost.</li>
+<li>Any other mix of inputs shows as Custom.</li>
+</ul>
+</div>
+<div>
+<h3>Limits</h3>
+<ul>
+<li>Illustrative. Every volume and margin is my assumption and should be replaced with the store's own figures.</li>
+<li>The four Store snapshot inputs are from one day, 23 December 2026.</li>
+<li>US dollars at US list prices.</li>
+<li>Figures are rounded for display, so parts can differ from a total by a dollar.</li>
+</ul>
+</div>
+</div>
+<p class="dl">The same model is in the workbook, on the sheets Model, Bulk transfer and Sensitivity. At low, base and high this page gives the same totals as the workbook.</p>
+<p><a class="btn pri" href="../files/initiative-model.xlsx" download>Download the workbook (Excel)</a></p>
+</section>
+</main>
+
+<footer class="sitefoot"><div class="in">
+<p>Unofficial concept by Oscar Leung for an F1 e-commerce application. Not affiliated with or endorsed by the Mercedes F1 team; no official logos. Volumes and margins are illustrative assumptions, not team figures.</p>
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+/* model:start */
+// Every input of the model. Rates are held in per cent and divided by 100 in calc().
+// lo, base and hi are the low, base and high cases. min, max and step set the slider.
+// k: n = whole number, usd = US dollars, pct = per cent, pct1 = per cent with one decimal.
+const MINE='My assumption.';
+const STOCK='<a href="../stock/">Stock tracker</a>, <span class="nw">23 Dec 2026</span>.';
+const INPUTS=[
+{id:'gm',g:0,k:'pct',lo:45,base:50,hi:55,min:30,max:70,step:1,tag:'a',label:'Gross margin on a full-price item',note:MINE},
+{id:'s1',g:1,k:'n',u:'sizes',lo:198,base:198,hi:198,min:0,max:400,step:1,tag:'s',label:'Sizes sold out in the US, in stock in the UK',note:STOCK},
+{id:'p1',g:1,k:'usd',lo:95.66,base:95.66,hi:95.66,min:45.66,max:145.66,step:1,tag:'s',label:'Average US price of those sizes',note:STOCK},
+{id:'u1',g:1,k:'n',u:'orders',lo:4,base:10,hi:20,min:0,max:30,step:1,tag:'a',label:'US orders per size in a year',note:MINE},
+{id:'x1',g:1,k:'usd',lo:26,base:19,hi:12,min:0,max:60,step:.5,tag:'a',label:'Extra duty, freight and handling per item',note:'My estimate for a weekly bulk transfer: $12 to $26 an item, with the base at the midpoint. The low case uses the higher cost. See <a href="#us-cost">the US cost section</a>.'},
+{id:'s2',g:2,k:'n',u:'sizes',lo:433,base:433,hi:433,min:0,max:800,step:1,tag:'s',label:'Sizes sold out in both stores',note:STOCK},
+{id:'p2',g:2,k:'usd',lo:123.68,base:123.68,hi:123.68,min:73.68,max:173.68,step:1,tag:'s',label:'Average US price of those sizes',note:STOCK},
+{id:'h2',g:2,k:'pct',lo:10,base:20,hi:30,min:0,max:50,step:1,tag:'a',label:'Share worth buying deeper',note:MINE},
+{id:'u2',g:2,k:'n',u:'units',lo:10,base:15,hi:20,min:0,max:40,step:1,tag:'a',label:'Extra units sold per size',note:MINE},
+{id:'l2',g:2,k:'pct',lo:30,base:20,hi:10,min:0,max:60,step:1,tag:'a',label:'Extra units left over and written off',note:'My assumption, as a share of the extra units sold. The low case writes off more.'},
+{id:'w3',g:3,k:'n',u:'drops',lo:2,base:4,hi:6,min:0,max:13,step:1,tag:'a',label:'Race-win drops in a year',note:'My assumption. The team won 13 races in 2026.'},
+{id:'n3',g:3,k:'n',u:'fans',lo:1500,base:3000,hi:5000,min:0,max:10000,step:100,tag:'a',label:'Fans who reserve per drop',note:MINE},
+{id:'v3',g:3,k:'pct',lo:15,base:25,hi:35,min:0,max:60,step:1,tag:'a',label:'Reservations that become orders',note:MINE},
+{id:'p3',g:3,k:'usd',lo:45,base:45,hi:45,min:20,max:80,step:1,tag:'a',label:'T-shirt price',note:'US price of the 2026 Constructors\' World Championship T-shirt.'},
+{id:'i3',g:3,k:'pct',lo:40,base:50,hi:60,min:0,max:100,step:1,tag:'a',label:'Share that would not have bought anyway',note:MINE},
+{id:'d4',g:4,k:'n',u:'fans',lo:300,base:1000,hi:2500,min:0,max:5000,step:50,tag:'a',label:'Pass holders with an early window at each drop',note:'My assumption. The number of fans who play the predictor is not public.'},
+{id:'a4',g:4,k:'n',u:'drops',lo:6,base:12,hi:18,min:0,max:30,step:1,tag:'a',label:'Limited drops with an early window in a year',note:MINE},
+{id:'v4',g:4,k:'pct',lo:5,base:10,hi:15,min:0,max:40,step:1,tag:'a',label:'Pass holders who buy in their window',note:MINE},
+{id:'k4',g:4,k:'usd',lo:65,base:80,hi:95,min:40,max:140,step:1,tag:'a',label:'Average basket at full price',note:MINE},
+{id:'i4',g:4,k:'pct',lo:20,base:30,hi:40,min:0,max:100,step:1,tag:'a',label:'Share that would not have bought anyway',note:MINE},
+{id:'o5',g:5,k:'n',u:'orders',lo:5000,base:10000,hi:20000,min:0,max:40000,step:500,tag:'a',label:'Orders in the trial',note:MINE},
+{id:'t5',g:5,k:'pct',lo:4,base:6,hi:8,min:0,max:25,step:1,tag:'a',label:'Orders returned for size',note:'My assumption. It is cautious, as Coresight (May 2026) puts US online clothing returns at 23.4%.'},
+{id:'q5',g:5,k:'pct',lo:14,base:26,hi:38,min:0,max:60,step:1,tag:'a',label:'Refunds turned into swaps',note:'Range from stores on the Loop returns platform, Oct 2026: UK 14%, US 38%. The base is the midpoint.'},
+{id:'k5',g:5,k:'usd',lo:70,base:80,hi:90,min:40,max:140,step:1,tag:'a',label:'Average item price',note:MINE},
+{id:'x5',g:5,k:'usd',lo:15,base:12,hi:10,min:0,max:30,step:.5,tag:'a',label:'Postage the store pays per swap',note:'My assumption. The low case uses the higher postage.'}
+];
+// All inputs at one case: 'lo', 'base' or 'hi'.
+function preset(k){const v={};INPUTS.forEach(d=>{v[d.id]=d[k]});return v}
+// The five initiatives. r is added sales, c is contribution, in US dollars for year one.
+function calc(v){
+const gm=v.gm/100;
+const r1=v.s1*v.u1*v.p1, c1=v.s1*v.u1*(v.p1*gm-v.x1), b1=v.p1*gm;
+const h2=v.h2/100, l2=v.l2/100;
+const r2=v.s2*h2*v.u2*v.p2, left2=r2*(1-gm)*l2, c2=r2*gm-left2;
+const v3=v.v3/100, i3=v.i3/100;
+const r3=v.w3*v.n3*v3*v.p3*i3, c3=r3*gm;
+const v4=v.v4/100, i4=v.i4/100;
+const r4=v.d4*v.a4*v4*v.k4*i4, c4=r4*gm;
+const t5=v.t5/100, q5=v.q5/100;
+const r5=v.o5*t5*q5*v.k5, c5=v.o5*t5*q5*(v.k5*gm-v.x5);
+return {r:[r1,r2,r3,r4,r5],c:[c1,c2,c3,c4,c5],R:r1+r2+r3+r4+r5,C:c1+c2+c3+c4+c5,b1:b1,left2:left2};
+}
+// One input at a time from its low to its high value, every other input at base. Largest change first.
+function sensitivity(){
+const b=preset('base'), base=calc(b).C;
+return INPUTS.filter(d=>d.lo!==d.hi).map(d=>{
+const lo=calc(Object.assign({},b,{[d.id]:d.lo})).C, hi=calc(Object.assign({},b,{[d.id]:d.hi})).C;
+return {id:d.id,g:d.g,k:d.k,label:d.label,vlo:d.lo,vhi:d.hi,lo:lo,hi:hi,base:base,swing:hi-lo};
+}).sort((p,q)=>Math.abs(q.swing)-Math.abs(p.swing));
+}
+// US cost of one item sent from UK stock. Inputs with a low and a high estimate have two values.
+const COST=[
+{id:'price',k:'usd',v:95.66,min:1,max:500,label:'Average US price of the item',note:STOCK+' The average of the 198 sizes in initiative 1.'},
+{id:'gmc',k:'pct',v:50,min:1,max:90,label:'Gross margin',note:'My assumption, the same as the base case above.'},
+{id:'duty',k:'pct1',lo:26.5,hi:44.5,min:0,max:100,label:'US duty rate',note:'Low: cotton T-shirt from Bangladesh, 16.5% + 10% (Falmoran, 15 Oct 2026). High: man-made fibre T-shirt from Vietnam, 32% + 12.5%.'},
+{id:'share',k:'pct',lo:35,hi:50,min:0,max:100,label:'Stock value used for duty in bulk, as a share of the US price',note:MINE},
+{id:'freight',k:'usd',lo:3,hi:5,min:0,max:50,label:'Air freight and handling in bulk, per item',note:'Average weight of 0.328&nbsp;kg (store product data, 23 Dec 2026) at $7 to $14 a kg (AVIO, Dec 2026), rounded up for handling.'},
+{id:'post',k:'gbp',lo:12.17,hi:14.25,min:0,max:50,label:'Postage for a single parcel',note:'Royal Mail online price, small parcel up to 250&nbsp;g and 500&nbsp;g, 2026.'},
+{id:'fee',k:'gbp',v:.5,min:0,max:10,label:'Handling fee for prepaid duty',note:'Royal Mail, per parcel.'},
+{id:'fx',k:'fx',v:1.274,min:.5,max:3,label:'Exchange rate, US dollars for one pound',note:'Wise, 23 Dec 2026.'}
+];
+function costDefaults(){const k={};COST.forEach(d=>{if('v' in d)k[d.id]=d.v;else{k[d.id+'Lo']=d.lo;k[d.id+'Hi']=d.hi}});return k}
+function costCalc(k){
+const o={bulkDuty:[],bulkFreight:[],bulk:[],oneDuty:[],onePost:[],one:[]};
+['Lo','Hi'].forEach((s,i)=>{
+const duty=k['duty'+s]/100, share=k['share'+s]/100;
+o.bulkDuty[i]=k.price*share*duty;
+o.bulkFreight[i]=k['freight'+s];
+o.bulk[i]=o.bulkDuty[i]+o.bulkFreight[i];
+o.oneDuty[i]=k.price*duty;
+o.onePost[i]=(k['post'+s]+k.fee)*k.fx;
+o.one[i]=o.oneDuty[i]+o.onePost[i];
+});
+o.margin=k.price*(k.gmc/100);
+return o;
+}
+// Round half away from zero on the value as a spreadsheet shows it, so binary noise cannot flip a half.
+function roundTo(x,d){
+if(!isFinite(x))return x;
+const p=Math.pow(10,d);
+const r=Math.round(Number((Math.abs(Number(x.toPrecision(12)))*p).toPrecision(12)))/p;
+return x<0&&r!==0?-r:r;
+}
+/* model:end */
+
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const NF=[0,1,2,3].map(d=>new Intl.NumberFormat('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d}));
+const MINUS='\u2212', TIMES='\u00d7';
+const num=(x,d)=>{const r=roundTo(x,d);return (r<0?MINUS:'')+NF[d].format(Math.abs(r))};
+const usd0=x=>{const r=roundTo(x,0);return (r<0?MINUS:'')+'$'+NF[0].format(Math.abs(r))};
+const usd2=x=>{const r=roundTo(x,2);return (r<0?MINUS:'')+'$'+NF[2].format(Math.abs(r))};
+const KIND={
+n:{dp:0,step:1,f:x=>num(x,0),box:x=>String(x)},
+usd:{dp:2,step:.01,pre:'$',unit:'US dollars',f:usd2,box:x=>x.toFixed(2)},
+gbp:{dp:2,step:.01,pre:'£',unit:'pounds',f:x=>'£'+num(x,2),box:x=>x.toFixed(2)},
+pct:{dp:0,step:1,suf:'%',unit:'per cent',f:x=>num(x,0)+'%',box:x=>String(x)},
+pct1:{dp:1,step:.1,suf:'%',unit:'per cent',f:x=>num(x,1)+'%',box:x=>x.toFixed(1)},
+fx:{dp:3,step:.001,pre:'$',unit:'US dollars for one pound',f:x=>'$'+num(x,3),box:x=>x.toFixed(3)}
+};
+const BY={};INPUTS.forEach(d=>{BY[d.id]=d});
+const N=x=>num(x,0), D=usd2, P=x=>num(x,0)+'%', P1=x=>num(x,1)+'%';
+const SCN={lo:'Low case',base:'Base case',hi:'High case',custom:'Custom'};
+const RANGE={lo:calc(preset('lo')),hi:calc(preset('hi'))};
+
+const INI=[
+{n:1,t:'Share stock between stores',logic:'US orders for sizes that are sold out in the US but in stock in the UK are filled from UK stock, so each one is an added sale, less the extra duty, freight and handling.',
+calc:[
+{k:'Added sales',main:1,w:`sizes ${TIMES} US orders per size ${TIMES} average US price`,x:v=>`${N(v.s1)} ${TIMES} ${N(v.u1)} ${TIMES} ${D(v.p1)}`,val:(v,m)=>usd0(m.r[0]),neg:(v,m)=>m.r[0]},
+{k:'Contribution',main:1,w:`sizes ${TIMES} US orders per size ${TIMES} (average US price ${TIMES} gross margin ${MINUS} extra cost per item)`,x:v=>`${N(v.s1)} ${TIMES} ${N(v.u1)} ${TIMES} (${D(v.p1)} ${TIMES} ${P(v.gm)} ${MINUS} ${D(v.x1)})`,val:(v,m)=>usd0(m.c[0]),neg:(v,m)=>m.c[0]},
+{k:'Break-even extra cost per item',w:`average US price ${TIMES} gross margin`,x:v=>`${D(v.p1)} ${TIMES} ${P(v.gm)}`,val:(v,m)=>usd2(m.b1),neg:(v,m)=>m.b1,
+y:(v,m)=>{const k=roundTo(m.b1-v.x1,2);return `At ${D(v.x1)} of extra cost, each item ${k>0?'keeps '+D(k):k<0?'loses '+D(-k):'breaks even'}.`}}
+]},
+{n:2,t:'Spot size demand early',logic:'Spotting demand by size early lets the store buy deeper on a share of the sizes that sell out in both stores, so each of those sizes sells extra units, less the cost of any extra units left over.',
+calc:[
+{k:'Added sales',main:1,w:`sizes sold out in both stores ${TIMES} share worth buying deeper ${TIMES} extra units sold per size ${TIMES} average US price`,x:v=>`${N(v.s2)} ${TIMES} ${P(v.h2)} ${TIMES} ${N(v.u2)} ${TIMES} ${D(v.p2)}`,val:(v,m)=>usd0(m.r[1]),neg:(v,m)=>m.r[1]},
+{k:'Cost of extra units left over',w:`added sales ${TIMES} (1 ${MINUS} gross margin) ${TIMES} extra units left over and written off`,x:(v,m)=>`${usd0(m.r[1])} ${TIMES} (1 ${MINUS} ${P(v.gm)}) ${TIMES} ${P(v.l2)}`,val:(v,m)=>usd0(m.left2),neg:()=>0},
+{k:'Contribution',main:1,w:`added sales ${TIMES} gross margin ${MINUS} cost of extra units left over`,x:(v,m)=>`${usd0(m.r[1])} ${TIMES} ${P(v.gm)} ${MINUS} ${usd0(m.left2)}`,val:(v,m)=>usd0(m.c[1]),neg:(v,m)=>m.c[1]}
+]},
+{n:3,t:'Reserve before the race',logic:'Fans reserve a race-win T-shirt before the race, a share of the reservations become orders, and only orders that would not have happened anyway count as added sales.',
+calc:[
+{k:'Added sales',main:1,w:`race-win drops in a year ${TIMES} fans who reserve per drop ${TIMES} reservations that become orders ${TIMES} T-shirt price ${TIMES} share that would not have bought anyway`,x:v=>`${N(v.w3)} ${TIMES} ${N(v.n3)} ${TIMES} ${P(v.v3)} ${TIMES} ${D(v.p3)} ${TIMES} ${P(v.i3)}`,val:(v,m)=>usd0(m.r[2]),neg:(v,m)=>m.r[2]},
+{k:'Contribution',main:1,w:`added sales ${TIMES} gross margin`,x:(v,m)=>`${usd0(m.r[2])} ${TIMES} ${P(v.gm)}`,val:(v,m)=>usd0(m.c[2]),neg:(v,m)=>m.c[2]}
+]},
+{n:4,t:'Early access for predictions',logic:'Predictor points build a fan pass, higher pass levels get an earlier window to buy limited drops at full price, and only orders that would not have happened anyway count as added sales.',
+calc:[
+{k:'Added sales, at full price',main:1,w:`pass holders with an early window ${TIMES} limited drops in a year ${TIMES} pass holders who buy in their window ${TIMES} average basket at full price ${TIMES} share that would not have bought anyway`,x:v=>`${N(v.d4)} ${TIMES} ${N(v.a4)} ${TIMES} ${P(v.v4)} ${TIMES} ${D(v.k4)} ${TIMES} ${P(v.i4)}`,val:(v,m)=>usd0(m.r[3]),neg:(v,m)=>m.r[3]},
+{k:'Contribution',main:1,w:`added sales ${TIMES} gross margin`,x:(v,m)=>`${usd0(m.r[3])} ${TIMES} ${P(v.gm)}`,val:(v,m)=>usd0(m.c[3]),neg:(v,m)=>m.c[3]}
+]},
+{n:5,t:'Easier size exchanges',logic:'When an order comes back because of its size, an easier exchange turns some refunds into swaps, which keeps the sale for the price of one more postage.',
+calc:[
+{k:'Added sales, as sales kept',main:1,w:`orders in the trial ${TIMES} orders returned for size ${TIMES} refunds turned into swaps ${TIMES} average item price`,x:v=>`${N(v.o5)} ${TIMES} ${P(v.t5)} ${TIMES} ${P(v.q5)} ${TIMES} ${D(v.k5)}`,val:(v,m)=>usd0(m.r[4]),neg:(v,m)=>m.r[4]},
+{k:'Contribution',main:1,w:`orders in the trial ${TIMES} orders returned for size ${TIMES} refunds turned into swaps ${TIMES} (average item price ${TIMES} gross margin ${MINUS} postage per swap)`,x:v=>`${N(v.o5)} ${TIMES} ${P(v.t5)} ${TIMES} ${P(v.q5)} ${TIMES} (${D(v.k5)} ${TIMES} ${P(v.gm)} ${MINUS} ${D(v.x5)})`,val:(v,m)=>usd0(m.c[4]),neg:(v,m)=>m.c[4]}
+]}
+];
+
+const state=preset('base');
+const els={};
+let last=null, chartW=0;
+
+function put(el,text,value){el.textContent=text;el.classList.toggle('neg',value<0&&text.charAt(0)===MINUS)}
+
+/* ---------- inputs ---------- */
+function boxHTML(id,K,d,val,labels,desc){
+return `<span class="box">${K.pre?`<span aria-hidden="true">${K.pre}</span>`:''}<input type="number" id="${id}" inputmode="decimal" min="${d.min}" max="${d.max}" step="${K.step}" value="${K.box(val)}"${labels?` aria-labelledby="${labels}"`:''}${desc?` aria-describedby="${desc}"`:''}>${K.suf?`<span aria-hidden="true">${K.suf}</span>`:''}</span>`;
+}
+// A number typed outside an input's range is held at the nearest end. This says so in words, next to the input.
+function rangeNote(n,m,d,K,get){
+let timer=0, out=false;
+const text=done=>`Out of range. This input takes ${K.f(d.min)} to ${K.f(d.max)}, so ${done?'it was set to':'the page uses'} ${K.f(get())}.`;
+const off=()=>{clearTimeout(timer);out=false;n.removeAttribute('aria-invalid');m.hidden=true;m.textContent=''};
+return {off:off,
+typed:x=>{if(x>=d.min&&x<=d.max){off();return}clearTimeout(timer);out=true;n.setAttribute('aria-invalid','true');timer=setTimeout(()=>{m.textContent=text(false);m.hidden=false},500)},
+left:()=>{if(!out)return;clearTimeout(timer);n.removeAttribute('aria-invalid');m.textContent=text(true);m.hidden=false}};
+}
+function rowHTML(d){
+const K=KIND[d.k], pos=x=>((x-d.min)/(d.max-d.min)).toFixed(4);
+const same=d.lo===d.hi;
+const ticks=same?`<i class="b" style="--p:${pos(d.base)}"></i>`:`<i style="--p:${pos(d.lo)}"></i><i style="--p:${pos(d.hi)}"></i><i class="b" style="--p:${pos(d.base)}"></i>`;
+return `<div class="inp" id="row-${d.id}" role="group" aria-labelledby="lab-${d.id}">
+<label class="lab" id="lab-${d.id}" for="n-${d.id}">${d.label}</label>
+<div class="sl"><input type="range" id="s-${d.id}" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.base}" aria-labelledby="lab-${d.id}"><span class="ticks" aria-hidden="true">${ticks}</span></div>
+<div class="num">${boxHTML('n-'+d.id,K,d,d.base,'','u-'+d.id+' m-'+d.id)}<span class="u${d.u?'':' vh'}" id="u-${d.id}">${d.u||K.unit}</span></div>
+${same?`<dl class="lbh one"><div data-p="base"><dt>Every case</dt><dd>${K.f(d.base)}</dd></div></dl>`:`<dl class="lbh"><div data-p="lo"><dt>Low</dt><dd>${K.f(d.lo)}</dd></div><div data-p="base"><dt>Base</dt><dd>${K.f(d.base)}</dd></div><div data-p="hi"><dt>High</dt><dd>${K.f(d.hi)}</dd></div></dl>`}
+<p class="src"><span class="tag${d.tag==='s'?' snap':''}">${d.tag==='s'?'Store snapshot':'Assumption'}</span>${d.note}</p>
+<p class="msg" id="m-${d.id}" role="status" hidden></p>
+</div>`;
+}
+function buildSections(){
+const head='<div class="ihead" aria-hidden="true"><span>Input</span><span class="yv">Your value</span><span class="l3"><span>Low</span><span>Base</span><span>High</span></span><span>Where the number comes from</span></div>';
+const rows=g=>INPUTS.filter(d=>d.g===g).map(rowHTML).join('');
+let h=`<section class="ini" id="shared" aria-labelledby="h-shared"><div class="inih"><h3 id="h-shared">Shared by all five initiatives</h3></div><p class="logic">The gross margin turns added sales into contribution in every initiative.</p><div class="inputs">${head}${rows(0)}</div></section>`;
+INI.forEach(I=>{
+h+=`<section class="ini" id="i${I.n}" aria-labelledby="h-i${I.n}"><div class="inih"><h3 id="h-i${I.n}"><span class="no">${I.n}</span>${I.t}</h3>
+<dl class="res"><div><dt>Added sales</dt><dd id="r${I.n}"></dd></div><div><dt>Contribution</dt><dd id="c${I.n}"></dd></div>${I.n===1?'<div><dt>Break-even extra cost per item</dt><dd id="b1"></dd></div>':''}</dl></div>
+<p class="logic">${I.logic}</p>
+<div class="inputs">${head}${rows(I.n)}</div>
+<h4 class="addup" id="au${I.n}">How it adds up</h4>
+<dl class="calc" aria-labelledby="au${I.n}">${I.calc.map((c,j)=>`<div${c.main?' class="main"':''}><dt>${c.k}</dt><dd class="w">${c.w}</dd><dd class="x" id="x${I.n}-${j}"></dd>${c.y?`<dd class="y" id="y${I.n}-${j}"></dd>`:''}<dd class="v" id="v${I.n}-${j}"></dd></div>`).join('')}</dl></section>`;
+});
+$('sections').innerHTML=h;
+INPUTS.forEach(d=>{
+const K=KIND[d.k], s=$('s-'+d.id), n=$('n-'+d.id), p={};
+$('row-'+d.id).querySelectorAll('.lbh div').forEach(q=>{p[q.dataset.p]=q});
+const note=rangeNote(n,$('m-'+d.id),d,K,()=>state[d.id]);
+els[d.id]={s:s,n:n,p:p,note:note};
+s.addEventListener('input',()=>{note.off();setInput(d.id,Number(s.value),'s');render()});
+n.addEventListener('input',()=>{const t=n.value.trim(), x=Number(t);if(t===''||!isFinite(x))return;setInput(d.id,x,'n');note.typed(x);render()});
+const tidy=()=>{n.value=K.box(state[d.id]);note.left()};
+n.addEventListener('change',tidy);n.addEventListener('blur',tidy);
+setInput(d.id,d.base);
+});
+}
+// Sets one input, keeps its slider and number box in step, and marks which case it matches.
+function setInput(id,val,src){
+const d=BY[id], K=KIND[d.k], e=els[id];
+val=Math.min(d.max,Math.max(d.min,roundTo(val,K.dp)));
+state[id]=val;
+if(src!=='s')e.s.value=val;
+if(src!=='n')e.n.value=K.box(val);
+e.s.setAttribute('aria-valuetext',K.f(val)+(d.u?' '+d.u:''));
+Object.keys(e.p).forEach(k=>e.p[k].classList.toggle('on',val===d[k]));
+}
+function applyCase(k){INPUTS.forEach(d=>{els[d.id].note.off();setInput(d.id,d[k])});render()}
+
+/* ---------- results ---------- */
+function buildSummary(){
+$('sumb').innerHTML=INI.map((I,i)=>`<tr role="row"><th scope="row" role="rowheader"><span class="no">${I.n}</span>${I.t}</th><td role="cell" id="sr${I.n}" data-l="Added sales"></td><td role="cell" id="sc${I.n}" data-l="Contribution"></td><td role="cell" id="sl${I.n}" data-l="Contribution, low case"></td><td role="cell" id="sh${I.n}" data-l="Contribution, high case"></td></tr>`).join('');
+INI.forEach((I,i)=>{put($('sl'+I.n),usd0(RANGE.lo.c[i]),RANGE.lo.c[i]);put($('sh'+I.n),usd0(RANGE.hi.c[i]),RANGE.hi.c[i])});
+put($('sL'),usd0(RANGE.lo.C),RANGE.lo.C);put($('sH'),usd0(RANGE.hi.C),RANGE.hi.C);
+}
+let liveTimer=0;
+function render(){
+const v=state, m=calc(v);last=m;
+put($('tR'),usd0(m.R),m.R);put($('tC'),usd0(m.C),m.C);
+const sc=['lo','base','hi'].find(k=>INPUTS.every(d=>v[d.id]===d[k]))||'custom';
+$('tS').textContent=SCN[sc];
+document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sc===sc)));
+INI.forEach((I,i)=>{
+put($('r'+I.n),usd0(m.r[i]),m.r[i]);put($('c'+I.n),usd0(m.c[i]),m.c[i]);
+put($('sr'+I.n),usd0(m.r[i]),m.r[i]);put($('sc'+I.n),usd0(m.c[i]),m.c[i]);
+I.calc.forEach((c,j)=>{
+$('x'+I.n+'-'+j).textContent=c.x(v,m);
+put($('v'+I.n+'-'+j),c.val(v,m),c.neg(v,m));
+if(c.y)$('y'+I.n+'-'+j).textContent=c.y(v,m);
+});
+});
+put($('b1'),usd2(m.b1),m.b1);
+put($('sR'),usd0(m.R),m.R);put($('sC'),usd0(m.C),m.C);
+$('keyneg').hidden=!m.c.some(x=>roundTo(x,0)<0);
+drawChart();
+costRef();
+clearTimeout(liveTimer);
+liveTimer=setTimeout(()=>{$('live').textContent=`Added sales ${usd0(m.R)}. Contribution ${usd0(m.C)}. Inputs: ${SCN[sc]}.`},700);
+}
+
+/* ---------- contribution chart, inline SVG drawn at its real width ---------- */
+function nice(x){const p=Math.pow(10,Math.floor(Math.log10(x))), f=x/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p}
+function drawChart(){
+const m=last, W=chartW;if(!m||!W)return;
+const ROW=52, BY0=27, BH=14, AX=5*ROW+2, H=AX+26;
+const val=m.c, lo=RANGE.lo.c, hi=RANGE.hi.c;
+let d0=Math.min(0,...val,...lo,...hi), d1=Math.max(0,...val,...lo,...hi);
+if(d1-d0<=0)d1=d0+1;
+const X0=1, X1=W-1, X=x=>Math.round(X0+(x-d0)/(d1-d0)*(X1-X0));
+const step=nice((d1-d0)/Math.max(2,Math.floor(W/120)));
+const ticks=[];
+for(let t=Math.ceil(d0/step)*step;t<=d1+step*1e-9;t+=step)ticks.push(Math.abs(t)<step*1e-9?0:t);
+const desc='Contribution in year one with the inputs as they are now. '+INI.map((I,i)=>`${I.n} ${I.t}: ${usd0(val[i])}, between ${usd0(lo[i])} with every input at low and ${usd0(hi[i])} with every input at high.`).join(' ');
+let s=`<title id="cht">Contribution by initiative in year one, US dollars</title><desc id="chd">${desc}</desc>`;
+INI.forEach((I,i)=>{
+const y=i*ROW, top=y+BY0, cy=top+BH/2, v=val[i], z=X(0), xv=X(v);
+const a=Math.min(lo[i],hi[i]), b=Math.max(lo[i],hi[i]);
+s+=`<text x="0" y="${y+17}">${I.n} ${I.t}</text><text class="v${roundTo(v,0)<0?' neg':''}" x="${W}" y="${y+17}" text-anchor="end">${usd0(v)}</text>`;
+s+=`<path class="grid" d="${ticks.filter(t=>t!==0).map(t=>`M${X(t)+.5} ${top-4}v${BH+8}`).join('')}"/>`;
+s+=`<path class="rng" d="M${X(a)} ${cy}H${X(b)}M${X(a)} ${cy-5}v10M${X(b)} ${cy-5}v10"/>`;
+if(v!==0){
+const bx=Math.min(z,xv), bw=Math.max(1,Math.abs(xv-z));
+s+=`<rect class="b${v<0?' neg':''}" x="${bx}" y="${top}" width="${bw}" height="${BH}"/>`;
+// the part of the range line that the bar hides is drawn again on top, in the page colour
+const p=Math.max(a,Math.min(0,v)), q=Math.min(b,Math.max(0,v));
+if(q>p){
+let dd=`M${X(p)} ${cy}H${X(q)}`;
+if(a>Math.min(0,v)&&a<Math.max(0,v))dd+=`M${X(a)} ${cy-5}v10`;
+if(b>Math.min(0,v)&&b<Math.max(0,v))dd+=`M${X(b)} ${cy-5}v10`;
+s+=`<path class="rin" d="${dd}"/>`;
+}
+}
+s+=`<path class="zero" d="M${z+.5} ${top-4}v${BH+8}"/>`;
+});
+s+=`<path class="axl" d="M${X0} ${AX+.5}H${X1}"/>`;
+ticks.forEach(t=>{
+const x=X(t), label=usd0(t), half=label.length*4+2;
+const anchor=x-half<0?'start':x+half>W?'end':'middle';
+s+=`<text class="ax" x="${anchor==='start'?0:anchor==='end'?W:x}" y="${AX+19}" text-anchor="${anchor}">${label}</text>`;
+});
+$('chart').innerHTML=`<svg role="img" aria-labelledby="cht chd" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+}
+
+/* ---------- what moves the total most ---------- */
+function buildMoves(){
+const S=sensitivity(), top=S.slice(0,8), rest=S.slice(8), base=S[0].base;
+const a=Math.min(...top.map(s=>Math.min(s.lo,s.hi,base))), b=Math.max(...top.map(s=>Math.max(s.lo,s.hi,base)));
+const pc=x=>((x-a)/(b-a)*100).toFixed(2)+'%', w=(x,y)=>(Math.abs(y-x)/(b-a)*100).toFixed(2)+'%';
+const seg=(c,x,y)=>`<i class="${c}" style="left:${pc(Math.min(x,y))};width:${w(x,y)}"></i>`;
+let h=`<div class="torh" aria-hidden="true"><span class="hn">Input</span><div class="tk"><span class="bt" style="left:${pc(base)}">Base ${usd0(base)}</span></div><span class="hc">Change</span></div><ol class="tor">`;
+top.forEach(s=>{
+const K=KIND[s.k], l=Math.min(s.lo,s.hi), r=Math.max(s.lo,s.hi);
+h+=`<li data-id="${s.id}"><div class="nm"><b>${s.label}</b><span>${s.g?'Initiative '+s.g:'All five initiatives'}: ${K.f(s.vlo)} at low, ${K.f(s.vhi)} at high</span><span class="vh">Total contribution ${usd0(s.lo)} at low and ${usd0(s.hi)} at high.</span></div>
+<div class="tk" aria-hidden="true">${seg('lo',s.lo,base)}${seg('hi',base,s.hi)}<i class="bl" style="left:${pc(base)}"></i><span class="e l" style="right:calc(100% - ${pc(l)})">${usd0(l)}</span><span class="e r" style="left:${pc(r)}">${usd0(r)}</span></div>
+<div class="chg"><span class="vh">Change </span>${s.swing<0?MINUS:'+'}${usd0(Math.abs(s.swing))}</div></li>`;
+});
+$('torbox').innerHTML=h+'</ol>';
+$('mvsub').textContent=`Each bar moves one input from its low value to its high value and keeps every other input at base, where contribution is ${usd0(base)}. The eight largest are shown, with total contribution at each end. These bars stay at the base case and do not move with the sliders.`;
+const flat=INPUTS.length-S.length, WORD=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
+$('mvrest').textContent=`The first two move the total most, so I would replace those with real numbers first. The other ${rest.length} inputs with a range each move the total by ${usd0(Math.max(...rest.map(s=>Math.abs(s.swing))))} or less. ${WORD[flat]||flat} input${flat===1?' has':'s have'} one value in every case, so ${flat===1?'it moves':'they move'} nothing here.`;
+}
+
+/* ---------- US cost ---------- */
+const kstate=costDefaults(), knotes={};
+function buildCost(){
+$('cin').innerHTML=COST.map(d=>{
+const K=KIND[d.k];
+const one='v' in d;
+const cell=(s,cap)=>`<span class="cbox"><span class="cap" id="cap-${d.id}${s}">${cap}</span>${boxHTML('k-'+d.id+s,K,d,d[s.toLowerCase()],`cl-${d.id} cap-${d.id}${s}`,`ku-${d.id} km-${d.id}${s}`)}</span>`;
+return `<div class="crow" role="group" aria-labelledby="cl-${d.id}">${one?`<label class="clab" id="cl-${d.id}" for="k-${d.id}">${d.label}</label>`:`<span class="clab" id="cl-${d.id}">${d.label}</span>`}
+<div class="cpair">${one?boxHTML('k-'+d.id,K,d,d.v,'',`ku-${d.id} km-${d.id}`):cell('Lo','Low')+cell('Hi','High')}<span class="vh" id="ku-${d.id}">${K.unit}</span></div>
+<p class="src">${d.note}</p>${(one?['']:['Lo','Hi']).map(q=>`<p class="msg" id="km-${d.id}${q}" role="status" hidden></p>`).join('')}</div>`;
+}).join('');
+Object.keys(kstate).forEach(key=>{
+const d=COST.find(q=>q.id===key.replace(/(Lo|Hi)$/,'')), K=KIND[d.k], n=$('k-'+key);
+const note=knotes[key]=rangeNote(n,$('km-'+key),d,K,()=>kstate[key]);
+n.addEventListener('input',()=>{const t=n.value.trim(), x=Number(t);if(t===''||!isFinite(x))return;kstate[key]=Math.min(d.max,Math.max(d.min,roundTo(x,K.dp)));note.typed(x);renderCost()});
+const tidy=()=>{n.value=K.box(kstate[key]);note.left()};
+n.addEventListener('change',tidy);n.addEventListener('blur',tidy);
+});
+}
+function resetCost(){
+const k=costDefaults();
+Object.keys(k).forEach(key=>{kstate[key]=k[key];knotes[key].off();const d=COST.find(q=>q.id===key.replace(/(Lo|Hi)$/,''));$('k-'+key).value=KIND[d.k].box(k[key])});
+renderCost();
+}
+// One sentence that is true for the figures shown. It works from the rounded figures, so it agrees with the table to the cent.
+function costSentence(r){
+const m=roundTo(r.margin,2), up=(p,q)=>p-q;
+const s=r.one.map(x=>roundTo(x,2)).sort(up), b=r.bulk.map(x=>roundTo(x,2)).sort(up);
+const pc=x=>{const q=roundTo(x/m*100,0);return q>=100&&x<m?'just under 100%':num(q,0)+'%'};
+const sOver=s[0]>=m, sPart=!sOver&&s[1]>=m, bRoom=b[1]<m, bPart=!bRoom&&b[0]<m;
+const one=sOver?`A single parcel costs the whole ${usd2(m)} margin or more at both ends of the estimate`
+:sPart?`A single parcel takes ${pc(s[0])} of the ${usd2(m)} margin at the low estimate and all of it or more at the high estimate`
+:`A single parcel takes ${s[0]===s[1]?pc(s[0]):pc(s[0])+' to '+pc(s[1])} of the ${usd2(m)} margin`;
+const bulk=bRoom?`a weekly bulk transfer leaves ${b[0]===b[1]?usd2(m-b[0]):usd2(m-b[1])+' to '+usd2(m-b[0])} of it`
+:bPart?`a weekly bulk transfer leaves ${usd2(m-b[0])} of it at the low estimate and nothing at the high estimate`
+:`a weekly bulk transfer costs the whole margin or more${sOver||sPart?' as well':''}`;
+return one+((sOver||sPart)===bRoom?', while ':', and ')+bulk+'.';
+}
+function renderCost(){
+const r=costCalc(kstate), m=r.margin;
+const rows=[['Single parcel per order',r.one],['Weekly bulk transfer',r.bulk]];
+const top=Math.max(...r.one,...r.bulk,m)*1.04, step=nice(top/4), d1=Math.ceil(top/step)*step;
+const pc=x=>(Math.max(0,Math.min(d1,x))/d1*100).toFixed(2)+'%';
+const mp=m/d1*100;
+let over=false;
+let h=`<div class="cflag"><span${mp>55?' class="r"':''} style="left:${pc(m)}">Margin ${usd2(m)} at ${P(kstate.gmc)}</span></div>`;
+rows.forEach(([name,x])=>{
+const a=Math.min(...x), b=Math.max(...x);
+let bar=`<i class="cb" style="left:${pc(a)};width:${pc(b-a)}"></i>`;
+if(roundTo(b,2)>roundTo(m,2)){over=true;bar+=`<i class="cov" style="left:${pc(Math.max(a,m))};width:${pc(b-Math.max(a,m))}"></i>`}
+h+=`<div class="crow2"><div class="cl"><span>${name}</span><b>${usd2(a)} to ${usd2(b)}</b></div><div class="ctk">${bar}<i class="cm" style="left:${pc(m)}"></i></div></div>`;
+});
+h+='<div class="cax">';
+for(let t=0;t<=d1+step*1e-9;t+=step)h+=`<span style="left:${pc(t)}">${usd0(t)}</span>`;
+h+='</div>';
+const cc=$('cc');
+cc.innerHTML=h;
+cc.setAttribute('role','img');
+cc.setAttribute('aria-label',`Cost per average item. Single parcel per order: ${usd2(Math.min(...r.one))} to ${usd2(Math.max(...r.one))}. Weekly bulk transfer: ${usd2(Math.min(...r.bulk))} to ${usd2(Math.max(...r.bulk))}. Margin before extra cost: ${usd2(m)} at ${P(kstate.gmc)}.`);
+$('keyover').hidden=!over;
+const tr=(name,x,cls)=>`<tr${cls?' class="sumrow"':''}><th scope="row">${name}</th><td>${usd2(x[0])}</td><td>${usd2(x[1])}</td></tr>`;
+$('ctb').innerHTML=tr('Single parcel: US duty',r.oneDuty)+tr('Single parcel: postage and fee',r.onePost)+tr('Single parcel: total',r.one,1)
++tr('Weekly bulk: US duty',r.bulkDuty)+tr('Weekly bulk: freight and handling',r.bulkFreight)+tr('Weekly bulk: total',r.bulk,1)
++`<tr class="sumrow"><th scope="row">Margin before extra cost</th><td colspan="2">${usd2(m)}</td></tr>`;
+$('concl').textContent=costSentence(r);
+costRef();
+}
+function costRef(){
+const r=costCalc(kstate), a=roundTo(Math.min(...r.bulk),2), b=roundTo(Math.max(...r.bulk),2), x=state.x1;
+$('x1ref').textContent=`Initiative 1 uses ${usd2(x)} an item for this cost, which is ${x<a?'below':x>b?'above':'inside'} the weekly bulk range of ${usd2(a)} to ${usd2(b)}.`;
+}
+
+/* ---------- start ---------- */
+buildSections();
+buildSummary();
+buildMoves();
+buildCost();
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>applyCase(b.dataset.sc)));
+$('reset').addEventListener('click',()=>applyCase('base'));
+$('creset').addEventListener('click',resetCost);
+const measure=()=>{
+const w=Math.floor($('chart').getBoundingClientRect().width);
+if(w&&w!==chartW){chartW=w;drawChart()}
+root.style.setProperty('--barh',$('bar').offsetHeight+'px');
+root.style.setProperty('--toth',$('tot').offsetHeight+'px');
+};
+chartW=Math.floor($('chart').getBoundingClientRect().width);
+render();
+renderCost();
+measure();
+let raf=0;
+const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(measure)};
+if('ResizeObserver' in window){const ro=new ResizeObserver(later);ro.observe($('chart'));ro.observe($('bar'));ro.observe($('tot'))}
+window.addEventListener('resize',later);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+})();
+</script>
+</body>
+</html>
