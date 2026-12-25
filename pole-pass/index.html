@@ -176,8 +176,9 @@ tr.me td:first-child{box-shadow:inset 2px 0 0 var(--teal)}
 .cmp th.you{color:var(--ink);box-shadow:inset 0 -3px 0 var(--teal)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 24px;margin-top:20px}
 .prod .ph{background:var(--q);aspect-ratio:4/3.3;position:relative;overflow:hidden}
-.prod .ph svg{width:100%;height:100%;display:block;transition:transform .5s var(--out)}
-.prod:hover .ph svg{transform:scale(1.03)}
+.prod .ph svg,.prod .ph img{width:100%;height:100%;display:block;transition:transform .5s var(--out)}
+.prod .ph img{object-fit:contain}
+.prod:hover .ph svg,.prod:hover .ph img{transform:scale(1.03)}
 .prod .ph .tag{position:absolute;left:10px;top:10px;background:var(--bg)}
 .prod h3{margin-top:12px}
 .prod .price{font-size:14px;margin-top:3px}
@@ -276,8 +277,8 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
       </div>
       <div id="levelNow"></div>
     </div>
-    <h2 style="margin-top:56px">Upcoming drops</h2>
-    <p class="note" style="margin-top:6px">Each drop opens to the highest level first, then steps down to everyone. Products, prices and stock are sample data.</p>
+    <h2 style="margin-top:56px">Example drops</h2>
+    <p class="note" style="margin-top:6px;max-width:74ch">Each drop opens to the highest level first, then steps down to everyone. Five of the six products are real: their names, photos and prices are from the team's US store on 23 December 2026. The race-win tee is a concept design. Drop sizes, times and level rules are sample data.</p>
     <div class="grid" id="drops"></div>
     <div class="rules3">
       <div><strong>0%</strong><p>No discounts. Everyone pays the same price; levels only change when you can buy.</p></div>
@@ -288,7 +289,7 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
 
   <section class="view" id="v-store" aria-labelledby="h-st">
     <h2 id="h-st">Store team view</h2>
-    <p class="note" style="margin-top:6px">Pole Pass is pitched as an upgrade to the team's existing race predictors: fans keep predicting each race, and their points also build a pass level that opens early access to drops, never discounts. The picks in this demo are simplified, and a real version would keep the team's own questions. This view shows how a merch team would check that it sells. All figures are sample data for one made-up drop: a 1,500-unit Las Vegas night race cap.</p>
+    <p class="note" style="margin-top:6px">Pole Pass is pitched as an upgrade to the team's existing race predictors: fans keep predicting each race, and their points also build a pass level that opens early access to drops, never discounts. The picks in this demo are simplified, and a real version would keep the team's own questions. This view shows how a merch team would check that it sells. All figures are sample data for one made-up drop of 1,500 special-edition caps.</p>
     <div class="sum">
       <div><strong class="num">80%</strong><span>of units sold in early windows, the most allowed</span></div>
       <div><strong class="num">11 min</strong><span>for the public 20% to sell out</span></div>
@@ -312,7 +313,7 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
   </section>
 </main>
 
-<footer>Unofficial concept by Oscar Leung for an F1 e-commerce application. Not affiliated with or endorsed by the team. Team and sponsor marks appear only on the car picture. Race facts are real; sales, fan and stock figures are sample data. No real payments.</footer>
+<footer>Unofficial concept by Oscar Leung for an F1 e-commerce application. Not affiliated with or endorsed by the team. Team and sponsor marks appear only on the car picture and on the store's own product photos. Race facts are real; sales, fan and stock figures are sample data. No real payments.</footer>
 
 <script>
 {
@@ -389,13 +390,16 @@ const TIERS=[
  {k:'Grid',a:'GR',min:2500,perk:'48 h early, plus members-only items'}];
 const PERKS=[['Drop reminders',1,1,1,1],['Reserve your size before a drop',0,1,1,1],['Early window on everyday drops',0,'2 h','24 h','48 h'],['Limited replicas, 300 or fewer',0,0,1,1],['Members-only colourways',0,0,0,1],['Items per fan in early windows','–',2,2,2]];
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+/* Five of the six drops are real products from the team's public US store (names, photos and prices as listed on 23 December 2026).
+   The race-win tee is a concept design, because it cannot exist before the race. Drop sizes, times and level rules are sample data. */
+const SHOT='https://cdn.shopify.com/s/files/1/0665/3126/2712/files/';
 const DROPS=[
- {n:'Race-win tee',price:45,sub:'Printed only if Russell or Antonelli wins. Sold for 72 hours, made to order.',flag:1,h:{Grid:120,'Pit Wall':60,Garage:30},sh:'tee',c:'#eceef1'},
- {n:'Las Vegas night race cap',price:38,sub:'1,500 made for round 22.',pub:[4,18],h:{Grid:48,'Pit Wall':24,Garage:2},sh:'cap',c:'#16181c'},
- {n:'Antonelli title helmet, half scale',price:240,sub:'300 numbered replicas of his 2026 helmet.',pub:[3,18],h:{Grid:48,'Pit Wall':24},sh:'helm',c:'#d4d8de'},
- {n:'2028 team jacket',price:165,sub:'Early look before launch day.',pub:[5,10],h:{Grid:48},sh:'jacket',c:'#16181c'},
- {n:'Members-only hoodie, teal',price:85,sub:'Only Grid level can buy it.',pub:[2,18],h:{Grid:0},only:'Grid',sh:'hood',c:'#1c7d75'},
- {n:'Pit crew mug',price:22,sub:'Restock, everyone at the same time.',pub:[1,12],h:{},sh:'mug',c:'#f7f7f7'}];
+ {n:'Race-win tee',price:45,sub:'Printed only if Russell or Antonelli wins. Sold for 72 hours, made to order.',flag:1,h:{Grid:120,'Pit Wall':60,Garage:30},sh:'tee',c:'#eceef1',bg:'#f3f3f3'},
+ {n:'2026 Special Edition Miami Driver Cap Pink',price:55,im:'KR2383_1_Photography_Front.jpg?v=1775125454',bg:'#ecedef',sub:'Race special. Sample drop: 1,500 caps.',pub:[4,18],h:{Grid:48,'Pit Wall':24,Garage:2},sh:'cap',c:'#16181c'},
+ {n:'Kimi Antonelli 2026 Mini Bell Helmet Replica 1:2',price:240,im:'4100527_KA_Mini_Helmet_1.jpg?v=1774973906',bg:'#ecedef',sub:'Half-scale replica. Sample drop: 300 helmets.',pub:[3,18],h:{Grid:48,'Pit Wall':24},sh:'helm',c:'#d4d8de'},
+ {n:'Mens Las Vegas Jacket Black',price:200,im:'KT6348_1_APPAREL_Photography_Front_Center_View_grey.jpg?v=1789555620',bg:'#e9eef2',sub:'Race special. Sample rule: Grid sees it two days before launch.',pub:[5,10],h:{Grid:48},sh:'jacket',c:'#16181c'},
+ {n:'Mens Mexico City Hoody Green',price:120,im:'KY7105_1_APPAREL_Photography_Front_Center_View_grey.jpg?v=1789554901',bg:'#eaeff3',sub:'Race special. Sample rule: a run that only Grid can buy.',pub:[2,18],h:{Grid:0},only:'Grid',sh:'hood',c:'#1c7d75'},
+ {n:'DNA Bottle Black',price:30,im:'KF1783_2_HARDWARE_Photography_Back_Center_View_grey.jpg?v=1767866508',bg:'#ecedef',sub:'Everyday item. Restocks open to everyone at the same time.',pub:[1,12],h:{},sh:'mug',c:'#f7f7f7'}];
 const FANS=[['Rhea_Laps',2860,58],['boxboxbex',2710,71],['apexhunter',2590,40],['DRSzone_Dan',2380,62],['Mila.K',2240,35],['torque_tom',2105,49],['slipstreamSam',1990,77],['NoorRaces',1875,44],['lateBraker',1760,30],['ChiaraP',1650,52],['gridwalk_gus',1530,23],['jules_sector3',1420,66]];
 const FUNNEL=[['Players this season',48210,1],['Locked picks for the round',31900,1],['Had an early window for the cap',9400,0],['Opened the drop in their window',6150,0],['Bought in an early window',1200,0]];
 const BYTIER=[['Grid','48 h',62],['Pit Wall','24 h',41],['Garage','2 h',14],['Public','none',2]];
@@ -586,8 +590,12 @@ function renderDrops(){
   const tiers=Object.entries(d.h),mine=d.only?(d.only===t.k?0:null):(d.h[t.k]??0),listed=tiers.some(([k])=>k===t.k);
   const rows=tiers.map(([k,h])=>`<div class="${k===t.k?'you':''}"><span>${esc(k)}</span><span>${d.only?'Only this level':esc(when(d,h))}</span></div>`).join('')+(d.only?'':`<div class="${listed?'':'you'}"><span>${tiers.length?'Everyone else':'Everyone'}</span><span>${esc(when(d,0))}</span></div>`);
   const tag=mine===null?`<span class="tag s">Grid only</span>`:mine?`<span class="tag t">You: ${d.flag?mine+' min':mine+' h'} early</span>`:'';
-  return `<article class="prod"><div class="ph">${art[d.sh](d.c)}${tag}</div><h3>${esc(d.n)}</h3><div class="price num">$${d.price} <span class="note">sample price</span></div><p class="sub">${esc(d.sub)}</p><div class="when">${rows}</div>${d.flag?`<a class="btn" style="margin-top:14px;width:100%" href="${DROP_URL}">Reserve your size</a>`:''}</article>`}).join('');
+  const pic=d.im?`<img src="${SHOT+d.im}&amp;width=640" width="640" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(d.n)}, product photo from the team's US store" data-sh="${d.sh}" data-c="${d.c}">`:art[d.sh](d.c);
+  return `<article class="prod"><div class="ph"${d.bg?` style="background:${d.bg}"`:''}>${pic}${tag}</div><h3>${esc(d.n)}</h3><div class="price num">$${d.price} <span class="note">${d.im?'US store price':'sample price · concept design'}</span></div><p class="sub">${esc(d.sub)}</p><div class="when">${rows}</div>${d.flag?`<a class="btn" style="margin-top:14px;width:100%" href="${DROP_URL}">Reserve your size</a>`:''}</article>`}).join('');
 }
+
+/* if a store photo cannot load, the drawing of that item takes its place */
+$('drops').addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!art[i.dataset.sh])return;i.parentNode.style.background='';i.outerHTML=art[i.dataset.sh](i.dataset.c)},true);
 
 /* store team */
 function renderStore(){
