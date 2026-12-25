@@ -389,9 +389,15 @@ function renderFan(){
     <div class="status"><p class="lead">You're still reserved for future race winner tees. Players of <a href="${GAME}">Pole Pass</a> can buy drops before general sale.</p></div>`;
   }
   P.innerHTML=h+body;
+  const open_=S.won&&!S.claimed&&left().ms>0;
+  const next=S.claimed?'Order placed. Start over to try the other result.'
+    :S.won?(open_?`${esc(d.last)} won, so the size is held for 72 hours. Buy on the phone, or skip ahead a day at a time.`:'The hold has ended and the shirt is on general sale. Start over to run it again.')
+    :S.joined?(S.lost?'No win, so the reservation carries over to the next race. Choose a win to see the hold, or start over.':'Size reserved. Now choose the race result.')
+    :`Choose a race result to see what the fan gets. If no size is reserved yet, the demo reserves ${S.size} for ${esc(d.last)} first.`;
   $('demo').innerHTML=`<p class="cap">Demo controls</p>
-   <div class="two"><button class="btn" id="win"${S.joined&&!S.won?'':' disabled'}>${esc(d.last)} wins</button><button class="btn sec" id="lose"${S.joined&&!S.won?'':' disabled'}>No win</button></div>
-   <div class="two"><button class="btn sec" id="skip"${S.won&&!S.claimed&&left().ms>0?'':' disabled'}>Skip 24 hours</button><button class="btn sec" id="reset">Start over</button></div>`;
+   <div class="two"><button class="btn" id="win"${S.won?' disabled':''}>${esc(d.last)} wins</button><button class="btn sec" id="lose"${S.won?' disabled':''}>No win</button></div>
+   <div class="two"><button class="btn sec" id="skip"${open_?'':' disabled'}>Skip 24 hours</button><button class="btn sec" id="reset">Start over</button></div>
+   <p class="note" id="demoNext" role="status">${next}</p>`;
 }
 
 /* ---------- store team view ---------- */
@@ -445,7 +451,19 @@ function renderStaff(){
   <div class="blk"><h2>Latest reservations</h2>
    <table><thead><tr><th>Name</th><th>Driver</th><th>Size</th><th>Region</th></tr></thead><tbody>${L.slice(-5).reverse().map(x=>`<tr${x.me?' style="background:var(--sub)"':''}><td>${esc(x.n)}</td><td>${drv(x.d).last}</td><td>${x.s}</td><td>${esc(x.r)}</td></tr>`).join('')}</tbody></table></div>
   <div class="afoot">Sample data: ${fmt(BASE.length)} generated reservations, stock and purchase rates. Purchase curve assumes 74% of holds buy, half of them within about 6 hours. Race facts are real.</div>`;
-  A.innerHTML=h;
+  /* The scenario bar holds the hours slider. If the bar were replaced while a visitor drags the slider, the drag would end after one step.
+     So once the bar exists it stays where it is, and everything around it is redrawn. */
+  const tp=document.createElement('template');tp.innerHTML=h;
+  const neu=[...tp.content.children],old=[...A.children],k=old.findIndex(n=>n.classList.contains('scen'));
+  if(k<0||old.length!==neu.length||!neu[k].classList.contains('scen'))A.innerHTML=h;
+  else old.forEach((n,i)=>{
+    if(i!==k){n.replaceWith(neu[i]);return}
+    const keep=n.querySelector('label.slide'),fresh_=neu[i].querySelector('label.slide'),ki=keep.querySelector('input'),fi=fresh_.querySelector('input');
+    keep.querySelector('output').textContent=fresh_.querySelector('output').textContent;
+    if(ki.value!==fi.value)ki.value=fi.value;
+    if(dragging)return;   // the rest of the bar waits until the mouse or finger lets go, so the slider does not change width under it
+    [...n.children].forEach(c=>{if(c!==keep)c.remove()});
+    let before=true;[...neu[i].children].forEach(c=>{if(c===fresh_){before=false;return}before?n.insertBefore(c,keep):n.appendChild(c)})});
   if(!introDone){A.classList.add('intro');setTimeout(()=>A.classList.remove('intro'),900);introDone=true}
   drawChart(pts,hrs,heldTot);tween();
 }
@@ -476,7 +494,7 @@ function render(){renderFan();renderStaff();save();const st=[S.joined,S.won,S.ch
 $('tFan').onclick=()=>show('fan');$('tStaff').onclick=()=>show('staff');
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v==='fan'||v==='staff')show(v)});
 const phone=$('phone'),demo=$('demo');
-const act={guideB(){S.guide=!S.guide},win(){S.won=true;S.wonAt=Date.now();S.skip=0;S.lost=false;S.pushSeen=false;S.sH=null},lose(){S.lost=true},
+const act={guideB(){S.guide=!S.guide},win(){S.joined=true;S.won=true;S.wonAt=Date.now();S.skip=0;S.lost=false;S.pushSeen=false;S.sH=null},lose(){S.joined=true;S.lost=true},
   push(){S.pushSeen=true},claim(){S.checkout=true;S.pushSeen=true},back(){S.checkout=false},edit(){S.joined=false},leave(){S.joined=false;S.lost=false},
   skip(){S.skip+=24*3600e3;S.pushSeen=true;if(left().ms<=0)S.checkout=false},reset(){const v=S.view;S=fresh();S.view=v}};
 function click(e){const b=e.target.closest('button');if(!b)return;
@@ -506,7 +524,14 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   if(b.id==='live'){S.sH=null;renderStaff();save();return}
   if(b.id==='csv'){const tbl=[...$('regT').rows].map(tr=>[...tr.cells].map(c=>c.textContent.replace(/,/g,'')).join(',')).join('\n');
     const u=URL.createObjectURL(new Blob([tbl+'\n'],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='bahrain-2027-race-winner-tee-by-region.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);$('toast').textContent='CSV file downloaded.'}});
-panel.addEventListener('input',e=>{if(e.target.id==='hrs'){S.sH=+e.target.value;renderStaff();save();const r=$('hrs');r&&r.focus()}});
+let hrsFrame=0,dragging=false;
+const dragEnd=()=>{if(dragging){dragging=false;renderStaff()}};
+panel.addEventListener('pointerdown',e=>{if(e.target.id==='hrs')dragging=true});
+addEventListener('pointerup',dragEnd);addEventListener('pointercancel',dragEnd);addEventListener('blur',dragEnd);
+panel.addEventListener('change',e=>{if(e.target.id==='hrs')dragEnd()});
+panel.addEventListener('input',e=>{if(e.target.id!=='hrs')return;S.sH=+e.target.value;
+  const o=e.target.parentNode.querySelector('output');if(o)o.textContent=`${S.sH} of 72`;
+  if(!hrsFrame)hrsFrame=requestAnimationFrame(()=>{hrsFrame=0;renderStaff();save()})});
 let lastW=0;const ro=new ResizeObserver(()=>{const w=panel.clientWidth;if(w!==lastW){lastW=w;renderStaff()}});ro.observe(panel);
 let tick=0;
 setInterval(()=>{if(S.won&&!S.claimed&&!S.checkout&&$('clk')){const t=left();$('clk').textContent=`${two(t.h)}:${two(t.m)}:${two(t.s)}`}
