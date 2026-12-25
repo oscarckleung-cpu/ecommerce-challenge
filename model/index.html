@@ -155,6 +155,9 @@ main p.src{margin:4px 0 0;max-width:none;font-size:13px;line-height:1.5;color:va
 .inp .src{grid-area:src}
 .tag{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid var(--mid);border-radius:2px;font-size:13px;line-height:1.45;color:var(--ink);white-space:nowrap}
 .tag.snap{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+main p a.tag{padding:0 6px;color:var(--bg);text-decoration:none}
+main p a.tag::after{content:" \2192"}
+main p a.tag:hover{text-decoration:underline;text-underline-offset:2px}
 .sl input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
 .sl input::-webkit-slider-runnable-track{height:2px;background:var(--mid);border:0;border-radius:0}
 .sl input::-moz-range-track{height:2px;background:var(--mid);border:0;border-radius:0}
@@ -626,7 +629,7 @@ return `<div class="inp" id="row-${d.id}" role="group" aria-labelledby="lab-${d.
 <div class="sl"><input type="range" id="s-${d.id}" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.base}" aria-labelledby="lab-${d.id}"><span class="ticks" aria-hidden="true">${ticks}</span></div>
 <div class="num">${boxHTML('n-'+d.id,K,d,d.base,'','u-'+d.id+' m-'+d.id)}<span class="u${d.u?'':' vh'}" id="u-${d.id}">${d.u||K.unit}</span></div>
 ${same?`<dl class="lbh one"><div data-p="base"><dt>Every case</dt><dd>${K.f(d.base)}</dd></div></dl>`:`<dl class="lbh"><div data-p="lo"><dt>Low</dt><dd>${K.f(d.lo)}</dd></div><div data-p="base"><dt>Base</dt><dd>${K.f(d.base)}</dd></div><div data-p="hi"><dt>High</dt><dd>${K.f(d.hi)}</dd></div></dl>`}
-<p class="src"><span class="tag${d.tag==='s'?' snap':''}">${d.tag==='s'?'Store snapshot':'Assumption'}</span>${d.note}</p>
+<p class="src">${d.tag==='s'?'<a class="tag snap" href="../stock/" title="Open the stock tracker this number comes from">Store snapshot</a>':'<span class="tag">Assumption</span>'}${d.note}</p>
 <p class="msg" id="m-${d.id}" role="status" hidden></p>
 </div>`;
 }
