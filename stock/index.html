@@ -66,6 +66,9 @@ main button,a.btn{font:600 14px/1.2 Inter,system-ui,sans-serif;min-height:44px;p
 main button:hover{background:var(--quiet)}
 main button.pri,a.btn{background:var(--ink);color:var(--bg)}
 main button.pri:hover,a.btn:hover{background:var(--press);border-color:var(--press)}
+main button:active{background:var(--silver);transition-duration:0s}
+main button.pri:active,a.btn:active{background:var(--soft);border-color:var(--soft)}
+main button:disabled{opacity:.4;cursor:default;background:var(--bg)}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 main select,main input{font:16px/1.2 Inter,system-ui,sans-serif;width:100%;min-height:44px;padding:0 12px;border-radius:2px;border:1px solid var(--mid);background:var(--bg);color:var(--ink)}
 main select:hover,main input:hover{border-color:var(--ink)}
@@ -243,7 +246,7 @@ main select:hover,main input:hover{border-color:var(--ink)}
 <button type="button" id="reset">Reset</button>
 </form>
 <div class="bar">
-<p class="count" id="count" role="status" aria-live="polite">Showing 181 of 181 products</p>
+<p class="count" id="count" role="status" aria-live="polite">181 products</p>
 <ul class="legend" role="list" aria-label="How to read the size chips">
 <li><span class="c in" aria-hidden="true"><span>M</span></span>In stock</li>
 <li><span class="c out" aria-hidden="true"><span>M</span></span>Sold out</li>
@@ -322,10 +325,25 @@ var SIZE={'ADULT':'Adult','YOUTH':'Youth','One Size':'One size'};
 function $(id){return document.getElementById(id)}
 function setText(el,t){t=String(t);if(el.textContent!==t)el.textContent=t}
 
+/* search: small letters, no apostrophes, and two spellings the stores do not use (hoodie, tee shirt) read as the ones they do (hoody, t-shirt) */
+function plain(s){return String(s).toLowerCase().replace(/['\u2018\u2019`]/g,'').replace(/\bt(?:ee)?[\s-]*shirts?/g,'tshirt').replace(/hoodi(?:es?)?|hoodys/g,'hoody')}
+/* one typed word matches a name when it is part of one of the name's words or, typed with a hyphen or with no gap,
+   runs across words that follow each other. A word that is part of some name as it stands ("shorts") has to reach
+   two letters into the second word, so it does not bring up "short sleeve"; any other word ("offw") only one. */
+function hit(p,w,loose){
+  var j=w.replace(/-/g,''),ph=w.replace(/-+/g,' ').trim(),i,r;
+  if(!j||p.find.indexOf(j)>=0||p.find.indexOf(ph)>=0)return true;
+  for(i=0;i<p.runs.length;i++){
+    r=p.runs[i];
+    if(r[0]===j||(j.length>=r[1]+(loose?0:1)&&r[0].lastIndexOf(j,0)===0))return true;
+  }
+  return false;
+}
+
 /* work out the state of every size: cover (UK in, US out), bothout, bothin, usonly */
 var tot={cover:0,bothout:0,bothin:0,usonly:0};
 P.forEach(function(p){
-  var n={cover:0,bothout:0,bothin:0,usonly:0},i,uk,us,k;
+  var n={cover:0,bothout:0,bothin:0,usonly:0},i,j,uk,us,k,w;
   p.st=[];
   for(i=0;i<p.z.length;i++){
     uk=p.uk.charAt(i)==='1';us=p.us.charAt(i)==='1';
@@ -334,6 +352,10 @@ P.forEach(function(p){
   }
   p.n=n;
   p.key=p.t.toLowerCase();
+  /* for the search: the name's words in plain form, and every run of neighbouring words typed with no gap */
+  w=plain(p.t).split(/[\s-]+/).filter(Boolean);
+  p.find=w.join(' ');p.runs=[];
+  for(i=0;i<w.length;i++)for(j=i+1;j<w.length;j++)p.runs.push([w.slice(i,j+1).join(''),w[i].length+1]);
   p.usd=Math.max.apply(null,p.d);
   p.rs=p.r?p.r.split(', '):[];
 });
@@ -349,7 +371,7 @@ setText($('n-usin'),tot.bothin+tot.usonly);
 
 /* controls */
 var q=$('q'),rangeSel=$('range'),statusSel=$('status'),sortSel=$('sort');
-var rows=$('rows'),count=$('count'),empty=$('empty'),pager=$('pager'),more=$('more'),shownEl=$('shown'),say=$('say');
+var rows=$('rows'),count=$('count'),empty=$('empty'),pager=$('pager'),more=$('more'),shownEl=$('shown'),say=$('say'),resetBtn=$('reset');
 ['Men','Women','Kids','Unisex'].forEach(function(r){
   if(P.some(function(p){return p.rs.indexOf(r)>-1})){
     var o=document.createElement('option');o.value=r;o.textContent=r;rangeSel.appendChild(o);
@@ -417,29 +439,34 @@ function add(){
   return next.length;
 }
 function apply(){
-  var words=q.value.toLowerCase().split(/\s+/).filter(Boolean),r=rangeSel.value,s=statusSel.value;
+  var words=plain(q.value).split(/\s+/).filter(Boolean),r=rangeSel.value,s=statusSel.value,n;
+  var loose=words.map(function(w){var j=w.replace(/-/g,'');return!P.some(function(p){return p.find.indexOf(j)>=0})});
   applied=stateKey();
   found=P.filter(function(p){
     var i;
     if(r&&p.rs.indexOf(r)<0)return false;
     if(s&&TEST[s]&&!TEST[s](p))return false;
-    for(i=0;i<words.length;i++)if(p.key.indexOf(words[i])<0)return false;
+    for(i=0;i<words.length;i++)if(!hit(p,words[i],loose[i]))return false;
     return true;
   }).sort(SORT[sortSel.value]||SORT.cover);
   rows.innerHTML='';
   shown=0;
   rows.hidden=!found.length;
   empty.hidden=found.length>0;
-  setText(count,'Showing '+found.length+' of '+TOTAL+' products');
+  n=found.length;
+  setText(count,words.length||r||s?n+' of '+TOTAL+(n===1?' products matches':' products match'):TOTAL+' products');
+  idle(resetBtn,q.value===''&&!r&&!s&&sortSel.value==='cover');
   setText(say,'');
   add();
 }
+function idle(b,on){b.disabled=on;if(on)b.title='Nothing to reset';else b.removeAttribute('title')}
 function reset(){q.value='';rangeSel.value='';statusSel.value='';sortSel.value='cover';apply()}
 
 q.addEventListener('input',apply);
 [rangeSel,statusSel,sortSel].forEach(function(el){el.addEventListener('change',apply)});
 $('ctl').addEventListener('submit',function(e){e.preventDefault()});
-$('reset').addEventListener('click',reset);
+/* Reset greys out once used, so the keyboard position moves to the heading just above the filters */
+resetBtn.addEventListener('click',function(){reset();$('list-h').focus({preventScroll:true})});
 $('reset2').addEventListener('click',function(){reset();q.focus()});
 more.addEventListener('click',function(){
   var first=shown,n=add(),h;

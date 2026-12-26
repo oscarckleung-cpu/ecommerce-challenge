@@ -32,7 +32,8 @@ main :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 main p a,main li a{padding-block:15px}
 main figure{margin:0}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+/* The content is as wide as the top bar: up to 1280px, plus the side padding. The lines of words under "How it adds up" stop at 797.6px, their width in a 1280px window, so no line of text gets longer in a wider one. */
+.wrap{max-width:calc(1280px + 2*max(4vw,16px));margin:0 auto;padding:0 max(4vw,16px)}
 main [hidden]{display:none!important}
 .neg{color:var(--red)}
 .nw{white-space:nowrap}
@@ -58,6 +59,11 @@ main .seg button+button{border-left:1px solid var(--ink)}
 main .seg button:focus-visible{position:relative;z-index:1}
 main .seg button[aria-pressed=true]{background:var(--btn);color:var(--btnt);font-weight:600}
 main .seg button[aria-pressed=true]:hover{background:var(--btnh)}
+/* A button shows that it is being pressed. A reset button with nothing to reset is greyed out. */
+main button:active,.btn:active{background:var(--silver);transition-duration:0s}
+main .pri:active{background:var(--soft);border-color:var(--soft)}
+main .seg button[aria-pressed=true]:active{background:var(--soft)}
+main button:disabled{opacity:.4;cursor:default;background:var(--bg)}
 .tot{display:flex;margin:0 0 0 auto}
 .tot div{padding-left:20px;margin-left:20px;border-left:1px solid var(--rule)}
 .tot div:first-child{padding-left:0;margin-left:0;border-left:0}
@@ -158,6 +164,14 @@ main p.src{margin:4px 0 0;max-width:none;font-size:13px;line-height:1.5;color:va
 main p a.tag{padding:0 6px;color:var(--bg);text-decoration:none}
 main p a.tag::after{content:" \2192"}
 main p a.tag:hover{text-decoration:underline;text-underline-offset:2px}
+/* On a touch screen the small label gets about 44px of height to tap. The label itself keeps its size and look. In the middle layout it sits right under the input's name, so the extra room goes below it. */
+@media(pointer:coarse){
+main p a.tag.snap{position:relative}
+main p a.tag.snap::before{content:"";position:absolute;left:-1px;right:-1px;top:-13px;bottom:-13px}
+}
+@media(pointer:coarse) and (min-width:700px) and (max-width:1239.98px){
+main p a.tag.snap::before{top:-2px;bottom:-24px}
+}
 .sl input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
 .sl input::-webkit-slider-runnable-track{height:2px;background:var(--mid);border:0;border-radius:0}
 .sl input::-moz-range-track{height:2px;background:var(--mid);border:0;border-radius:0}
@@ -209,7 +223,7 @@ main p.src{align-self:center}
 @media(min-width:700px){
 .calc>div{grid-template-columns:minmax(0,236px) minmax(0,1fr) minmax(96px,auto);column-gap:24px}
 .calc dt{grid-row:1 / span 3}
-.calc .w,.calc .x,.calc .y{grid-column:2}
+.calc .w,.calc .x,.calc .y{grid-column:2;max-width:797.6px}
 .calc .v{grid-column:3;grid-row:1 / span 3;align-self:center}
 }
 
@@ -377,6 +391,7 @@ main p.src{align-self:center}
 <thead><tr><th scope="col">Per item</th><th scope="col">Low</th><th scope="col">High</th></tr></thead>
 <tbody id="ctb"></tbody>
 </table>
+<p class="small" style="margin-top:10px">Each line is rounded to the cent on its own, so a total can differ by a cent from the lines above it.</p>
 </div>
 </div>
 <h3 style="margin-top:28px">Cost inputs</h3>
@@ -606,10 +621,13 @@ const els={};
 let last=null, chartW=0;
 
 function put(el,text,value){el.textContent=text;el.classList.toggle('neg',value<0&&text.charAt(0)===MINUS)}
+// A reset button with nothing to reset is switched off and says why.
+function idle(b,on){b.disabled=on;if(on)b.title='Nothing to reset';else b.removeAttribute('title')}
 
 /* ---------- inputs ---------- */
+// A dollar box beside a slider takes any amount, so the arrow keys move it by a dollar and not by a cent.
 function boxHTML(id,K,d,val,labels,desc){
-return `<span class="box">${K.pre?`<span aria-hidden="true">${K.pre}</span>`:''}<input type="number" id="${id}" inputmode="decimal" min="${d.min}" max="${d.max}" step="${K.step}" value="${K.box(val)}"${labels?` aria-labelledby="${labels}"`:''}${desc?` aria-describedby="${desc}"`:''}>${K.suf?`<span aria-hidden="true">${K.suf}</span>`:''}</span>`;
+return `<span class="box">${K.pre?`<span aria-hidden="true">${K.pre}</span>`:''}<input type="number" id="${id}" inputmode="decimal" autocomplete="off" min="${d.min}" max="${d.max}" step="${d.step&&K.dp?'any':K.step}" value="${K.box(val)}"${labels?` aria-labelledby="${labels}"`:''}${desc?` aria-describedby="${desc}"`:''}>${K.suf?`<span aria-hidden="true">${K.suf}</span>`:''}</span>`;
 }
 // A number typed outside an input's range is held at the nearest end. This says so in words, next to the input.
 function rangeNote(n,m,d,K,get){
@@ -626,7 +644,7 @@ const same=d.lo===d.hi;
 const ticks=same?`<i class="b" style="--p:${pos(d.base)}"></i>`:`<i style="--p:${pos(d.lo)}"></i><i style="--p:${pos(d.hi)}"></i><i class="b" style="--p:${pos(d.base)}"></i>`;
 return `<div class="inp" id="row-${d.id}" role="group" aria-labelledby="lab-${d.id}">
 <label class="lab" id="lab-${d.id}" for="n-${d.id}">${d.label}</label>
-<div class="sl"><input type="range" id="s-${d.id}" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.base}" aria-labelledby="lab-${d.id}"><span class="ticks" aria-hidden="true">${ticks}</span></div>
+<div class="sl"><input type="range" id="s-${d.id}" autocomplete="off" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.base}" aria-labelledby="lab-${d.id}"><span class="ticks" aria-hidden="true">${ticks}</span></div>
 <div class="num">${boxHTML('n-'+d.id,K,d,d.base,'','u-'+d.id+' m-'+d.id)}<span class="u${d.u?'':' vh'}" id="u-${d.id}">${d.u||K.unit}</span></div>
 ${same?`<dl class="lbh one"><div data-p="base"><dt>Every case</dt><dd>${K.f(d.base)}</dd></div></dl>`:`<dl class="lbh"><div data-p="lo"><dt>Low</dt><dd>${K.f(d.lo)}</dd></div><div data-p="base"><dt>Base</dt><dd>${K.f(d.base)}</dd></div><div data-p="hi"><dt>High</dt><dd>${K.f(d.hi)}</dd></div></dl>`}
 <p class="src">${d.tag==='s'?'<a class="tag snap" href="../stock/" title="Open the stock tracker this number comes from">Store snapshot</a>':'<span class="tag">Assumption</span>'}${d.note}</p>
@@ -646,12 +664,21 @@ h+=`<section class="ini" id="i${I.n}" aria-labelledby="h-i${I.n}"><div class="in
 <dl class="calc" aria-labelledby="au${I.n}">${I.calc.map((c,j)=>`<div${c.main?' class="main"':''}><dt>${c.k}</dt><dd class="w">${c.w}</dd><dd class="x" id="x${I.n}-${j}"></dd>${c.y?`<dd class="y" id="y${I.n}-${j}"></dd>`:''}<dd class="v" id="v${I.n}-${j}"></dd></div>`).join('')}</dl></section>`;
 });
 $('sections').innerHTML=h;
+// When the page last scrolled, so a finger that lands while it is still gliding can be told apart from a tap on a page at rest.
+let scrolled=-1e9;
+window.addEventListener('scroll',()=>{scrolled=performance.now()},{passive:true});
 INPUTS.forEach(d=>{
 const K=KIND[d.k], s=$('s-'+d.id), n=$('n-'+d.id), p={};
 $('row-'+d.id).querySelectorAll('.lbh div').forEach(q=>{p[q.dataset.p]=q});
 const note=rangeNote(n,$('m-'+d.id),d,K,()=>state[d.id]);
 els[d.id]={s:s,n:n,p:p,note:note};
 s.addEventListener('input',()=>{note.off();setInput(d.id,Number(s.value),'s');render()});
+// A finger on the slider line. The value from before the touch comes back if the browser takes the touch over to scroll the page (pointercancel),
+// or if the finger came down while the page was still gliding and so was only stopping it. A tap on a page at rest and a drag of the handle stay as they are. The mouse is left alone.
+let hold=null;
+s.addEventListener('pointerdown',e=>{hold=e.pointerType==='mouse'?null:{id:e.pointerId,v:state[d.id],glide:performance.now()-scrolled<200}});
+const lift=e=>{const t=hold;if(!t||t.id!==e.pointerId)return;hold=null;if((t.glide||e.type==='pointercancel')&&state[d.id]!==t.v){setInput(d.id,t.v);render()}};
+s.addEventListener('pointerup',lift);s.addEventListener('pointercancel',lift);
 n.addEventListener('input',()=>{const t=n.value.trim(), x=Number(t);if(t===''||!isFinite(x))return;setInput(d.id,x,'n');note.typed(x);render()});
 const tidy=()=>{n.value=K.box(state[d.id]);note.left()};
 n.addEventListener('change',tidy);n.addEventListener('blur',tidy);
@@ -682,6 +709,7 @@ const v=state, m=calc(v);last=m;
 put($('tR'),usd0(m.R),m.R);put($('tC'),usd0(m.C),m.C);
 const sc=['lo','base','hi'].find(k=>INPUTS.every(d=>v[d.id]===d[k]))||'custom';
 $('tS').textContent=SCN[sc];
+idle($('reset'),sc==='base');
 document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sc===sc)));
 INI.forEach((I,i)=>{
 put($('r'+I.n),usd0(m.r[i]),m.r[i]);put($('c'+I.n),usd0(m.c[i]),m.c[i]);
@@ -765,26 +793,46 @@ $('mvrest').textContent=`The first two move the total most, so I would replace t
 
 /* ---------- US cost ---------- */
 const kstate=costDefaults(), knotes={};
+// A Low box set above its High box. The figures are worked out with that pair read smaller first, so Low is never above High in the table, the chart or the sentence, and a line beside the pair says so.
+const LOHI=COST.filter(d=>!('v' in d)), kturn={};
+const turned=d=>kstate[d.id+'Lo']>kstate[d.id+'Hi'];
+function costNow(){
+const k=Object.assign({},kstate);
+LOHI.forEach(d=>{if(turned(d)){k[d.id+'Lo']=kstate[d.id+'Hi'];k[d.id+'Hi']=kstate[d.id+'Lo']}});
+return costCalc(k);
+}
+// The line shows after a short pause in typing, or at once when a box is left, and goes as soon as the pair is in order again.
+function turnNote(atOnce){
+LOHI.forEach(d=>{
+const m=$('kw-'+d.id);
+clearTimeout(kturn[d.id]);
+if(!turned(d)){m.hidden=true;m.textContent='';return}
+if(!m.hidden)return;
+const show=()=>{m.textContent='Low is above High, so the two are swapped in the table.';m.hidden=false};
+if(atOnce)show();else kturn[d.id]=setTimeout(show,500);
+});
+}
 function buildCost(){
 $('cin').innerHTML=COST.map(d=>{
 const K=KIND[d.k];
 const one='v' in d;
-const cell=(s,cap)=>`<span class="cbox"><span class="cap" id="cap-${d.id}${s}">${cap}</span>${boxHTML('k-'+d.id+s,K,d,d[s.toLowerCase()],`cl-${d.id} cap-${d.id}${s}`,`ku-${d.id} km-${d.id}${s}`)}</span>`;
+const cell=(s,cap)=>`<span class="cbox"><span class="cap" id="cap-${d.id}${s}">${cap}</span>${boxHTML('k-'+d.id+s,K,d,d[s.toLowerCase()],`cl-${d.id} cap-${d.id}${s}`,`ku-${d.id} km-${d.id}${s} kw-${d.id}`)}</span>`;
 return `<div class="crow" role="group" aria-labelledby="cl-${d.id}">${one?`<label class="clab" id="cl-${d.id}" for="k-${d.id}">${d.label}</label>`:`<span class="clab" id="cl-${d.id}">${d.label}</span>`}
 <div class="cpair">${one?boxHTML('k-'+d.id,K,d,d.v,'',`ku-${d.id} km-${d.id}`):cell('Lo','Low')+cell('Hi','High')}<span class="vh" id="ku-${d.id}">${K.unit}</span></div>
-<p class="src">${d.note}</p>${(one?['']:['Lo','Hi']).map(q=>`<p class="msg" id="km-${d.id}${q}" role="status" hidden></p>`).join('')}</div>`;
+<p class="src">${d.note}</p>${(one?['']:['Lo','Hi']).map(q=>`<p class="msg" id="km-${d.id}${q}" role="status" hidden></p>`).join('')}${one?'':`<p class="msg" id="kw-${d.id}" role="status" hidden></p>`}</div>`;
 }).join('');
 Object.keys(kstate).forEach(key=>{
 const d=COST.find(q=>q.id===key.replace(/(Lo|Hi)$/,'')), K=KIND[d.k], n=$('k-'+key);
 const note=knotes[key]=rangeNote(n,$('km-'+key),d,K,()=>kstate[key]);
-n.addEventListener('input',()=>{const t=n.value.trim(), x=Number(t);if(t===''||!isFinite(x))return;kstate[key]=Math.min(d.max,Math.max(d.min,roundTo(x,K.dp)));note.typed(x);renderCost()});
-const tidy=()=>{n.value=K.box(kstate[key]);note.left()};
+n.addEventListener('input',()=>{const t=n.value.trim(), x=Number(t);if(t===''||!isFinite(x))return;kstate[key]=Math.min(d.max,Math.max(d.min,roundTo(x,K.dp)));note.typed(x);turnNote();renderCost()});
+const tidy=()=>{n.value=K.box(kstate[key]);note.left();turnNote(true)};
 n.addEventListener('change',tidy);n.addEventListener('blur',tidy);
 });
 }
 function resetCost(){
 const k=costDefaults();
 Object.keys(k).forEach(key=>{kstate[key]=k[key];knotes[key].off();const d=COST.find(q=>q.id===key.replace(/(Lo|Hi)$/,''));$('k-'+key).value=KIND[d.k].box(k[key])});
+turnNote(true);
 renderCost();
 }
 // One sentence that is true for the figures shown. It works from the rounded figures, so it agrees with the table to the cent.
@@ -802,7 +850,7 @@ const bulk=bRoom?`a weekly bulk transfer leaves ${b[0]===b[1]?usd2(m-b[0]):usd2(
 return one+((sOver||sPart)===bRoom?', while ':', and ')+bulk+'.';
 }
 function renderCost(){
-const r=costCalc(kstate), m=r.margin;
+const r=costNow(), m=r.margin;
 const rows=[['Single parcel per order',r.one],['Weekly bulk transfer',r.bulk]];
 const top=Math.max(...r.one,...r.bulk,m)*1.04, step=nice(top/4), d1=Math.ceil(top/step)*step;
 const pc=x=>(Math.max(0,Math.min(d1,x))/d1*100).toFixed(2)+'%';
@@ -828,10 +876,12 @@ $('ctb').innerHTML=tr('Single parcel: US duty',r.oneDuty)+tr('Single parcel: pos
 +tr('Weekly bulk: US duty',r.bulkDuty)+tr('Weekly bulk: freight and handling',r.bulkFreight)+tr('Weekly bulk: total',r.bulk,1)
 +`<tr class="sumrow"><th scope="row">Margin before extra cost</th><td colspan="2">${usd2(m)}</td></tr>`;
 $('concl').textContent=costSentence(r);
+const k0=costDefaults();
+idle($('creset'),Object.keys(k0).every(key=>kstate[key]===k0[key]));
 costRef();
 }
 function costRef(){
-const r=costCalc(kstate), a=roundTo(Math.min(...r.bulk),2), b=roundTo(Math.max(...r.bulk),2), x=state.x1;
+const r=costNow(), a=roundTo(Math.min(...r.bulk),2), b=roundTo(Math.max(...r.bulk),2), x=state.x1;
 $('x1ref').textContent=`Initiative 1 uses ${usd2(x)} an item for this cost, which is ${x<a?'below':x>b?'above':'inside'} the weekly bulk range of ${usd2(a)} to ${usd2(b)}.`;
 }
 
@@ -853,6 +903,29 @@ chartW=Math.floor($('chart').getBoundingClientRect().width);
 render();
 renderCost();
 measure();
+// After Back or Forward a browser can build the page again and put a visitor's earlier values back into its controls. This reads every control and, where one differs from what the results were drawn from, takes the control's value and draws again, so the controls and the results always agree.
+function fromControls(){
+let a=false, b=false;
+INPUTS.forEach(d=>{
+const e=els[d.id], K=KIND[d.k], t=e.n.value.trim(), x=Number(t), has=t!==''&&isFinite(x);
+if(has&&Math.min(d.max,Math.max(d.min,roundTo(x,K.dp)))!==state[d.id]){setInput(d.id,x);a=true;return}
+const shown=e.s.value;e.s.value=state[d.id];
+if(e.s.value!==shown){setInput(d.id,Number(shown));a=true}
+else if(!has&&document.activeElement!==e.n)e.n.value=K.box(state[d.id]);
+});
+Object.keys(kstate).forEach(key=>{
+const d=COST.find(q=>q.id===key.replace(/(Lo|Hi)$/,'')), K=KIND[d.k], n=$('k-'+key), t=n.value.trim(), x=Number(t);
+if(t===''||!isFinite(x)){if(document.activeElement!==n)n.value=K.box(kstate[key]);return}
+const val=Math.min(d.max,Math.max(d.min,roundTo(x,K.dp)));
+if(val!==kstate[key]){kstate[key]=val;n.value=K.box(val);b=true}
+});
+if(a)render();
+if(b){turnNote(true);renderCost()}
+}
+fromControls();
+window.addEventListener('pageshow',fromControls);
+// A wheel turned over a number box that has the focus would change the number. The box gives up the focus first, so the page scrolls instead.
+$('main').addEventListener('wheel',e=>{const t=e.target;if(t.type==='number'&&t===document.activeElement)t.blur()},{passive:true});
 let raf=0;
 const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(measure)};
 if('ResizeObserver' in window){const ro=new ResizeObserver(later);ro.observe($('chart'));ro.observe($('bar'));ro.observe($('tot'))}

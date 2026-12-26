@@ -5,13 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Demand forecast | E-commerce challenge tools by Oscar Leung</title>
+<meta name="description" content="A 12-week demand forecast and reorder plan for one concept tee, size by size. Real 2026 race results, illustrative sales numbers.">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
+/* Plain light values first. Browsers that know light-dark() also follow the visitor's dark setting. */
+:root{color-scheme:light;
+--bg:#ffffff;--quiet:#f3f3f3;--ink:#0a0a0a;--soft:#6b6b6b;
+--rule:#e3e3e3;--silver:#c3c8cf;--teal:#0e9e92;--red:#c8102e;
+--btn:#0a0a0a;--btnt:#ffffff;--prih:#2a2a2a;--segh:#e8e8e8;--winbar:#7d838b;--ease:cubic-bezier(.16,1,.3,1)}
+@supports (color:light-dark(#000,#fff)){
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0b0b0b);--quiet:light-dark(#f3f3f3,#161616);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#6b6b6b,#9a9a9a);
 --rule:light-dark(#e3e3e3,#2a2a2a);--silver:light-dark(#c3c8cf,#5d636b);--teal:light-dark(#0e9e92,#25d0bf);--red:light-dark(#c8102e,#ff5a6e);
---btn:light-dark(#0a0a0a,#f2f2f2);--btnt:light-dark(#ffffff,#0a0a0a);--ease:cubic-bezier(.16,1,.3,1)}
+--btn:light-dark(#0a0a0a,#f2f2f2);--btnt:light-dark(#ffffff,#0a0a0a);--prih:light-dark(#2a2a2a,#d9d9d9);--segh:light-dark(#e8e8e8,#222);--winbar:light-dark(#7d838b,#b4b9c0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;font-feature-settings:"tnum" 1,"cv11" 1}
@@ -23,7 +32,9 @@ h3{font-size:16px}
 p{margin:0 0 10px;max-width:72ch}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.wrap{max-width:1280px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+/* The content is as wide as the top bar: up to 1280px, plus the side padding. */
+.wrap{max-width:calc(1280px + 2*max(4vw,16px));margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.fin,.unoff span{display:block;max-width:1280px;margin:0 auto}
 .demos{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--rule);padding:0 max(4vw,16px);font-size:14px}
 .demos .wrap{max-width:1280px;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:56px}
 .demos .brand{font:700 15px "Inter Tight",sans-serif;letter-spacing:.04em;margin-right:auto}
@@ -34,6 +45,9 @@ a{color:inherit;text-underline-offset:3px}
 footer{border-top:1px solid var(--rule);background:var(--quiet);color:var(--soft);font-size:13px;padding:20px max(4vw,16px);margin-top:48px}
 .crumb{font-size:13px;color:var(--soft);padding-top:20px}
 .crumb span{color:var(--ink)}
+/* the link keeps the line as it is and still gives a finger about 44px to press */
+.crumb a{position:relative}
+.crumb a::before{content:"";position:absolute;left:-10px;right:-6px;top:-12px;bottom:-12px}
 .top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;padding:8px 0 20px}
 .top h1{margin-right:auto}
 .top .acts{display:flex;gap:8px;flex-wrap:wrap}
@@ -41,7 +55,7 @@ button{font:600 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;b
 button:hover{background:var(--quiet)}
 button:active{transform:scale(.98)}
 button.pri{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
-button.pri:hover{background:light-dark(#2a2a2a,#d9d9d9)}
+button.pri:hover{background:var(--prih)}
 button svg{width:12px;height:12px;fill:currentColor}
 /* product row */
 .prod{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);padding:0 0 28px;border-bottom:1px solid var(--rule)}
@@ -70,25 +84,39 @@ button svg{width:12px;height:12px;fill:currentColor}
 /* filters */
 .filters{display:flex;flex-wrap:wrap;gap:14px 18px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:end}
 .filters label,.f{display:grid;gap:6px;font-size:13px;color:var(--soft)}
+/* A line under a number box when the page uses another value than the one typed. It is as wide as the box's
+   label, and the boxes beside it keep their place. */
+.filters label,.f,.stock label{align-self:start}
+.msg{width:0;min-width:100%}
+.hint{max-width:176px}
 select,input{font:15px Inter,system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:4px;border:1px solid transparent;background:var(--quiet);color:var(--ink);text-transform:none;letter-spacing:0}
 select:hover,input:hover{border-color:var(--rule)}
 select:focus-visible,input:focus-visible{background:var(--bg)}
 input[type=number]{width:96px}
 .seg{display:flex;background:var(--quiet);border-radius:4px;padding:3px;gap:2px}
 .seg button{border:0;border-radius:3px;min-height:38px;padding:0 14px;font-weight:500;background:transparent}
-.seg button:hover{background:light-dark(#e8e8e8,#222)}
+.seg button:hover{background:var(--segh)}
 .seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
 details.more{font-size:14px}
 details.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink)}
 details.more .adv{display:flex;flex-wrap:wrap;gap:14px 18px;padding:6px 0 4px}
 /* season */
 .season{padding:24px 0 8px}
-.shead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-bottom:12px}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 18px;margin-bottom:12px}
 .shead h2{margin-right:auto}
-.cap{font-size:14px;color:var(--soft);min-height:1.5em}
-.cap b{color:var(--ink);font-weight:600}
-.live{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:2px;opacity:0}
-.playing .live{opacity:1;animation:pulse 1.2s ease-out infinite}
+.shead .acts{display:flex;gap:8px;margin:-5px 0}
+.shead .acts button{min-height:32px;padding:0 12px;font-size:13px;gap:8px}
+.shead .acts .pri{min-width:145px;justify-content:center}
+.cap,.capsize{font-size:14px;color:var(--soft);min-height:1.5em}
+.cap b,.capsize b{color:var(--ink);font-weight:600}
+/* The caption has its own line. Every week's caption also sits there unseen, one on top of the other,
+   so the room for the longest one is always kept and the chart stays still while the weeks change. */
+.shead .cap,.capsize{grid-column:1/-1;grid-row:2;align-self:start}
+.capsize{display:grid;visibility:hidden}
+.capsize div{grid-area:1/1;text-indent:14px}
+/* The dot before the caption is grey at rest and teal with a pulse while the season plays, so the caption never shifts sideways. */
+.live{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--silver);margin-right:8px;vertical-align:2px}
+.playing .live{background:var(--teal);animation:pulse 1.2s ease-out infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--teal) 60%,transparent)}100%{box-shadow:0 0 0 7px transparent}}
 .grid{overflow:hidden;display:grid;grid-template-columns:92px repeat(12,minmax(0,1fr)) 128px;border-top:1px solid var(--ink)}
 .grid>div{border-bottom:1px solid var(--rule);padding:6px 4px;position:relative}
@@ -99,6 +127,7 @@ details.more .adv{display:flex;flex-wrap:wrap;gap:14px 18px;padding:6px 0 4px}
 .grid .end.red{color:var(--red)}
 .wk{cursor:pointer;text-align:center;font-size:12px;line-height:1.3;color:var(--soft);background:none;border-left:1px solid transparent}
 .wk:hover{background:var(--quiet)}
+.dem,.run{cursor:pointer}
 .wk .c{display:block;font:600 13px "Inter Tight",sans-serif;color:var(--ink)}
 .wk .r{display:block;color:var(--ink)}
 .wk .r.win{font-weight:600}
@@ -106,7 +135,7 @@ details.more .adv{display:flex;flex-wrap:wrap;gap:14px 18px;padding:6px 0 4px}
 .wk.now{box-shadow:inset 0 2px 0 var(--ink)}
 .dem{height:56px}
 .dem i{position:absolute;left:50%;width:10px;margin-left:-5px;bottom:6px;height:calc(100% - 20px);transform-origin:bottom;transform:scaleY(var(--h));transition:transform .45s var(--ease),background-color .2s;background:var(--silver);border-radius:2px 2px 0 0}
-.dem.win i{background:light-dark(#7d838b,#b4b9c0)}
+.dem.win i{background:var(--winbar)}
 .dem .v{position:absolute;left:0;right:0;top:0;font-size:11px;text-align:center;color:var(--soft);opacity:0;transition:opacity .2s}
 .dem.now .v{opacity:1;color:var(--ink)}
 .run{grid-column:2 / span 12;height:74px;padding:0!important}
@@ -122,18 +151,25 @@ details.more .adv{display:flex;flex-wrap:wrap;gap:14px 18px;padding:6px 0 4px}
 .run .ph.off{opacity:0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--soft);padding:10px 0 0}
 .legend em{font-style:normal}
-.legend span::before{content:"";display:inline-block;width:12px;height:10px;margin-right:6px;vertical-align:-2px;background:var(--ink)}
+.legend>span::before{content:"";display:inline-block;width:12px;height:10px;margin-right:6px;vertical-align:-2px;background:var(--ink)}
 .legend .lg2::before{background:var(--silver)}
-.legend .lg5::before{background:light-dark(#7d838b,#b4b9c0)}
+.legend .lg5::before{background:var(--winbar)}
 .legend .lg3::before{width:1px;height:12px;background:var(--teal)}
 .legend .lg1::before{height:2px;vertical-align:3px}
 .legend .lg4::before{height:3px;vertical-align:3px;background:var(--red)}
-@media(max-width:760px){.grid{grid-template-columns:50px repeat(12,minmax(0,1fr)) 0}.grid .end{padding:0;font-size:0;overflow:hidden;border:0}.wk .d{display:none}.wk{padding:6px 0;font-size:10px}.wk .c{font-size:10px}.wk .r{display:none}.grid .lab b{font-size:12px}.grid .lab span{display:none}.dem .v{display:none}.dem i{width:6px;margin-left:-3px}.run .q{font-size:9px}}
+@media(max-width:760px){.grid{grid-template-columns:50px repeat(12,minmax(0,1fr)) 0}.grid .end{padding:0;font-size:0;overflow:hidden;border:0}.wk .d{display:none}.wk{padding:6px 0;font-size:10px}.wk .c{font-size:10px}.wk .r{display:none}.grid .lab b{font-size:12px}.grid .lab span{display:none}.dem .v{display:none}.dem i{width:6px;margin-left:-3px}.run .q{font-size:9px}.shead{grid-template-columns:minmax(0,1fr)}.shead .acts{flex-wrap:wrap;margin:2px 0}.shead .cap,.capsize{grid-row:3}}
+@media(max-width:760px),(pointer:coarse){.shead .acts button{min-height:44px}}
+@media(min-width:761px) and (pointer:coarse){.shead .acts{margin:0}}
 /* sections */
 section.blk{padding:32px 0 0}
 section.blk>h2{padding-top:18px;border-top:1px solid var(--rule);margin-bottom:6px}
 .sub{color:var(--soft);font-size:14px;margin-bottom:14px}
 .scroll{overflow-x:auto}
+/* a table wider than its box: a line above it says so, and its right edge fades until the far end is reached */
+.scroll.fade{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
+.cue{margin:0 0 6px}
+.touch{display:none}
+@media(pointer:coarse){.touch{display:inline}.mouse{display:none}}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap;vertical-align:middle}
 th:first-child,td:first-child{padding-left:0}
@@ -146,11 +182,14 @@ tr.q td{color:var(--soft)}
 .stock{display:flex;flex-wrap:wrap;gap:12px}
 .stock label{display:grid;gap:4px;font-size:13px;color:var(--soft)}
 .stock label span{font:600 14px "Inter Tight",sans-serif;color:var(--ink)}
+.stock label .msg{font:13px/1.5 Inter,system-ui,sans-serif;color:var(--soft)}
 .f2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
 @media(max-width:760px){.f2{grid-template-columns:minmax(0,1fr)}}
 .f2 section{border-top:1px solid var(--rule);padding:14px 0}
 .f2 h3{margin-bottom:6px}
-.eq{background:var(--quiet);padding:9px 12px;font-size:14px;font-weight:500;margin:6px 0 8px;overflow-x:auto;white-space:nowrap}
+.eq{background:var(--quiet);padding:9px 12px;font-size:14px;font-weight:500;margin:6px 0 8px;overflow-wrap:break-word}
+.eq span{display:inline-block}
+.eq .nb{display:inline;white-space:nowrap}
 .small,.ex{font-size:14px;color:var(--soft)}
 .ex b{color:var(--ink)}
 .exsel{display:flex;gap:10px;align-items:center;font-size:14px;margin:4px 0 8px}
@@ -171,10 +210,10 @@ tr.q td{color:var(--soft)}
 <a href="../pole-pass/">Pole Pass</a>
 <a href="../model/">Impact model</a>
 </div></div></nav>
-<div class="unoff">Unofficial concept by Oscar Leung. Not affiliated with or endorsed by the Mercedes F1 team. Real race results, illustrative sales numbers. No real payments.</div>
+<div class="unoff"><span>Unofficial concept by Oscar Leung. Not affiliated with or endorsed by the Mercedes F1 team. Real race results, illustrative sales numbers. No real payments.</span></div>
 
 <main class="wrap">
-<div class="crumb">Products / Winner's tee 2026 / <span>Demand forecast</span></div>
+<nav class="crumb" aria-label="Breadcrumb"><a href="../">Tools</a> / Products / Winner's tee 2026 / <span aria-current="page">Demand forecast</span></nav>
 <div class="top">
 <h1>Demand forecast</h1>
 <div class="acts">
@@ -200,7 +239,7 @@ tr.q td{color:var(--soft)}
 </div>
 </div>
 
-<form class="filters" id="controls" onsubmit="return false">
+<form class="filters" id="controls" autocomplete="off" onsubmit="return false">
 <label>Stretch of 2026
 <select id="win"></select></label>
 <label>Region
@@ -214,16 +253,16 @@ tr.q td{color:var(--soft)}
 <option value="me">Middle East</option>
 </select></label>
 <label>Price ($)
-<input id="price" type="number" min="20" max="120" step="1" value="45" inputmode="decimal"></label>
+<input id="price" type="number" min="20" max="120" step="1" value="45" inputmode="decimal"><span class="tiny msg" role="status" hidden></span></label>
 <label>Lead time (wks)
-<input id="lead" type="number" min="1" max="8" step="1" value="3" inputmode="numeric"></label>
-<label>Plan unrun races as
+<input id="lead" type="number" min="1" max="8" step="1" value="3" inputmode="numeric"><span class="tiny msg" role="status" hidden></span></label>
+<label>Plan races still to come as
 <select id="planas"><option value="pod">Podium</option><option value="pts" selected>Points</option><option value="nop">No points</option></select></label>
 <div class="f">Results
 <div class="seg" id="presets">
-<button type="button" data-p="real" class="on">Real 2026</button>
-<button type="button" data-p="dream">Win all</button>
-<button type="button" data-p="tough">Tough year</button>
+<button type="button" data-p="real" class="on" aria-pressed="true">Real 2026</button>
+<button type="button" data-p="dream" aria-pressed="false">Win all</button>
+<button type="button" data-p="tough" aria-pressed="false">Tough year</button>
 </div></div>
 <details class="more">
 <summary>More settings</summary>
@@ -231,13 +270,13 @@ tr.q td{color:var(--soft)}
 <label>Service level
 <select id="svc"><option value="1.282">90%</option><option value="1.645" selected>95%</option><option value="2.054">98%</option></select></label>
 <label>Demand swing (CV %)
-<input id="cv" type="number" min="0" max="80" step="5" value="30" inputmode="numeric"></label>
+<input id="cv" type="number" min="0" max="80" step="5" value="30" inputmode="numeric"><span class="tiny msg" role="status" hidden></span></label>
 <label>Price sensitivity
-<input id="elas" type="number" min="0" max="4" step="0.1" value="1.6" inputmode="decimal"></label>
+<input id="elas" type="number" min="0" max="4" step="0.1" value="1.6" inputmode="decimal" aria-describedby="elasHint"><span class="tiny hint" id="elasHint">Only changes the results when the price is not $45.</span><span class="tiny msg" role="status" hidden></span></label>
 <label>Weeks an order covers
-<input id="cover" type="number" min="2" max="12" step="1" value="6" inputmode="numeric"></label>
+<input id="cover" type="number" min="2" max="12" step="1" value="6" inputmode="numeric"><span class="tiny msg" role="status" hidden></span></label>
 <label>Carton size
-<input id="pack" type="number" min="1" max="100" step="1" value="12" inputmode="numeric"></label>
+<input id="pack" type="number" min="1" max="100" step="1" value="12" inputmode="numeric"><span class="tiny msg" role="status" hidden></span></label>
 </div>
 </details>
 </form>
@@ -245,21 +284,28 @@ tr.q td{color:var(--soft)}
 <section class="season" id="season">
 <div class="shead">
 <h2>Stock on hand by size, week by week</h2>
+<div class="acts">
+<button type="button" class="pri" id="play2"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 L11 6 L2 11 Z"/></svg><span>Play the season</span></button>
+<button type="button" id="toEnd2">Show week 12</button>
+</div>
 <div class="cap" aria-live="polite"><span class="live" aria-hidden="true"></span><span id="cap"></span></div>
+<div class="capsize" id="capsize" aria-hidden="true"></div>
 </div>
 <div class="grid" id="grid"></div>
-<div class="legend"><span class="lg1">Units on hand</span><span class="lg2">Fans' demand that week</span><span class="lg5">Race-win week</span><span class="lg3">Reorder arrives</span><span class="lg4">Sold out</span><em>Click a week to jump to it. Arrow keys step through.</em></div>
+<div class="legend"><span class="lg1">Units on hand</span><span class="lg2">Fans' demand that week</span><span class="lg5">Race-win week</span><span class="lg3">Reorder arrives</span><span class="lg4">Sold out</span><em><span class="mouse">Click a week to jump to it. Arrow keys step through.</span><span class="touch">Tap a week to jump to it.</span></em></div>
 </section>
 
 <section class="blk">
 <h2>Reorder plan</h2>
 <p class="sub" id="planIntro"></p>
+<p class="tiny cue" hidden><span class="touch">Swipe</span><span class="mouse">Scroll</span> sideways for more columns.</p>
 <div class="scroll"><table class="stack" id="plan"></table></div>
 </section>
 
 <section class="blk">
 <h2>Race results</h2>
 <p class="sub">Each race starts on the team's real best finish that weekend (Antonelli #12, Russell #63, 2026 race numbers). Change any result to ask what if. The Saudi Arabian GP did not take place and the Bahrain GP was held at Sepang in October, so April has no races.</p>
+<p class="tiny cue" hidden><span class="touch">Swipe</span><span class="mouse">Scroll</span> sideways for more columns.</p>
 <div class="scroll"><table class="stack" id="cal"></table></div>
 <p class="tiny" style="margin-top:8px">Results checked against formula1.com, f1-fansite.com and Wikipedia on 23 Dec 2026.</p>
 </section>
@@ -267,6 +313,7 @@ tr.q td{color:var(--soft)}
 <section class="blk">
 <h2>Weekly demand by size</h2>
 <p class="sub">Tees fans want each week before any stock limit, using the results above. Sample data.</p>
+<p class="tiny cue" hidden><span class="touch">Swipe</span><span class="mouse">Scroll</span> sideways for more columns.</p>
 <div class="scroll"><table id="weekly"></table></div>
 </section>
 
@@ -279,17 +326,18 @@ tr.q td{color:var(--soft)}
 <section class="blk">
 <h2>How each number is worked out</h2>
 <p class="sub">Every formula runs live on this page. Worked examples use your current inputs for <b id="exLabel">size M, week 1</b>.</p>
-<label class="exsel">Examples for size <select id="exSize"></select></label>
+<label class="exsel">Examples for size <select id="exSize" autocomplete="off"></select></label>
 <div class="f2" id="formulas"></div>
 <h3 style="margin:24px 0 6px">Sample starting assumptions</h3>
 <p class="small">Base demand is tees per week across all sizes at the $45 reference price, with no race effect. Size mix is each size's share of that region's sales.</p>
+<p class="tiny cue" hidden><span class="touch">Swipe</span><span class="mouse">Scroll</span> sideways for more columns.</p>
 <div class="scroll"><table id="assume"></table></div>
 <h3 style="margin:24px 0 6px">What this model leaves out</h3>
 <p class="small">Fans switching to the next size when theirs is gone, returns, markdowns, other designs competing for the same shopper, and stock split across warehouses. Real demand also swings around the forecast; here that swing only sets the safety stock. Each would be the next thing to add with real sales data.</p>
 </section>
 </main>
 
-<footer><div class="wrap" style="padding:0">Unofficial concept by Oscar Leung for an F1 e-commerce application. Not affiliated with or endorsed by the Mercedes F1 team; no official logos. Race facts are real; sales, fan and stock figures are sample data. No real payments.</div></footer>
+<footer><div class="fin">Unofficial concept by Oscar Leung for an F1 e-commerce application. Not affiliated with or endorsed by the Mercedes F1 team; no official logos. Race facts are real; sales, fan and stock figures are sample data. No real payments.</div></footer>
 
 <script>
 {
@@ -325,7 +373,7 @@ function bestRes(r){const n=[r.a,r.ru].filter(p=>typeof p==='number');if(!n.leng
 let START=8,RACES=[];
 function setWindow(s){START=s;RACES=Array.from({length:12},(_,i)=>CAL.find(r=>r.w===s+i)||null)}
 setWindow(START);
-const RES={win:{n:'Win',s:'W',f:1.9},pod:{n:'Podium',s:'P',f:1.45},pts:{n:'Points',s:'Pts',f:1.1},nop:{n:'No points',s:'—',f:0.95},dnf:{n:'DNF',s:'DNF',f:0.85}};
+const RES={win:{n:'Win',s:'W',f:1.9},pod:{n:'Podium',s:'P',f:1.45},pts:{n:'Points',s:'Pts',f:1.1},nop:{n:'No points',s:'–',f:0.95},dnf:{n:'DNF',s:'DNF',f:0.85}};
 const NORACE=0.9,CARRY=0.4,HOME=1.25,REF=45;
 const PRESET={
  real:()=>RACES.map(r=>r?bestRes(r):0),
@@ -339,22 +387,53 @@ const money=n=>'$'+Math.round(n).toLocaleString('en-US');
 // build controls
 $('win').innerHTML=CAL.filter(r=>r.w+12<=NWEEKS).map(r=>`<option value="${r.w}"${r.w===START?' selected':''}>${r.c} (week of ${MON(r.w)})</option>`).join('');
 function buildCal(){$('cal').innerHTML=`<thead><tr><th>Wk</th><th class="l">Week of</th><th class="l">Race</th><th class="l">Region</th><th class="l">Real result</th><th class="l">Result used</th></tr></thead><tbody>`+RACES.map((r,i)=>r
- ?`<tr><td>${i+1}</td><td class="l">${MON(r.w)}</td><td class="l">${r.g}</td><td class="l">${REG[r.r].n}</td><td class="l">Antonelli ${pos(r.a)} · Russell ${pos(r.ru)}</td><td class="l"><select id="r${i}" aria-label="Result used for ${r.g}">${Object.entries(RES).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select></td></tr>`
- :`<tr class="q"><td>${i+1}</td><td class="l">${MON(START+i)}</td><td class="l">No race</td><td class="l">—</td><td class="l">—</td><td class="l">Quiet week, demand ×${NORACE}</td></tr>`).join('')+'</tbody>'}
+ ?`<tr><td>${i+1}</td><td class="l">${MON(r.w)}</td><td class="l">${r.g}</td><td class="l">${REG[r.r].n}</td><td class="l">Antonelli ${pos(r.a)} · Russell ${pos(r.ru)}</td><td class="l"><select id="r${i}" autocomplete="off" aria-label="Result used for ${r.g}">${Object.entries(RES).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select></td></tr>`
+ :`<tr class="q"><td>${i+1}</td><td class="l">${MON(START+i)}</td><td class="l">No race</td><td class="l">–</td><td class="l">–</td><td class="l">Quiet week, demand ×${NORACE}</td></tr>`).join('')+'</tbody>'}
 buildCal();
-$('stock').innerHTML=SIZES.map(s=>`<label><span>${s}</span><input id="st-${s}" type="number" min="0" step="1" inputmode="numeric"></label>`).join('');
+$('stock').innerHTML=SIZES.map(s=>`<label><span>${s}</span><input id="st-${s}" type="number" autocomplete="off" min="0" step="1" inputmode="numeric"><span class="tiny msg" role="status" hidden></span></label>`).join('');
 $('exSize').innerHTML=SIZES.map(s=>`<option${s==='M'?' selected':''}>${s}</option>`).join('');
 
 function regionsOf(r){return r==='all'?Object.keys(REG):[r]}
 function defaultStock(r){return SIZES.map((s,i)=>regionsOf(r).reduce((a,k)=>a+Math.round(REG[k].base*REG[k].mix[i]/100*STOCKWKS[i]/12)*12,0))}
 function setStock(r){defaultStock(r).forEach((v,i)=>$('st-'+SIZES[i]).value=v)}
-function setPreset(p){PRESET[p]().forEach((v,i)=>{if(v)$('r'+i).value=v});document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))}
+// The preset in use is shown by its look and told to screen readers (aria-pressed).
+function mark(p){document.querySelectorAll('#presets button').forEach(b=>{const on=b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function setPreset(p){PRESET[p]().forEach((v,i)=>{if(v)$('r'+i).value=v});mark(p)}
+// The preset the result dropdowns match now, if any. The marked one stays marked while it still matches.
+function matchPreset(){const now=RACES.map((r,i)=>r?$('r'+i).value:0).join(),fits=p=>PRESET[p]().join()===now,cur=document.querySelector('#presets button.on');
+ mark(cur&&fits(cur.dataset.p)?cur.dataset.p:Object.keys(PRESET).find(fits)||'')}
 setPreset('real');setStock('all');
 
 function num(id,d){const v=parseFloat($(id).value);return isFinite(v)?v:d}
 // a typed number outside the box's own range is held at the nearest end of the range
 function lim(id,d){const e=$(id),lo=parseFloat(e.min),hi=parseFloat(e.max);let v=num(id,d);if(isFinite(lo)&&v<lo)v=lo;if(isFinite(hi)&&v>hi)v=hi;return v}
-function tidy(t){if(!t||t.type!=='number'||!t.id||t.id.indexOf('st-')===0)return;let v=lim(t.id,parseFloat(t.defaultValue));if(t.step==='1')v=Math.round(v);if(String(v)!==t.value)t.value=v}
+// the value the page uses for what a number box holds now
+function used(t){if(t.id.indexOf('st-')===0)return Math.max(0,Math.round(num(t.id,0)));const v=lim(t.id,parseFloat(t.defaultValue));return t.step==='1'?Math.round(v):v}
+// On leaving a number box it is rewritten to the value the page uses. If that is not the number that was typed,
+// a short line under the box says so. The line goes away at the next valid entry.
+function tidy(t){
+ if(!t||t.type!=='number'||!t.id)return;
+ const raw=parseFloat(t.value),v=used(t);
+ if(String(v)!==t.value)t.value=v;
+ note(t,raw===v?'':saying(t,raw,v));
+}
+function saying(t,raw,v){
+ if(t.id.indexOf('st-')===0)return`${t.previousElementSibling.textContent} stock takes whole numbers, 0 or more, so ${v} is used.`;
+ const name=t.parentElement.firstChild.textContent.trim().replace(/ \(.*\)$/,'');
+ return raw>=+t.min&&raw<=+t.max?`${name} takes whole numbers, so ${v} is used.`:`${name} takes ${t.min} to ${t.max}, so ${v} is used.`;
+}
+const calm=t=>{if(t.type==='number'&&t.id&&parseFloat(t.value)===used(t))note(t,'')};
+// A line that appears or goes away moves what is under it. While the mouse button or a finger is down that would
+// take the page from under the press, so the line waits until the press is over.
+const want=new Map();let held=false,heldT=0;
+function note(t,txt){want.set(t.parentElement.querySelector('.msg'),txt);flush()}
+function flush(){if(held)return;want.forEach((txt,m)=>{m.textContent=txt;m.hidden=!txt});want.clear()}
+const free=()=>{held=false;clearTimeout(heldT);setTimeout(flush,0)};
+addEventListener('mousedown',e=>{if(e.button===0){held=true;clearTimeout(heldT);heldT=setTimeout(free,1500)}},true);
+addEventListener('mouseup',free,true);addEventListener('dragend',free,true);addEventListener('blur',free);
+// what the results are drawn from: the stretch and every value read from the controls
+const key=()=>JSON.stringify([START,read()]);
+let drawn='';
 function read(){
  return{region:$('region').value,price:lim('price',45),lead:Math.round(lim('lead',3)),
  z:parseFloat($('svc').value),cv:lim('cv',30)/100,e:lim('elas',1.6),
@@ -428,8 +507,17 @@ function orderBy(o){return o.w===0?'Now':`End of wk ${o.w}`}
 
 function normPct(z){return{1.282:90,1.645:95,2.054:98}[z]||95}
 
+// A formula line is cut into pieces that stay whole, so a long line breaks before = + − × ÷ ≤ or at " · "
+// (the dot that sets two statements apart), and never inside a short bracket such as (Lead time + 1).
+function eqHTML(s){
+ return s.replace(/\([^()]{1,40}\)/g,g=>`<span class="nb">${g}</span>`.replace(/ /g,'\u0001'))
+  .split(' · ').map((st,i)=>`<span>${((i?'· ':'')+st).split(/ (?=[=+−×÷≤] )/).map(c=>`<span>${c}</span>`).join(' ')}</span>`)
+  .join(' ').replace(/\u0001/g,' ');
+}
+let exDrawn='';
 function renderFormulas(m){
- const x=m.x,si=SIZES.indexOf($('exSize').value),r=m.out[si],regs=regionsOf(x.region);
+ exDrawn=$('exSize').value;
+ const x=m.x,si=SIZES.indexOf(exDrawn),r=m.out[si],regs=regionsOf(x.region);
  const k0=regs[0],R0=REG[k0];
  // example week: first week with a race in the region if any, else week 1
  const w=0,res=x.res[w];
@@ -439,8 +527,8 @@ function renderFormulas(m){
  const ex2=`Week 1 is ${RACES[0].c}, result ${RES[res].n}: R = ${RES[res].f}, no week before, so lift = <b>×${m.lift[0].toFixed(2)}</b>. Week 2: ${m.R[1]} + ${CARRY} × (${m.R[0]} − 1) = <b>×${m.lift[1].toFixed(2)}</b>.`;
  const parts=regs.map(k=>{const h=RACES[0]&&RACES[0].r===k?HOME:1;return{k,v:REG[k].base*REG[k].mix[si]/100*m.fp*m.lift[0]*h,h}});
  const ex3=(regs.length===1
-  ?`${R0.base} × ${R0.mix[si]}% × ${m.fp.toFixed(3)} × ${m.lift[0].toFixed(2)} × ${parts[0].h} = ${parts[0].v.toFixed(1)} → <b>${fmt(r.d[0])}</b> shirts`
-  :parts.map(p=>`${REG[p.k].n}: ${REG[p.k].base} × ${REG[p.k].mix[si]}% × ${m.fp.toFixed(3)} × ${m.lift[0].toFixed(2)} × ${p.h} = ${p.v.toFixed(1)}`).join('<br>')+`<br>Sum, rounded: <b>${fmt(r.d[0])}</b> shirts`);
+  ?`${R0.base} × ${R0.mix[si]}% × ${m.fp.toFixed(3)} × ${m.lift[0].toFixed(2)} × ${parts[0].h} = ${parts[0].v.toFixed(1)} → <b>${fmt(r.d[0])}</b> tees`
+  :parts.map(p=>`${REG[p.k].n}: ${REG[p.k].base} × ${REG[p.k].mix[si]}% × ${m.fp.toFixed(3)} × ${m.lift[0].toFixed(2)} × ${p.h} = ${p.v.toFixed(1)}`).join('<br>')+`<br>Sum, rounded: <b>${fmt(r.d[0])}</b> tees`);
  const f=r.sell.first;
  const ex5=f?`Size ${r.s} starts week ${f.w} with ${fmt(r.E[f.w-1])} units against demand of ${fmt(r.d[f.w-1])}: ${fmt(r.E[f.w-1])} ÷ ${fmt(r.d[f.w-1])} × 7 = ${(r.E[f.w-1]/r.d[f.w-1]*7).toFixed(1)}, rounded up to <b>day ${f.day}</b>.`:`Size ${r.s} never runs out in these 12 weeks, so there is no sell-out day.`;
  const ex6=`${x.z} × (${Math.round(x.cv*100)}% × ${r.avg0.toFixed(1)}) × √(${x.lead} + 1) = ${(x.z*x.cv*r.avg0*Math.sqrt(x.lead+1)).toFixed(1)} → <b>${fmt(r.ss)}</b> units`;
@@ -450,9 +538,9 @@ function renderFormulas(m){
  const exRoll=(()=>{const wi=x.res.findIndex(k=>k&&k!==x.assume);if(wi<0)return`Every race in this season matches the assumption, so the forecast never changes.`;return`Week ${wi+1} (${RACES[wi].c}) was planned as ${RES[x.assume].n} but came in as <b>${RES[x.res[wi]].n}</b>. From the check after that race, size ${r.s}'s forecast for week ${wi+1} and on changes, and the next order is sized to it.`})();
  const ex4=`Week 1: start ${fmt(x.stock[si])}, demand ${fmt(r.d[0])}, sold ${fmt(Math.min(r.d[0],x.stock[si]))}, end ${fmt(r.E[1])}.`;
  const F=[
-  ['Price effect','Price factor = (Price ÷ $45)<sup>−sensitivity</sup>','A higher price sells fewer shirts. Sensitivity 1.6 means a 10% price rise cuts units by about 14%.',ex1],
+  ['Price effect','Price factor = (Price ÷ $45)<sup>−sensitivity</sup>','A higher price sells fewer tees. Sensitivity 1.6 means a 10% price rise cuts units by about 14%.',ex1],
   ['Race lift','Lift<sub>week</sub> = R<sub>this race</sub> + 0.4 × (R<sub>last week</sub> − 1)',`R is ×${RES.win.f} for a win, ×${RES.pod.f} podium, ×${RES.pts.f} points, ×${RES.nop.f} no points, ×${RES.dnf.f} DNF and ×${NORACE} in a week with no race. 40% of last week's boost or dip carries over.`,ex2],
-  ['Weekly demand','Demand = Base<sub>region</sub> × Size share × Price factor × Lift × Home','Home is ×1.25 when the race is in that region, otherwise ×1. Rounded to whole shirts. '+homeNote,ex3],
+  ['Weekly demand','Demand = Base<sub>region</sub> × Size share × Price factor × Lift × Home','Home is ×1.25 when the race is in that region, otherwise ×1. Rounded to whole tees. '+homeNote,ex3],
   ['Rolling forecast','Forecast at each check = real results so far + the planning assumption for races not yet run',`Nobody knows results in advance. The plan assumes every future race goes like "${RES[x.assume].n}", then swaps in the real result after each race and plans again. Sales always follow the real results you picked.`,exRoll],
   ['Stock each week','Sold = min(Demand, Stock) · Stock<sub>end</sub> = Stock<sub>start</sub> + Arrivals − Sold','Anything fans wanted but couldn\'t buy counts as a missed sale (Demand − Sold).',ex4],
   ['Sell-out day','Day = ⌈ Stock at start of week ÷ Demand that week × 7 ⌉','Assumes sales are spread evenly across the 7 days of the week it runs out.',ex5],
@@ -460,7 +548,7 @@ function renderFormulas(m){
   ['When to order','Reorder point = Forecast over the next (Lead time + 1) weeks + Safety · order when Stock + On order ≤ Reorder point','Stock is checked now and at the end of every week. An order placed today lands after the lead time, and the next chance to order is a week away, so the reorder point covers both. Counting what is already on order stops the same gap being ordered twice. Weeks past week 12 use the average.',ex7],
   ['How much to order','Order = ⌈ (Demand over lead time + Demand over cover weeks + Safety − Stock − On order) ÷ Carton ⌉ × Carton','This tops stock up to enough for the wait plus the cover weeks. It lands at the start of the week after the lead time ends; missed sales can still happen while it is on its way.',ex8]
  ];
- $('formulas').innerHTML=F.map(([h,eq,why,ex],n)=>`<section><h3>${n+1}. ${h}</h3><div class="eq">${eq}</div><p class="small">${why}</p><p class="ex">${ex}</p></section>`).join('');
+ $('formulas').innerHTML=F.map(([h,eq,why,ex],n)=>`<section><h3>${n+1}. ${h}</h3><div class="eq">${eqHTML(eq)}</div><p class="small">${why}</p><p class="ex">${ex}</p></section>`).join('');
  $('assume').innerHTML=`<thead><tr><th>Region</th><th>Base / week</th>${SIZES.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>`+Object.values(REG).map(g=>`<tr><td>${g.n}</td><td>${fmt(g.base)}</td>${g.mix.map(v=>`<td>${v}%</td>`).join('')}</tr>`).join('')+`</tbody>`;
 }
 // ---------- product imagery: flat-lay tee, drawn ----------
@@ -541,7 +629,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const bestDrv=r=>{const a=typeof r.a==='number'?r.a:99,b=typeof r.ru==='number'?r.ru:99;return a===99&&b===99?'DNF':a<=b?'ANT P'+a:'RUS P'+b};
 let M=null,PW=12,timer=null;
 function render(){
- const x=read(),m=model(x),o=m.out;M=m;
+ const x=read(),m=model(x),o=m.out;M=m;drawn=JSON.stringify([START,x]);
  $('mprice').textContent='$'+x.price;
  const sum=f=>o.reduce((a,r)=>a+f(r),0);
  const tot=sum(r=>r.tot),lostP=sum(r=>r.plan.lost),reo=sum(r=>r.orders.filter(q=>q.a<=12).reduce((b,q)=>b+q.q,0)),soldP=sum(r=>r.plan.sold);
@@ -564,7 +652,7 @@ function render(){
  const dmax=Math.max(...m.D[0].map((_,w)=>m.D.reduce((a,d)=>a+d[w],0)));
  let g=`<div class="lab"><b>Week</b><span>Race, best finish</span></div>`;
  g+=RACES.map((r,w)=>{const k=x.res[w];const res=r?bestDrv(r):'';
-  return`<div class="wk col" data-w="${w+1}" role="button" tabindex="0" aria-label="Jump to week ${w+1}, ${monW(w+1)}${r?', '+r.g+', '+RES[k].n:', no race'}"><span class="d">${monW(w+1).replace(' ','&nbsp;')}</span><span class="c">${r?r.k:'—'}</span><span class="r ${k==='win'?'win':''}">${r?(k===bestRes(r)?res:RES[k].s):'off'}</span></div>`}).join('');
+  return`<div class="wk col" data-w="${w+1}" role="button" tabindex="0" aria-label="Jump to week ${w+1}, ${monW(w+1)}${r?', '+r.g+', '+RES[k].n:', no race'}"><span class="d">${monW(w+1).replace(' ','&nbsp;')}</span><span class="c">${r?r.k:'–'}</span><span class="r ${k==='win'?'win':''}">${r?(k===bestRes(r)?res:RES[k].s):'off'}</span></div>`}).join('');
  g+=`<div class="end"></div>`;
  g+=`<div class="lab"><b>Demand</b><span>All sizes, tees</span></div>`;
  g+=m.D[0].map((_,w)=>{const t=m.D.reduce((a,d)=>a+d[w],0);return`<div class="dem col ${x.res[w]==='win'?'win':''}" data-w="${w+1}"><span class="v">${fmt(t)}</span><i style="--h:${(t/dmax).toFixed(3)}"></i></div>`}).join('');
@@ -585,19 +673,21 @@ function render(){
   g+=`<div class="end ${r.sell.first?'red':''}">${r.sell.first?`Without reorder:<br>out ${outDay(r.sell.first)}`:'Lasts all 12 weeks'}</div>`;
  });
  $('grid').innerHTML=g;
+ $('capsize').innerHTML=Array.from({length:13},(_,w)=>`<div>${capHTML(w)}</div>`).join('');
  setPW(PW,true);
  // plan table
  $('planIntro').textContent=`Stock plus anything on order is checked every Sunday. Lead time ${x.lead} week${x.lead>1?'s':''}, ${Math.round(normPct(x.z))}% service level, cartons of ${x.pack}. Sample data.`;
  $('plan').innerHTML=`<thead><tr><th>Size</th><th>Starting stock</th><th>Demand, 12 wks</th><th>Sells out, no reorder</th><th>Safety stock</th><th>Reorder point</th><th class="l">Orders: place by, lands, units</th><th>Missed with plan</th></tr></thead><tbody>`+
-  o.map((r,i)=>`<tr><td><b>${r.s}</b></td><td>${fmt(x.stock[i])}</td><td>${fmt(r.tot)}</td><td class="${r.sell.first?'red':''}">${r.sell.first?outDay(r.sell.first):'No'}</td><td>${fmt(r.ss)}</td><td>${r.order?fmt(r.order.rop):'—'}</td><td class="l">${r.orders.length?r.orders.map(q=>`${q.w===0?'Now':sunW(q.w)} → ${q.a<=12?monW(q.a):'after wk 12'} · ${fmt(q.q)}`).join('<br>'):'Not needed'}</td><td class="${r.plan.lost?'red':''}">${fmt(r.plan.lost)}</td></tr>`).join('')+
+  o.map((r,i)=>`<tr><td><b>${r.s}</b></td><td>${fmt(x.stock[i])}</td><td>${fmt(r.tot)}</td><td class="${r.sell.first?'red':''}">${r.sell.first?outDay(r.sell.first):'No'}</td><td>${fmt(r.ss)}</td><td>${r.order?fmt(r.order.rop):'–'}</td><td class="l">${r.orders.length?r.orders.map(q=>`${q.w===0?'Now':sunW(q.w)} → ${q.a<=12?monW(q.a):'after wk 12'} · ${fmt(q.q)}`).join('<br>'):'Not needed'}</td><td class="${r.plan.lost?'red':''}">${fmt(r.plan.lost)}</td></tr>`).join('')+
   `</tbody><tfoot><tr><td>Total</td><td>${fmt(x.stock.reduce((a,b)=>a+b,0))}</td><td>${fmt(tot)}</td><td></td><td>${fmt(sum(r=>r.ss))}</td><td></td><td class="l">${fmt(reo)} land in the 12 weeks</td><td>${fmt(lostP)}</td></tr></tfoot>`;
  // weekly table
  const mx=Math.max(...m.D.flat());
  $('weekly').innerHTML=`<thead><tr><th>Wk</th><th class="l">Week of</th><th class="l">Race</th><th class="l">Result used</th><th>Lift</th>${SIZES.map(s=>`<th>${s}</th>`).join('')}<th>Total</th></tr></thead><tbody>`+
   m.lift.map((l,w)=>{const r=RACES[w],k=x.res[w];const t=m.D.reduce((a,d)=>a+d[w],0);
-   return`<tr><td>${w+1}</td><td class="l">${monW(w+1)}</td><td class="l">${r?r.g:'No race'}</td><td class="l">${r?RES[k].n:'—'}</td><td>×${l.toFixed(2)}</td>${m.D.map(d=>`<td style="background:color-mix(in srgb,var(--silver) ${Math.round(d[w]/mx*70)}%,transparent)">${fmt(d[w])}</td>`).join('')}<td><b>${fmt(t)}</b></td></tr>`}).join('')+
+   return`<tr><td>${w+1}</td><td class="l">${monW(w+1)}</td><td class="l">${r?r.g:'No race'}</td><td class="l">${r?RES[k].n:'–'}</td><td>×${l.toFixed(2)}</td>${m.D.map(d=>`<td style="background:color-mix(in srgb,var(--silver) ${Math.round(d[w]/mx*70)}%,transparent)">${fmt(d[w])}</td>`).join('')}<td><b>${fmt(t)}</b></td></tr>`}).join('')+
   `</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td></td>${o.map(r=>`<td>${fmt(r.tot)}</td>`).join('')}<td>${fmt(tot)}</td></tr></tfoot>`;
  renderFormulas(m);
+ cue();
 }
 
 // ---------- playback: the season, week by week ----------
@@ -614,40 +704,81 @@ function setPW(w,instant){
  document.querySelectorAll('#grid .run').forEach(el=>{el.querySelector('svg').style.setProperty('--cut',((12-w)/12*100).toFixed(2)+'%');const ph=el.querySelector('.ph');ph.style.left=(w/12*100)+'%';ph.classList.toggle('off',w===0||w===12);el.querySelectorAll('.q').forEach(q=>q.classList.toggle('hide',+q.dataset.a>w))});
  m.out.forEach((r,i)=>{const el=$('oh'+i);if(!el)return;const v=w===0?x.stock[i]:r.plan.cells[w-1].st;
   if(instant){el.dataset.v=v;el.textContent=fmt(v)+' on hand'}else tween(el,v,n=>fmt(n)+' on hand')});
- const cap=$('cap');
- if(w===0){cap.innerHTML=`Start of the stretch, week of <b>${monW(1)}</b>. Shelves full.`;return}
+ $('cap').innerHTML=capHTML(w);
+}
+// the caption under the chart heading for week w (0 is the start of the stretch)
+function capHTML(w){
+ const m=M,x=m.x;
+ if(w===0)return`Start of the stretch, week of <b>${monW(1)}</b>. Shelves full.`;
  const r=RACES[w-1],k=x.res[w-1],t=m.D.reduce((a,d)=>a+d[w-1],0);
  const lands=m.out.filter(o=>o.orders.some(q=>q.a===w)).map(o=>o.s),outs=m.out.filter(o=>o.plan.cells[w-1].c!=='ok').map(o=>o.s);
- cap.innerHTML=`Week ${w} of 12, <b>${monW(w)}</b>. `+(r?`${r.g}: <b>${k===bestRes(r)?`Antonelli ${pos(r.a)}, Russell ${pos(r.ru)}`:RES[k].n}</b>. `:'No race. ')+`Fans want ${fmt(t)} tees (×${m.lift[w-1].toFixed(2)}).`+(lands.length?` Reorder lands: ${lands.join(', ')}.`:'')+(outs.length?` <span style="color:var(--red)">Sold out: ${outs.join(', ')}.</span>`:'');
+ return`Week ${w} of 12, <b>${monW(w)}</b>. `+(r?`${r.g}: <b>${k===bestRes(r)?`Antonelli ${pos(r.a)}, Russell ${pos(r.ru)}`:RES[k].n}</b>. `:'No race. ')+`Fans want ${fmt(t)} tees (×${m.lift[w-1].toFixed(2)}).`+(lands.length?` Reorder lands: ${lands.join(', ')}.`:'')+(outs.length?` <span style="color:var(--red)">Sold out: ${outs.join(', ')}.</span>`:'');
 }
-function stop(){clearInterval(timer);timer=null;$('season').classList.remove('playing');$('play').querySelector('span').textContent='Play the season'}
-function play(){
+// The two Play buttons (top of the page and beside the chart heading) always read the same.
+const playLabel=t=>{for(const id of['play','play2'])$(id).querySelector('span').textContent=t};
+const toChart=()=>$('season').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'nearest'});
+function stop(){clearInterval(timer);timer=null;$('season').classList.remove('playing');playLabel('Play the season')}
+// byHand is the visitor's own press on Play. Only that may bring the chart into view.
+function play(byHand){
  if(timer){stop();return}
- if(RM.matches){setPW(12);return}
- $('season').classList.add('playing');$('play').querySelector('span').textContent='Pause';
+ $('season').classList.add('playing');playLabel('Pause');
  if(PW>=12)setPW(0);
- $('season').scrollIntoView({behavior:'smooth',block:'nearest'});
+ if(byHand)toChart();
  timer=setInterval(()=>{if(PW>=12){stop();return}setPW(PW+1)},700);
 }
-$('play').addEventListener('click',play);
-$('toEnd').addEventListener('click',()=>{stop();setPW(12)});
-$('grid').addEventListener('click',e=>{const c=e.target.closest('.wk');if(!c)return;stop();setPW(+c.dataset.w)});
-$('grid').addEventListener('keydown',e=>{const c=e.target.closest('.wk');if(!c||!/Enter| /.test(e.key))return;e.preventDefault();stop();setPW(+c.dataset.w)});
-addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight'&&PW<12){stop();setPW(PW+1)}if(e.key==='ArrowLeft'&&PW>0){stop();setPW(PW-1)}});
+for(const id of['play','play2'])$(id).addEventListener('click',()=>{noAuto();play(true)});
+for(const id of['toEnd','toEnd2'])$(id).addEventListener('click',()=>{noAuto();stop();setPW(12);toChart()});
+// A press anywhere in a week's column jumps to that week: its own cell, its demand bar, or a size row at that week.
+function weekAt(e){
+ const c=e.target.closest('[data-w]');if(c)return +c.dataset.w;
+ const r=e.target.closest('.run');if(!r)return 0;
+ const b=r.getBoundingClientRect();return Math.min(12,Math.max(1,Math.floor((e.clientX-b.left)/b.width*12)+1));
+}
+$('grid').addEventListener('click',e=>{const w=weekAt(e);if(!w)return;noAuto();stop();setPW(w)});
+$('grid').addEventListener('keydown',e=>{const c=e.target.closest('.wk');if(!c||!/Enter| /.test(e.key))return;e.preventDefault();noAuto();stop();setPW(+c.dataset.w)});
+addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight'&&PW<12){noAuto();stop();setPW(PW+1)}if(e.key==='ArrowLeft'&&PW>0){noAuto();stop();setPW(PW-1)}});
 
 // ---------- inputs ----------
 const rerender=()=>{stop();render()};
-$('controls').addEventListener('input',e=>{if(e.target.id!=='win'&&e.target.id!=='region')rerender()});
-$('controls').addEventListener('change',e=>{tidy(e.target);if(e.target.id!=='win'&&e.target.id!=='region')rerender()});
-$('cal').addEventListener('change',()=>{document.querySelectorAll('#presets button').forEach(b=>b.classList.remove('on'));rerender()});
-$('stock').addEventListener('input',rerender);
+$('controls').addEventListener('input',e=>{calm(e.target);if(e.target.id!=='win'&&e.target.id!=='region')rerender()});
+// leaving a box draws the page again only if a value changed, so a press that ends the edit still lands on what was pressed
+$('controls').addEventListener('change',e=>{tidy(e.target);if(e.target.id!=='win'&&e.target.id!=='region'&&key()!==drawn)rerender()});
+$('cal').addEventListener('change',()=>{matchPreset();rerender()});
+$('stock').addEventListener('input',e=>{calm(e.target);rerender()});
+$('stock').addEventListener('change',e=>tidy(e.target));
 $('exSize').addEventListener('change',()=>renderFormulas(M));
 $('win').addEventListener('change',()=>{setWindow(+$('win').value);buildCal();setPreset('real');rerender()});
-$('region').addEventListener('change',()=>{setStock($('region').value);rerender()});
+$('region').addEventListener('change',()=>{setStock($('region').value);SIZES.forEach(s=>note($('st-'+s),''));rerender()});
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setPreset(b.dataset.p);rerender()});
-{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();if(!RM.matches&&!timer)setTimeout(play,350)}},{threshold:.45});io.observe($('grid'))}
+// The season starts by itself the first time the chart is mostly on screen. That start never moves the page,
+// and it is skipped if the chart is no longer mostly on screen when the short wait ends.
+// It stays off under reduced motion, and for good once the visitor uses the chart's own controls.
+const onScreen=()=>{const g=$('grid').getBoundingClientRect();return Math.min(innerHeight,g.bottom)-Math.max(0,g.top)>=g.height*.45};
+let autoT=0;
+const io=new IntersectionObserver(es=>{if(!autoT&&es.some(e=>e.intersectionRatio>=.45))autoT=setTimeout(()=>{autoT=0;if(RM.matches||timer||!onScreen())return;noAuto();play()},350)},{threshold:.45});
+function noAuto(){io.disconnect();clearTimeout(autoT);autoT=1}
+io.observe($('grid'));
+// ---------- wide tables: a cue while there is more to the side ----------
+const wide=[...document.querySelectorAll('.scroll')];
+function cue(){for(const b of wide){const more=b.scrollWidth-b.clientWidth;b.previousElementSibling.hidden=more<2;b.classList.toggle('fade',more>=2&&b.scrollLeft<more-2)}}
+for(const b of wide)b.addEventListener('scroll',cue,{passive:true});
+addEventListener('resize',cue);
+if(window.ResizeObserver){const ro=new ResizeObserver(cue);for(const b of wide){ro.observe(b);ro.observe(b.firstElementChild)}}
 window.__model=model;window.__read=read;window.__setPW=setPW;
 render();
+// After Back or Forward a browser can build the page again and put the visitor's earlier values back into the
+// controls without telling the page. The page then takes what the controls show and draws again, so the
+// controls and the results always agree. Nothing happens when they already agree.
+function fromControls(){
+ const w=+$('win').value;
+ if(w!==START){setWindow(w);buildCal();setPreset('real')}
+ matchPreset();
+ if(key()!==drawn)rerender();else if($('exSize').value!==exDrawn)renderFormulas(M);
+}
+addEventListener('pageshow',fromControls);
+// A wheel turned over a number box that has the focus would change the number. The box gives up the focus first,
+// so the page scrolls instead.
+document.querySelector('main').addEventListener('wheel',e=>{const t=e.target;if(t.type==='number'&&t===document.activeElement)t.blur()},{passive:true});
 
 }
 </script>
