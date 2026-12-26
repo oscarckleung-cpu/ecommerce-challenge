@@ -39,16 +39,18 @@ footer p{max-width:1280px;margin:0 auto}
 .tabs button+button{border-left:0}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 main{max-width:1280px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:1100px){main{grid-template-columns:392px minmax(0,1fr);align-items:start}.tabs{display:none}#fanP,#staffP{display:block!important}#fanP{position:sticky;top:16px}}
+@media(min-width:1100px){main{grid-template-columns:392px minmax(0,1fr);align-items:start}.tabs{display:none}#fanP,#staffP{display:block!important}#fanP{position:sticky;top:calc(var(--demoH,58px) + 24px)}
+ /* on a short window the phone gets shorter, so the whole of it stays in view under the demo bar */
+ #fanP .screen{height:clamp(440px,calc(100vh - var(--demoH,58px) - 68px),780px)}}
 /* device */
 .device{border:10px solid #0a0a0a;border-radius:48px;background:#0a0a0a;max-width:392px;margin:0 auto;position:relative}
 .screen{border-radius:38px;overflow:hidden;background:var(--bg);height:780px;overflow-y:auto;position:relative;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
 .notch{position:absolute;top:8px;left:50%;width:96px;height:26px;margin-left:-48px;background:#0a0a0a;border-radius:20px;z-index:5}
 @media(max-width:600px){.device{border:0;border-radius:0;margin:0 -16px;max-width:none;background:none}.screen{border-radius:0;height:auto;overflow:visible}.notch{display:none}}
-.sbar{height:40px}
-@media(max-width:600px){.sbar{display:none}}
-.snav{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.sbar{height:40px;position:sticky;top:0;background:var(--bg);z-index:4}
+.snav{display:flex;align-items:center;justify-content:space-between;padding:6px 12px 10px;border-bottom:1px solid var(--line);position:sticky;top:40px;background:var(--bg);z-index:3}
+@media(max-width:600px){.sbar{display:none}.snav{top:0}}
 .snav b{font:700 14px "Inter Tight",sans-serif;letter-spacing:.08em}
 .ico{width:44px;height:36px;display:grid;place-items:center;position:relative}
 .ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6}
@@ -65,6 +67,7 @@ main{max-width:1280px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:32px
 .gnav{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
 .gnav button{width:36px;height:36px;background:rgba(255,255,255,.9);color:#0a0a0a;border:1px solid #d6d6d6;display:grid;place-items:center}
 .gnav svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+.gnav button:disabled{opacity:.35;cursor:default}
 .chip{position:absolute;left:12px;top:12px;background:#fff;color:#0a0a0a;border:1px solid #d6d6d6;font-size:12px;padding:3px 8px}
 .gdots{position:absolute;left:16px;bottom:22px;display:flex;gap:6px}
 .gdots i{width:18px;height:2px;background:#bdbdbd}.gdots i.on{background:#0a0a0a}
@@ -136,18 +139,29 @@ main{max-width:1280px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:32px
 .radio b{margin-left:auto;font-weight:500}
 .off{background:var(--sub);padding:12px;font-size:13px;color:var(--soft)}
 .done{padding:24px 16px 8px;display:grid;gap:6px}
-.done h2{font-size:24px}
-.done p{margin:0;color:var(--soft);font-size:14px}
+.done h2{font-size:24px;overflow-wrap:anywhere}
+.done p{margin:0;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
 .push{position:absolute;left:8px;right:8px;top:44px;z-index:6;background:rgba(242,242,242,.96);color:#0a0a0a;border-radius:20px;padding:12px 14px;display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;text-align:left;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);backdrop-filter:blur(10px)}
-@media(max-width:600px){.push{position:fixed;top:8px}}
+@media(max-width:600px){.push{position:static;margin:8px;width:calc(100% - 16px)}}
 .push .ap{width:38px;height:38px;border-radius:9px;background:#0a0a0a;color:#fff;display:grid;place-items:center;font:700 9px "Inter Tight";letter-spacing:.06em}
 .push b{font-size:13px;font-weight:600}.push small{float:right;color:#6b6b6b;font-size:12px}
 .push p{margin:2px 0 0;font-size:14px;line-height:1.35}
-.demo{max-width:392px;margin:14px auto 0;border:1px solid var(--line2);background:var(--bg);padding:12px;display:grid;gap:8px}
-.demo .two .btn{min-height:42px;font-size:14px}
-.demo p{margin:0;color:var(--soft);font-size:12px}
+/* demo controls: one bar that stays at the top of the window, so the buttons and what they change are in view together */
+.demo{background:var(--bg);border-bottom:1px solid var(--line2);position:sticky;top:0;z-index:20}
+.demo .in{max-width:1280px;margin:0 auto;padding:9px 16px;display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"cap btns note";align-items:center;gap:8px 16px}
+.demo .cap{grid-area:cap;margin:0;color:var(--ink)}
+.demo .btns{grid-area:btns;display:flex;gap:8px}
+.demo .btn{display:flex;align-items:center;justify-content:center;width:auto;min-height:38px;padding:0 14px;font-size:14px;white-space:nowrap}
+.demo .note{grid-area:note;margin:0;font-size:13px;line-height:1.4;color:var(--soft)}
+@media(max-width:1099px){.demo{margin-top:12px;border-top:1px solid var(--line2)}
+ .demo .in{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"cap note" "btns btns"}
+ .demo .btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.demo .btn{width:100%;padding:0 6px}}
+@media(max-width:599px){.demo{position:static;margin:12px 16px 0;border:1px solid var(--line2)}
+ .demo .in{padding:12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"cap" "note" "btns"}
+ .demo .btns{grid-template-columns:1fr 1fr}.demo .btn{min-height:42px}}
+@media(max-height:520px){.demo{position:static}}
 /* admin */
-.admin{background:var(--bg);border:1px solid var(--line)}
+.admin{background:var(--bg);border:1px solid var(--line);container-type:inline-size}
 .ahead{padding:16px 20px 14px;border-bottom:1px solid var(--line);display:grid;gap:8px}
 .bc{font-size:13px;color:var(--soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .bc .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
@@ -159,10 +173,13 @@ main{max-width:1280px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:32px
 .seg button{border:1px solid var(--line2);padding:6px 12px;min-height:34px;font-size:13px;background:var(--bg)}
 .seg button+button{border-left:0}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.seg button:disabled{cursor:default}
+.seg button:disabled{cursor:not-allowed}.seg button:disabled:not([aria-pressed=true]){opacity:.45}
 .slide{display:flex;gap:10px;align-items:center;flex:1 1 260px;font-weight:500}
 .slide input{flex:1;accent-color:#0a0a0a;min-height:34px}
 .slide output{min-width:5em;text-align:right}
+/* in a narrow panel the slider gets a row of its own, so it stays long enough to drag */
+@container (max-width:800px){.slide{flex-basis:100%;order:5}}
+@container (max-width:480px){.slide{flex-wrap:wrap;gap:0 10px}.slide input{order:3;flex:0 0 100%}.slide output{margin-left:auto}}
 .figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
 @media(max-width:820px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.fig:nth-child(odd){border-left:0!important}}
 .fig{padding:14px 20px;border-left:1px solid var(--line)}
@@ -172,7 +189,9 @@ main{max-width:1280px;margin:0 auto;padding:24px 16px 48px;display:grid;gap:32px
 .fig span{font-size:12px;color:var(--soft)}
 .fig b.t{color:var(--teal)}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid2>.blk+.blk{border-left:1px solid var(--line)}}
+/* side by side only when the panel itself is wide enough for the table and the chart */
+@container (min-width:800px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid2>.blk+.blk{border-left:1px solid var(--line)}}
+@container (max-width:440px){.fun .w{display:none}}
 .blk{padding:16px 20px 18px;border-bottom:1px solid var(--line);display:grid;gap:10px;align-content:start}
 .blk h2{font-size:15px}
 .bh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -184,7 +203,7 @@ th:last-child,td:last-child{padding-right:0}
 th{font-weight:500;color:var(--soft);font-size:12px}
 td.l{text-align:left}
 td.bad{color:var(--red);font-weight:600}
-.bar{height:8px;background:var(--sub);min-width:80px}
+.bar{height:8px;background:var(--sub);min-width:40px}
 .bar i{display:block;height:100%;background:var(--ink);transition:width .4s var(--ease)}
 .bar i.t{background:var(--teal)}
 td.w{width:40%}
@@ -216,10 +235,14 @@ svg.chart{width:100%;height:200px;display:block}
 </div></div></nav>
 <p class="unoff"><span>Unofficial concept by Oscar Leung. Not affiliated with or endorsed by the Mercedes F1 team. Sales figures are sample data; no real payments.</span></p>
 <nav class="tabs" aria-label="View"><button id="tFan" aria-pressed="true">Fan app</button><button id="tStaff" aria-pressed="false">Store team view</button></nav>
+<div class="demo" id="demo" role="region" aria-labelledby="demoCap"><div class="in">
+  <p class="cap" id="demoCap">Demo controls</p>
+  <div class="btns"><button class="btn" id="win">Antonelli wins</button><button class="btn sec" id="lose">No win</button><button class="btn sec" id="skip" disabled>Skip 24 hours</button><button class="btn sec" id="reset">Start over</button></div>
+  <p class="note" id="demoNext" role="status"></p>
+</div></div>
 <main>
   <section id="fanP" aria-label="Fan app">
     <div class="device"><div class="notch" aria-hidden="true"></div><div class="screen" id="phone"></div></div>
-    <div class="demo" id="demo"></div>
   </section>
   <section id="staffP" aria-label="Store team view" hidden><div class="admin" id="panel"></div></section>
 </main>
@@ -299,26 +322,30 @@ const $=i=>document.getElementById(i);
 const ico={menu:'<svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>',bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
   prev:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>'};
 
-function list(){const L=BASE.slice();if(S.joined)L.push({d:S.driver,s:S.size,r:S.region,n:(S.name.trim()||'You')+' (you)',m:9999,me:1});return L}
+function list(){const L=BASE.slice();if(S.joined)L.push({d:S.driver,s:S.size,r:S.region,n:S.name.trim()?S.name.trim()+' (you)':'You',m:9999,me:1});return L}
 function myPlace(){return BASE.filter(x=>x.d===S.driver&&x.s===S.size).length+1}
 const now=()=>Date.now()+S.skip;
 function left(){const ms=Math.max(0,S.wonAt+HOLD_H*3600e3-now());return{h:Math.floor(ms/3600e3),m:Math.floor(ms/6e4)%60,s:Math.floor(ms/1e3)%60,ms}}
 const claimFrac=h=>CLAIM_MAX*(1-Math.exp(-h/CLAIM_T));
 const RACE_T=Date.UTC(2027,2,14,15,0);const vt=t=>RACE_T+(t-S.wonAt);
 const dshort=t=>new Date(vt(t)).toLocaleDateString('en-GB',{weekday:'short',month:'short',day:'numeric'})+', '+new Date(vt(t)).toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit'});
+/* delivery promise: the shirt ships within SHIP_WD working days of the order, then spends the region's working days in transit */
+const SHIP_WD=5;
+const addWD=(t,n)=>{const x=new Date(t);while(n>0){x.setUTCDate(x.getUTCDate()+1);const k=x.getUTCDay();if(k&&k<6)n--}return x};
+const dday=x=>x.toLocaleDateString('en-GB',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
 
 function gallery(d,key){return `<div class="gwrap"><div class="gal" id="gal" tabindex="0" aria-label="Product images">
  <figure>${teeSVG({id:key+'f',side:'front',no:d.no,name:d.up,label:'Black T-shirt, front: '+d.up+' '+d.no+', race winner Bahrain 2027'})}</figure>
  <figure>${teeSVG({id:key+'b',side:'back',no:d.no,name:d.up,label:'Black T-shirt, back: '+d.up+' '+d.no})}</figure></div>
  <span class="chip">Concept design</span><div class="gdots" aria-hidden="true"><i class="on"></i><i></i></div>
- <div class="gnav"><button id="gPrev" aria-label="Previous image">${ico.prev}</button><button id="gNext" aria-label="Next image">${ico.next}</button></div></div>`}
+ <div class="gnav"><button id="gPrev" aria-label="Previous image" disabled>${ico.prev}</button><button id="gNext" aria-label="Next image">${ico.next}</button></div></div>`}
 function thumb(d,qty){return `<div class="th">${teeSVG({id:'th'+d.id,side:'back',no:d.no,name:d.up,label:'T-shirt'})}${qty?'<i>1</i>':''}</div>`}
 
 function renderFan(){
   const d=drv(S.driver),P=$('phone'),held=myPlace()<=STOCK[S.size];
   const same=BASE.filter(x=>x.d===S.driver&&x.s===S.size).length;
-  let h=`<div class="sbar" aria-hidden="true"></div><div class="snav"><button class="ico" aria-label="Menu">${ico.menu}</button><b>TEAM STORE</b><button class="ico" aria-label="Bag">${ico.bag}${S.checkout&&!S.claimed?'<i>1</i>':''}</button></div>`;
-  if(S.won&&!S.pushSeen&&!S.claimed)h+=`<button class="push" id="push" aria-label="Open the alert"><span class="ap">STORE</span><span><b>Team store</b><small>now</small><p>${esc(d.last)} won in Bahrain. Your ${S.size} race winner tee is held until ${dshort(S.wonAt+HOLD_H*3600e3)}.</p></span></button>`;
+  let h=`<div class="sbar" aria-hidden="true"></div><div class="snav"><span class="ico" aria-hidden="true">${ico.menu}</span><b>TEAM STORE</b><span class="ico" aria-hidden="true">${ico.bag}${S.checkout&&!S.claimed?'<i>1</i>':''}</span></div>`;
+  if(S.won&&!S.pushSeen&&!S.claimed)h+=`<button class="push" id="push" aria-label="Open the alert"><span class="ap">STORE</span><span><b>Team store</b><small>now</small><p>${esc(d.last)} won in Bahrain. ${held?`Your ${S.size} race winner tee is held until ${dshort(S.wonAt+HOLD_H*3600e3)}.`:`${S.size} sold out in the first run, so you're on the restock list.`}</p></span></button>`;
   let body='';
   if(!S.joined){
     body=`${gallery(d,'p')}
@@ -331,10 +358,10 @@ function renderFan(){
       <div><div class="row2" style="margin-bottom:6px"><span class="lbl">Size</span><button type="button" class="link" id="guideB" aria-expanded="${S.guide}">Size guide</button></div>
       <div class="sizes">${SIZES.map(s=>`<button type="button" class="sz" data-s="${s}" aria-pressed="${s===S.size}">${s}</button>`).join('')}</div>
       ${S.guide?`<table class="guide" style="margin-top:8px"><tr><th>Chest width, cm</th>${SIZES.map(s=>`<th>${s}</th>`).join('')}</tr><tr><td>Laid flat</td>${SIZES.map(s=>`<td>${CHEST[s]}</td>`).join('')}</tr></table>`:''}
-      <p class="note" style="margin-top:8px">${fmt(same)} people have reserved ${S.size} for ${esc(d.last)}. ${fmt(STOCK[S.size])} will be printed in ${S.size}.</p></div>
-      <div class="two"><label class="field"><span>First name</span><input id="fName" autocomplete="given-name" value="${esc(S.name)}"></label>
+      <p class="note" style="margin-top:8px">${fmt(same)} people have reserved ${S.size} for ${esc(d.last)}. ${fmt(STOCK[S.size])} will be printed in ${S.size}.${same>=STOCK[S.size]?' New reservations join the restock list.':''}</p></div>
+      <div class="two"><label class="field"><span>First name</span><input id="fName" autocomplete="given-name" maxlength="40" value="${esc(S.name)}"></label>
       <label class="field"><span>Ship to</span><select id="fRegion">${REGIONS.map(r=>`<option${r===S.region?' selected':''}>${r}</option>`).join('')}</select></label></div>
-      <label class="field"><span>Email</span><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(S.email)}"></label>
+      <label class="field"><span>Email</span><input id="fEmail" type="email" autocomplete="email" maxlength="80" placeholder="you@example.com" value="${esc(S.email)}"></label>
       <label class="check"><input type="checkbox" id="fPush"${S.push?' checked':''}> Also send an app notification if he wins</label>
       <label class="check"><input type="checkbox" id="fNews"${S.news?' checked':''}> Email me other team store news</label>
       <p class="err" id="err" hidden></p>
@@ -343,15 +370,15 @@ function renderFan(){
     </form>
     <div class="acc">
       <details><summary>Details</summary><div class="in"><p>220 gsm cotton jersey, regular fit.</p><p>Front: Race winner, Bahrain, 14.03.2027.</p><p>Back: ${d.up} ${d.no}, Bahrain Grand Prix P1.</p></div></details>
-      <details><summary>Delivery</summary><div class="in"><table>${REGIONS.map(r=>`<tr><td>${r}</td><td>${usd(SHIP[r][0])} · ${SHIP[r][1]}–${SHIP[r][2]} days</td></tr>`).join('')}</table></div></details>
+      <details><summary>Delivery</summary><div class="in"><table>${REGIONS.map(r=>`<tr><td>${r}</td><td>${usd(SHIP[r][0])} · ${SHIP[r][1]}–${SHIP[r][2]} days</td></tr>`).join('')}</table><p style="margin:8px 0 0">Working days in transit. Shirts ship within ${SHIP_WD} working days of the order.</p></div></details>
       <details><summary>How reserving works</summary><div class="in"><p>1. Reserve a size. Nothing is charged.</p><p>2. If your driver wins, your size is held for 72 hours and we tell you straight away.</p><p>3. If he doesn't, your reservation carries over to the next race.</p></div></details>
     </div>`;
   } else if(!S.won){
-    body=`<div class="status enter"><span class="tag"><span class="dot"></span>Reserved</span><p class="lead">You're number ${fmt(myPlace())} for ${S.size}. ${fmt(STOCK[S.size])} are being printed in ${S.size}, so ${held?'your size is held if he wins.':'you would be on the restock list.'}</p></div>
-    <div class="item">${thumb(d)}<div><p>Bahrain 2027 race winner tee</p><p>${esc(d.last)} ${d.no} · ${S.size} · ships to ${esc(S.region)}</p></div><span class="num">${usd(PRICE)}</span></div>
-    ${S.lost?`<div class="status"><p class="lead">${esc(d.last)} didn't win in Bahrain. Your reservation has moved to the Saudi Arabian Grand Prix on Sunday 21 March.</p></div>`:''}
+    body=`${S.lost?`<div class="status enter" style="background:var(--sub)"><span class="tag grey"><span class="dot"></span>No win in Bahrain</span><p class="lead">${esc(d.last)} didn't win in Bahrain, so no shirt was printed and nothing was charged. Your reservation has moved to the Saudi Arabian Grand Prix on Sunday 21 March.</p></div>`:''}
+    <div class="status${S.lost?'':' enter'}"><span class="tag"><span class="dot"></span>Reserved${S.lost?' for the next race':''}</span><p class="lead">You're number ${fmt(myPlace())} for ${S.size}. ${fmt(STOCK[S.size])} will be printed in ${S.size} if ${esc(d.last)} wins, so ${held?'your size would be held for you.':`you would be number ${fmt(myPlace()-STOCK[S.size])} on the restock list.`}</p></div>
+    <div class="item">${thumb(d)}<div><p>${S.lost?'Saudi Arabia':'Bahrain'} 2027 race winner tee</p><p>${esc(d.last)} ${d.no} · ${S.size} · ships to ${esc(S.region)}</p></div><span class="num">${usd(PRICE)}</span></div>
     <div class="sec" style="padding-bottom:4px"><h3>Race weekend</h3></div>
-    <ol class="steps"><li><span><b>Sunday 14 March</b><span>Race day. You don't need to do anything.</span></span></li><li><span><b>If ${esc(d.last)} wins</b><span>We email you${S.push?' and send a notification':''} within minutes. Your ${S.size} is held for 72 hours.</span></span></li><li><span><b>If he doesn't</b><span>Your reservation moves to the next race.</span></span></li></ol>
+    <ol class="steps"><li><span><b>${S.lost?'Sunday 21 March':'Sunday 14 March'}</b><span>Race day. You don't need to do anything.</span></span></li><li><span><b>If ${esc(d.last)} wins</b><span>We email you${S.push?' and send a notification':''} within minutes. ${held?`Your ${S.size} is held for 72 hours.`:`If any ${S.size} is left when the 72-hour holds end, we tell you as it goes on sale.`}</span></span></li><li><span><b>If he doesn't</b><span>Your reservation moves to the next race.</span></span></li></ol>
     <div class="pinfo" style="padding-bottom:16px"><div class="two"><button class="btn sec" id="edit">Change size</button><button class="btn sec" id="leave">Cancel reservation</button></div></div>`;
   } else if(!S.checkout&&!S.claimed){
     const t=left(),open=t.ms>0;
@@ -363,27 +390,27 @@ function renderFan(){
       <div class="price num">${usd(PRICE)}</div>
       <div class="row2"><span class="lbl">Size ${S.size}</span><span class="tag ${open&&held?'':open?'red':'grey'}"><span class="dot"></span>${open&&held?'Held for you':open?'Restock list':'Released'}</span></div>
       <button class="btn" id="claim"${open&&held?'':' disabled'}>${open&&held?'Buy now':open?'Sold out in '+S.size:'Hold ended'}</button>
-      <p class="note">${open?`Hold ends ${dshort(S.wonAt+HOLD_H*3600e3)}. After that, unclaimed shirts go on general sale.`:'Unclaimed shirts are now on general sale.'}</p>
+      <p class="note">${open?(held?`Hold ends ${dshort(S.wonAt+HOLD_H*3600e3)}. After that, unclaimed shirts go on general sale.`:`You're on the restock list. If any ${S.size} is left when the holds end on ${dshort(S.wonAt+HOLD_H*3600e3)}, we email you as it goes on general sale.`):'Unclaimed shirts are now on general sale.'}</p>
     </div>
-    <div class="acc"><details><summary>Details</summary><div class="in"><p>220 gsm cotton jersey, regular fit. Printed after the race and shipped within 5 working days.</p></div></details></div>`;
+    <div class="acc"><details><summary>Details</summary><div class="in"><p>220 gsm cotton jersey, regular fit. Printed after the race. Ships within ${SHIP_WD} working days of your order.</p></div></details></div>`;
   } else if(!S.claimed){
     const [ship,lo,hi]=SHIP[S.region];
     body=`<form id="payF" novalidate class="enter">
     <div class="sec" style="grid-template-columns:auto 1fr;align-items:center"><button type="button" class="ico" id="back" aria-label="Back to the product">${ico.back}</button><h3 style="font-size:18px">Checkout</h3></div>
     <div class="item">${thumb(d,1)}<div><p>Bahrain 2027 race winner tee</p><p>${esc(d.last)} ${d.no} · ${S.size}</p></div><span class="num">${usd(PRICE)}</span></div>
     <div class="sum" style="padding-top:8px;padding-bottom:12px;border-bottom:1px solid var(--line)"><div class="r"><span>Subtotal</span><span class="num">${usd(PRICE)}</span></div><div class="r"><span>Shipping</span><span class="num">${usd(ship)}</span></div><div class="r t"><span>Total</span><span class="num">${usd(PRICE+ship)}</span></div></div>
-    <div class="sec"><h3>Contact</h3><label class="field"><span>Email</span><input id="cEmail" type="email" autocomplete="email" value="${esc(S.email)}"></label></div>
-    <div class="sec"><h3>Delivery</h3><label class="field"><span>Full name</span><input id="cName" autocomplete="name" value="${esc(S.name)}"></label>
-      <label class="field"><span>Address</span><input id="cAddr" autocomplete="street-address" value="${esc(S.addr)}"></label>
-      <div class="two"><label class="field"><span>City</span><input id="cCity" autocomplete="address-level2" value="${esc(S.city)}"></label><label class="field"><span>Postcode</span><input id="cPost" autocomplete="postal-code" value="${esc(S.post)}"></label></div>
-      <div class="radio"><i></i><span>Standard, ${lo}–${hi} working days</span><b class="num">${usd(ship)}</b></div></div>
+    <div class="sec"><h3>Contact</h3><label class="field"><span>Email</span><input id="cEmail" type="email" autocomplete="email" maxlength="80" value="${esc(S.email)}"></label></div>
+    <div class="sec"><h3>Delivery</h3><label class="field"><span>Full name</span><input id="cName" autocomplete="name" maxlength="60" value="${esc(S.name)}"></label>
+      <label class="field"><span>Address</span><input id="cAddr" autocomplete="street-address" maxlength="80" value="${esc(S.addr)}"></label>
+      <div class="two"><label class="field"><span>City</span><input id="cCity" autocomplete="address-level2" maxlength="40" value="${esc(S.city)}"></label><label class="field"><span>Postcode</span><input id="cPost" autocomplete="postal-code" maxlength="12" value="${esc(S.post)}"></label></div>
+      <div class="radio"><i></i><span>Standard: ships within ${SHIP_WD} working days, then ${lo}–${hi} in transit</span><b class="num">${usd(ship)}</b></div></div>
     <div class="sec"><h3>Payment</h3><div class="off">Payment is turned off in this concept. No card details are collected and nothing is charged.</div>
       <p class="err" id="err2" hidden></p>
       <button class="btn" type="submit">Place order · ${usd(PRICE+ship)}</button></div>
     </form>`;
   } else {
-    const [ship,lo,hi]=SHIP[S.region],dd=n=>new Date(vt(S.orderAt)+n*864e5).toLocaleDateString('en-GB',{month:'short',day:'numeric'});
-    body=`<div class="done enter"><span class="tag"><span class="dot"></span>Order C1-${String(myPlace()).padStart(5,'0')}</span><h2>Thanks, ${esc(S.name.trim()||'there')}. Your order is confirmed.</h2><p>We'll email tracking to ${esc(S.email||'you')}. Estimated delivery ${dd(lo)}–${dd(hi)}.</p></div>
+    const [ship,lo,hi]=SHIP[S.region],by=addWD(vt(S.orderAt),SHIP_WD);
+    body=`<div class="done enter"><span class="tag"><span class="dot"></span>Order C1-${String(myPlace()).padStart(5,'0')}</span><h2>Thanks, ${esc(S.name.trim()||'there')}. Your order is confirmed.</h2><p>We'll email tracking to ${esc(S.email||'you')}. It ships by ${dday(by)}. Estimated delivery ${dday(addWD(by,lo))} to ${dday(addWD(by,hi))}.</p></div>
     <div class="item" style="border-top:1px solid var(--line);margin-top:12px">${thumb(d,1)}<div><p>Bahrain 2027 race winner tee</p><p>${esc(d.last)} ${d.no} · ${S.size}</p></div><span class="num">${usd(PRICE)}</span></div>
     <div class="sum" style="padding-top:8px;padding-bottom:12px;border-bottom:1px solid var(--line)"><div class="r"><span>Shipping to ${esc(S.region)}</span><span class="num">${usd(ship)}</span></div><div class="r t"><span>Paid</span><span class="num">${usd(PRICE+ship)}</span></div><p class="note">Concept checkout: $0.00 was charged.</p></div>
     <div class="status"><p class="lead">You're still reserved for future race winner tees. Players of <a href="${GAME}">Pole Pass</a> can buy drops before general sale.</p></div>`;
@@ -391,13 +418,13 @@ function renderFan(){
   P.innerHTML=h+body;
   const open_=S.won&&!S.claimed&&left().ms>0;
   const next=S.claimed?'Order placed. Start over to try the other result.'
-    :S.won?(open_?`${esc(d.last)} won, so the size is held for 72 hours. Buy on the phone, or skip ahead a day at a time.`:'The hold has ended and the shirt is on general sale. Start over to run it again.')
-    :S.joined?(S.lost?'No win, so the reservation carries over to the next race. Choose a win to see the hold, or start over.':'Size reserved. Now choose the race result.')
-    :`Choose a race result to see what the fan gets. If no size is reserved yet, the demo reserves ${S.size} for ${esc(d.last)} first.`;
-  $('demo').innerHTML=`<p class="cap">Demo controls</p>
-   <div class="two"><button class="btn" id="win"${S.won?' disabled':''}>${esc(d.last)} wins</button><button class="btn sec" id="lose"${S.won?' disabled':''}>No win</button></div>
-   <div class="two"><button class="btn sec" id="skip"${open_?'':' disabled'}>Skip 24 hours</button><button class="btn sec" id="reset">Start over</button></div>
-   <p class="note" id="demoNext" role="status">${next}</p>`;
+    :S.won?(open_?(held?`${d.last} won, so the size is held for 72 hours. Buy on the phone, or skip ahead a day at a time.`:`${d.last} won, but ${S.size} was oversubscribed, so this fan is on the restock list. Start over and reserve another size to see a hold.`):'The holds have ended and unclaimed shirts are on general sale. Start over to run it again.')
+    :S.joined?(S.lost?`No win, so the reservation carries over to the next race. Press “${d.last} wins” to see the other result, or start over.`:'Size reserved. Now choose the race result.')
+    :`Choose a race result to see what the fan gets. If no size is reserved yet, the demo reserves ${S.size} for ${d.last} as “${S.name.trim()||'Sam'}”.`;
+  $('win').textContent=`${d.last} wins`;$('win').disabled=S.won;$('lose').disabled=S.won||S.lost;$('skip').disabled=!open_;
+  if($('demoNext').textContent!==next)$('demoNext').textContent=next;
+  /* a button that has just been switched off cannot keep the keyboard focus: hand it to the next one that works */
+  const fa=document.activeElement;if(fa&&fa.disabled&&fa.closest('#demo')){const n=[...$('demo').querySelectorAll('button')].find(x=>!x.disabled);if(n)n.focus({preventScroll:true})}
 }
 
 /* ---------- store team view ---------- */
@@ -423,8 +450,8 @@ function renderStaff(){
   let h=`<div class="ahead"><div class="bc"><span>Drops</span><span>/</span><span>Bahrain 2027 race winner tee</span><span class="sp"><span class="tag ${stat[0]}"><span class="dot"></span>${stat[1]}</span><button class="sbtn" id="csv">Export CSV</button></span></div>
    <div class="trow"><div><h1>Bahrain 2027 race winner tee</h1>
    <div class="meta">Round 1, Bahrain Grand Prix, Sun 14 Mar 2027 · ${usd(PRICE)} · 72-hour hold for reserved sizes <span class="toast" id="toast"></span></div></div><img class="car" src="${CAR}" alt="Mercedes-style 2026 race car, unofficial render"></div></div>
-  <div class="scen"><span class="cap" style="color:var(--soft)">${S.won?'Live':'Scenario'}</span>
-   <div class="seg" role="group" aria-label="Race winner">${DRIVERS.map(x=>`<button data-w="${x.id}" aria-pressed="${x.id===win}"${S.won?' disabled':''}>${x.last} wins</button>`).join('')}</div>
+  <div class="scen"><span class="cap" style="color:var(--soft)">${S.won&&S.sH==null?'Live':'Scenario'}</span>
+   <div class="seg" role="group" aria-label="Race winner">${DRIVERS.map(x=>`<button data-w="${x.id}" aria-pressed="${x.id===win}"${S.won?' disabled title="The race result is in. Start over to change it."':''}>${x.last} wins</button>`).join('')}</div>
    <label class="slide">Hours after the race <input type="range" id="hrs" min="0" max="72" step="1" value="${Math.floor(hrs)}"><output class="num">${Math.floor(hrs)} of 72</output></label>
    ${S.sH!=null&&S.won?'<button class="sbtn" id="live">Back to live</button>':''}</div>
   <div class="figs">
@@ -436,12 +463,12 @@ function renderStaff(){
   </div>
   <div class="grid2">
    <div class="blk"><h2>Reservation to purchase</h2>
-    <table><thead><tr><th>Stage</th><th>Fans</th><th>Of previous</th><th class="w"></th></tr></thead><tbody>
+    <div class="scroll"><table class="fun"><thead><tr><th>Stage</th><th>Fans</th><th>Of previous</th><th class="w"></th></tr></thead><tbody>
     ${fun.map(([l,v,p])=>`<tr><td>${l}</td><td>${fmt(v)}</td><td>${p===''?'':Math.round(p*100)+'%'}</td><td class="w"><div class="bar"><i class="${l==='Bought'?'t':''}" style="width:${v/total*100}%"></i></div></td></tr>`).join('')}
-    </tbody></table></div>
+    </tbody></table></div></div>
    <div class="blk"><h2>Purchases during the hold</h2><p class="sub">Cumulative. Line ends at ${fmt(finalC)} if 74% of holds buy.</p><svg class="chart" id="chart" role="img" aria-label="Purchases rise quickly in the first hours, then level off"></svg></div>
   </div>
-  <div class="blk"><div class="bh"><h2>Stock by size</h2>${SIZES.some(s=>sizeD[s][win]>STOCK[s])?`<span class="act" style="font-size:13px"><a href="${FORECAST}">Plan the reorder in the demand forecast</a></span>`:''}</div>
+  <div class="blk"><div class="bh"><h2>Stock by size</h2>${SIZES.some(s=>sizeD[s][win]>STOCK[s])?`<span class="act" style="font-size:13px"><a href="${FORECAST}">See a reorder planned in the demand forecast</a></span>`:''}</div>
    <div class="scroll"><table><thead><tr><th>Size</th><th>${DRIVERS[0].last}</th><th>${DRIVERS[1].last}</th><th>Drop stock</th><th>Held if ${fd.last} wins</th><th>Short</th><th class="w">Held vs stock</th></tr></thead><tbody>
    ${SIZES.map(s=>{const w=sizeD[s][win],k=STOCK[s],sh=Math.max(0,w-k);return `<tr><td>${s}</td><td>${fmt(sizeD[s].ant)}</td><td>${fmt(sizeD[s].rus)}</td><td>${fmt(k)}</td><td>${fmt(held[s])}</td><td class="${sh?'bad':''}">${sh?fmt(sh):'–'}</td><td class="w"><div class="bar"><i style="width:${Math.min(100,w/k*100)}%${sh?';background:var(--red)':''}"></i></div></td></tr>`}).join('')}
    </tbody></table></div></div>
@@ -449,7 +476,7 @@ function renderStaff(){
    ${S.split?`<p class="sub">Each size's drop stock shared out by where ${fd.last}'s fans live.</p>`:''}
    <div class="scroll"><table id="regT"><thead><tr><th>Region</th>${SIZES.map(s=>`<th>${s}</th>`).join('')}<th>Total</th></tr></thead><tbody>${tableRows(T)}</tbody></table></div></div>
   <div class="blk"><h2>Latest reservations</h2>
-   <table><thead><tr><th>Name</th><th>Driver</th><th>Size</th><th>Region</th></tr></thead><tbody>${L.slice(-5).reverse().map(x=>`<tr${x.me?' style="background:var(--sub)"':''}><td>${esc(x.n)}</td><td>${drv(x.d).last}</td><td>${x.s}</td><td>${esc(x.r)}</td></tr>`).join('')}</tbody></table></div>
+   <div class="scroll"><table><thead><tr><th>Name</th><th>Driver</th><th>Size</th><th>Region</th></tr></thead><tbody>${L.slice(-5).reverse().map(x=>`<tr${x.me?' style="background:var(--sub)"':''}><td>${esc(x.n)}</td><td>${drv(x.d).last}</td><td>${x.s}</td><td>${esc(x.r)}</td></tr>`).join('')}</tbody></table></div></div>
   <div class="afoot">Sample data: ${fmt(BASE.length)} generated reservations, stock and purchase rates. Purchase curve assumes 74% of holds buy, half of them within about 6 hours. Race facts are real.</div>`;
   /* The scenario bar holds the hours slider. If the bar were replaced while a visitor drags the slider, the drag would end after one step.
      So once the bar exists it stays where it is, and everything around it is redrawn. */
@@ -465,7 +492,7 @@ function renderStaff(){
     [...n.children].forEach(c=>{if(c!==keep)c.remove()});
     let before=true;[...neu[i].children].forEach(c=>{if(c===fresh_){before=false;return}before?n.insertBefore(c,keep):n.appendChild(c)})});
   if(!introDone){A.classList.add('intro');setTimeout(()=>A.classList.remove('intro'),900);introDone=true}
-  drawChart(pts,hrs,heldTot);tween();
+  drawChart(pts,hrs,heldTot,claimed);tween();
 }
 function tween(){const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('#panel [data-n]').forEach(el=>{const k=el.dataset.n,to=+el.dataset.v,from=prevNum[k];prevNum[k]=to;const f=v=>el.dataset.usd?usd0(v):fmt(v);
@@ -473,7 +500,7 @@ function tween(){const red=matchMedia('(prefers-reduced-motion: reduce)').matche
 function splitTable(regW,sizeD,win){const o={};REGIONS.forEach(r=>{o[r]={}});SIZES.forEach(s=>{const tot=sizeD[s][win]||1;let used=0;REGIONS.forEach((r,i)=>{const v=i===REGIONS.length-1?STOCK[s]-used:Math.round(STOCK[s]*regW[r][s]/tot);o[r][s]=v;used+=v})});return o}
 function tableRows(T){const max=Math.max(...REGIONS.flatMap(r=>SIZES.map(s=>T[r][s])));
   return REGIONS.map(r=>{const tot=SIZES.reduce((a,s)=>a+T[r][s],0);return `<tr><td>${r}</td>${SIZES.map(s=>`<td style="background:color-mix(in srgb,var(--ink) ${Math.round(T[r][s]/max*14)}%,transparent)">${fmt(T[r][s])}</td>`).join('')}<td><b style="font-weight:600">${fmt(tot)}</b></td></tr>`}).join('')}
-function drawChart(pts,hrs,heldTot){const sv=$('chart');if(!sv)return;const W=sv.clientWidth||500,H=200,pl=40,pr=8,pt=10,pb=24;
+function drawChart(pts,hrs,heldTot,bought){const sv=$('chart');if(!sv)return;const W=sv.clientWidth||500,H=200,pl=40,pr=8,pt=10,pb=24;
   const x=v=>pl+v/HOLD_H*(W-pl-pr),y=v=>H-pb-v/heldTot*(H-pt-pb);
   const line=pts.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(' ');
   const done=pts.filter(p=>p[0]<=hrs);const cy=heldTot*claimFrac(hrs);
@@ -482,28 +509,54 @@ function drawChart(pts,hrs,heldTot){const sv=$('chart');if(!sv)return;const W=sv
   [0,24,48,72].forEach(t=>{g+=`<text x="${x(t)}" y="${H-6}" text-anchor="${t===0?'start':t===72?'end':'middle'}" font-size="11" fill="var(--soft)">${t} h</text>`});
   sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const lab=x(hrs)>W-120;
-  sv.innerHTML=g+`<path d="${line}" fill="none" stroke="var(--line2)" stroke-width="1.5" stroke-dasharray="3 3"/><path id="cl" d="${solid}" fill="none" stroke="var(--teal)" stroke-width="2"/><circle cx="${x(hrs)}" cy="${y(cy)}" r="4" fill="var(--ink)"/><text x="${lab?x(hrs)-8:x(hrs)+8}" y="${Math.max(y(cy)-8,pt+10)}" text-anchor="${lab?'end':'start'}" font-size="12" font-weight="600" fill="var(--ink)">${fmt(cy)} bought</text>`;
+  sv.innerHTML=g+`<path d="${line}" fill="none" stroke="var(--line2)" stroke-width="1.5" stroke-dasharray="3 3"/><path id="cl" d="${solid}" fill="none" stroke="var(--teal)" stroke-width="2"/><circle cx="${x(hrs)}" cy="${y(cy)}" r="4" fill="var(--ink)"/><text x="${lab?x(hrs)-8:x(hrs)+8}" y="${Math.max(y(cy)-8,pt+10)}" text-anchor="${lab?'end':'start'}" font-size="12" font-weight="600" fill="var(--ink)">${fmt(bought)} bought</text>`;
   if(!chartDrawn){const p=$('cl');if(p&&p.getTotalLength){p.style.setProperty('--len',p.getTotalLength());p.classList.add('draw')}chartDrawn=true}}
 
 function show(v){S.view=v;$('fanP').hidden=v!=='fan';$('staffP').hidden=v!=='staff';
   $('tFan').setAttribute('aria-pressed',v==='fan');$('tStaff').setAttribute('aria-pressed',v==='staff');
   if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(v==='staff')renderStaff()}
 let stage='';
-function render(){renderFan();renderStaff();save();const st=[S.joined,S.won,S.checkout,S.claimed].join();if(stage&&st!==stage){$('phone').scrollTop=0;if(innerWidth<600)scrollTo(0,0)}stage=st}
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+/* After a step, bring the phone back into view. On a small screen the page is the phone, so show the demo controls with the page under them. */
+function showPhone(){const dv=document.querySelector('.device'),bar=$('demo'),r=dv.getBoundingClientRect();if(!r.height)return;
+  const how=calm.matches?'auto':'smooth';
+  const sticky=getComputedStyle(bar).position==='sticky',floor=sticky?bar.getBoundingClientRect().bottom:0;
+  /* where the controls are a box in the page (phones, very short windows), put that box at the top with the phone under it */
+  if(!sticky){const t=bar.getBoundingClientRect().top;if(Math.abs(t-8)>40)scrollBy({top:t-8,behavior:innerWidth<600?'auto':how});return}
+  if(r.top<floor+8||r.top>innerHeight*.5){scrollBy({top:r.top-floor-24,behavior:how});return}
+  /* two columns on a short window: scroll past the site header once, so the whole phone fits under the bar */
+  if(sticky&&innerWidth>=1100&&r.bottom>innerHeight&&scrollY<bar.offsetTop)scrollTo({top:bar.offsetTop,behavior:how})}
+function render(fromDemo){
+  /* the phone is redrawn, so remember which of its buttons had the keyboard focus and give it back */
+  const a=document.activeElement,inPhone=a&&a.closest&&a.closest('#phone');
+  const key=!inPhone?'':a.id?'#'+a.id:a.dataset.d?`[data-d="${a.dataset.d}"]`:a.dataset.s?`[data-s="${a.dataset.s}"]`:'';
+  renderFan();renderStaff();save();
+  if(key){const n=$('phone').querySelector(key);if(n&&!n.disabled)n.focus({preventScroll:true})}
+  const st=[S.joined,S.won,S.checkout,S.claimed].join();
+  if(fromDemo||(stage&&st!==stage)){$('phone').scrollTop=0;showPhone()}
+  stage=st}
 
 $('tFan').onclick=()=>show('fan');$('tStaff').onclick=()=>show('staff');
 addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v==='fan'||v==='staff')show(v)});
 const phone=$('phone'),demo=$('demo');
-const act={guideB(){S.guide=!S.guide},win(){S.joined=true;S.won=true;S.wonAt=Date.now();S.skip=0;S.lost=false;S.pushSeen=false;S.sH=null},lose(){S.joined=true;S.lost=true},
+const standIn=()=>{if(S.joined)return;if(!S.name.trim())S.name='Sam';
+  if(!/^\S+@\S+\.\S+$/.test(S.email.trim()))S.email=(S.name.trim().toLowerCase().replace(/[^a-z0-9]+/g,'')||'fan')+'@example.com'};
+const act={guideB(){S.guide=!S.guide},win(){standIn();S.joined=true;S.won=true;S.wonAt=Date.now();S.skip=0;S.lost=false;S.pushSeen=false;S.sH=null},lose(){standIn();S.joined=true;S.lost=true},
   push(){S.pushSeen=true},claim(){S.checkout=true;S.pushSeen=true},back(){S.checkout=false},edit(){S.joined=false},leave(){S.joined=false;S.lost=false},
   skip(){S.skip+=24*3600e3;S.pushSeen=true;if(left().ms<=0)S.checkout=false},reset(){const v=S.view;S=fresh();S.view=v}};
-function click(e){const b=e.target.closest('button');if(!b)return;
+function click(e){const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.d){S.driver=b.dataset.d;S.sWin=S.driver;render();return}
   if(b.dataset.s){S.size=b.dataset.s;render();return}
   if(b.id==='gPrev'||b.id==='gNext'){const g=$('gal');g.scrollBy({left:(b.id==='gNext'?1:-1)*g.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
-  if(act[b.id]){act[b.id]();render()}}
+  if(act[b.id]){act[b.id]();render(e.currentTarget===demo)}}
 phone.addEventListener('click',click);demo.addEventListener('click',click);
-phone.addEventListener('scroll',e=>{if(e.target.id==='gal'){const i=Math.round(e.target.scrollLeft/e.target.clientWidth);phone.querySelectorAll('.gdots i').forEach((d,j)=>d.classList.toggle('on',i===j))}},true);
+/* the bar's height sets where the phone sticks under it */
+const demoH=()=>document.documentElement.style.setProperty('--demoH',(getComputedStyle(demo).position==='sticky'?demo.offsetHeight:-8)+'px');
+new ResizeObserver(demoH).observe(demo);addEventListener('resize',demoH);
+/* the picture arrows switch off at the first and last picture */
+const galEnds=i=>{const p=$('gPrev'),n=$('gNext');if(!p||!n)return;p.disabled=i<=0;n.disabled=i>=1;
+  if(document.activeElement===p&&p.disabled)n.focus({preventScroll:true});if(document.activeElement===n&&n.disabled)p.focus({preventScroll:true})};
+phone.addEventListener('scroll',e=>{if(e.target.id==='gal'){const i=Math.round(e.target.scrollLeft/e.target.clientWidth);phone.querySelectorAll('.gdots i').forEach((d,j)=>d.classList.toggle('on',i===j));galEnds(i)}},true);
 phone.addEventListener('keydown',e=>{if(e.target.id==='gal'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();e.target.scrollBy({left:(e.key==='ArrowRight'?1:-1)*e.target.clientWidth})}});
 const bind={fName:'name',fEmail:'email',fRegion:'region',cName:'name',cEmail:'email',cAddr:'addr',cCity:'city',cPost:'post'};
 phone.addEventListener('input',e=>{const k=bind[e.target.id];if(k)S[k]=e.target.value;if(e.target.id==='fPush')S.push=e.target.checked;if(e.target.id==='fNews')S.news=e.target.checked;save()});
@@ -514,7 +567,8 @@ phone.addEventListener('submit',e=>{e.preventDefault();
     if(!/^\S+@\S+\.\S+$/.test(S.email.trim())){err.textContent='Enter an email address so we can tell you if he wins.';err.hidden=false;return}
     S.joined=true;render()}
   if(e.target.id==='payF'){const err=$('err2');
-    if(!S.addr.trim()||!S.city.trim()||!S.post.trim()){err.textContent='Enter your address, city and postcode.';err.hidden=false;return}
+    if(!/^\S+@\S+\.\S+$/.test(S.email.trim())){err.textContent='Enter an email address for the order confirmation.';err.hidden=false;return}
+    if(!S.name.trim()||!S.addr.trim()||!S.city.trim()||!S.post.trim()){err.textContent='Enter your name, address, city and postcode.';err.hidden=false;return}
     if(left().ms<=0){err.textContent='The 72-hour hold has ended.';err.hidden=false;return}
     S.claimed=true;S.checkout=false;S.orderAt=now();render()}});
 const panel=$('panel');
@@ -523,7 +577,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
   if(b.dataset.t){S.split=b.dataset.t==='1';renderStaff();save();return}
   if(b.id==='live'){S.sH=null;renderStaff();save();return}
   if(b.id==='csv'){const tbl=[...$('regT').rows].map(tr=>[...tr.cells].map(c=>c.textContent.replace(/,/g,'')).join(',')).join('\n');
-    const u=URL.createObjectURL(new Blob([tbl+'\n'],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='bahrain-2027-race-winner-tee-by-region.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);$('toast').textContent='CSV file downloaded.'}});
+    const u=URL.createObjectURL(new Blob([tbl+'\n'],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=S.split?`bahrain-2027-race-winner-tee-stock-split-${drv(S.won?S.driver:S.sWin).last.toLowerCase()}.csv`:'bahrain-2027-race-winner-tee-reservations-by-region.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);$('toast').textContent='CSV file downloaded.'}});
 let hrsFrame=0,dragging=false;
 const dragEnd=()=>{if(dragging){dragging=false;renderStaff()}};
 panel.addEventListener('pointerdown',e=>{if(e.target.id==='hrs')dragging=true});
