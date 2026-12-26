@@ -5,13 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Pole Pass | E-commerce challenge tools by Oscar Leung</title>
+<meta name="description" content="A concept for a fan pass: predict each race, earn points and move up levels that open limited drops early, never at a lower price.">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fff,#0b0b0b);--q:light-dark(#f3f3f3,#161616);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#6b6b6b,#9a9a9a);
---rule:light-dark(#e3e3e3,#2a2a2a);--silver:#c3c8cf;--teal:light-dark(#0e9e92,#25d0bf);--alert:#c8102e;
---btn:light-dark(#0a0a0a,#f2f2f2);--btnt:light-dark(#fff,#0a0a0a);
+/* Plain light values first. Browsers that know light-dark() also follow the visitor's dark setting. */
+:root{color-scheme:light;--bg:#fff;--q:#f3f3f3;--ink:#0a0a0a;--soft:#6b6b6b;--rule:#e3e3e3;--silver:#c3c8cf;--teal:#0e9e92;--alert:#c8102e;
+--btn:#0a0a0a;--btnt:#fff;--pass:#fff;--hatch:rgba(0,0,0,.035);
 --out:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.4,.64,1)}
+@supports (color:light-dark(#000,#fff)){
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--q:light-dark(#f3f3f3,#161616);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#6b6b6b,#9a9a9a);
+--rule:light-dark(#e3e3e3,#2a2a2a);--teal:light-dark(#0e9e92,#25d0bf);--btn:light-dark(#0a0a0a,#f2f2f2);--btnt:light-dark(#fff,#0a0a0a);
+--pass:light-dark(#fff,#151515);--hatch:light-dark(rgba(0,0,0,.035),rgba(255,255,255,.04))}
+}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
@@ -26,7 +32,9 @@ button{cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
 .lab{font:600 12px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
-.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,16px)}
+/* as wide as the site bar: 1280px inside the side padding */
+.wrap{max-width:calc(1280px + 2*max(4vw,16px));margin:0 auto;padding:0 max(4vw,16px)}
+.fin{max-width:1280px;margin:0 auto}
 .demos{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--rule);padding:0 max(4vw,16px);font-size:14px}
 .demos .wrap{max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:56px;padding:0}
 .demos .brand{font:700 15px "Inter Tight",sans-serif;letter-spacing:.04em;margin-right:auto}
@@ -47,15 +55,15 @@ nav.views a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
 .side{position:sticky;top:16px}
 .lanyard{display:block;width:150px;height:96px;margin:-30px auto -8px;position:relative;z-index:1}
 .passw{perspective:1400px}
-.pass{position:relative;background:light-dark(#fff,#151515);border:1px solid var(--rule);border-radius:4px;transform-origin:50% -60px;box-shadow:0 18px 30px -22px rgba(0,0,0,.45),0 2px 4px -2px rgba(0,0,0,.12)}
+.pass{position:relative;background:var(--pass);border:1px solid var(--rule);border-radius:4px;transform-origin:50% -60px;box-shadow:0 18px 30px -22px rgba(0,0,0,.45),0 2px 4px -2px rgba(0,0,0,.12)}
 .pass .slot{position:absolute;left:50%;top:10px;width:46px;height:7px;margin-left:-23px;border-radius:4px;background:#2a2a2a;z-index:2}
 .pass .band{background:#0a0a0a;color:#fff;padding:26px 18px 12px;border-radius:3px 3px 0 0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .pass .band b{font:700 13px "Inter Tight",sans-serif;letter-spacing:.08em}
 .pass .band span{font-size:11px;color:#9a9a9a;letter-spacing:.04em}
 .pass .art{background:var(--q);border-bottom:1px solid var(--rule);position:relative;overflow:hidden;padding:14px 10px 8px}
 .pass .art img{position:relative;z-index:1;display:block;width:100%;height:auto}
-.pass .art i{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 7px,light-dark(rgba(0,0,0,.035),rgba(255,255,255,.04)) 7px 8px)}
-.pass .body{padding:14px 18px 16px}
+.pass .art i{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 7px,var(--hatch) 7px 8px)}
+.pass .body{padding:14px 18px 16px;position:relative}
 .pass .who{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .pass .lvl{font:700 44px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:10px 0 2px}
 .zones{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);margin:12px 0}
@@ -74,10 +82,12 @@ nav.views a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
 .code{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
 .code svg{height:34px;width:150px;color:var(--ink)}
 .code span{font:500 11px Inter,sans-serif;color:var(--soft);letter-spacing:.06em}
-.stamp{position:absolute;right:14px;top:120px;border:2px solid var(--teal);color:var(--teal);background:var(--bg);font:700 12px "Inter Tight",sans-serif;letter-spacing:.08em;padding:5px 8px;transform:rotate(-8deg) scale(1.4);opacity:0;pointer-events:none}
+.stamp{position:absolute;right:16px;top:38px;z-index:3;border:2px solid var(--teal);color:var(--teal);background:var(--bg);font:700 12px "Inter Tight",sans-serif;letter-spacing:.08em;padding:5px 8px;transform:rotate(-8deg) scale(1.4);opacity:0;pointer-events:none}
 .stamp.on{animation:stamp .5s var(--spring) forwards}
+.stamp::before{content:"LEVEL UP"}
 @keyframes stamp{to{opacity:1;transform:rotate(-8deg) scale(1)}}
 .sidenote{font-size:13px;color:var(--soft);margin-top:14px;text-align:center}
+.again{color:var(--soft);text-decoration:underline;font-size:13px;padding:10px 6px;margin:-10px -2px}.again:hover{color:var(--ink)}.again[hidden]{display:none}
 .race{display:flex;justify-content:space-between;align-items:flex-end;gap:10px 24px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--ink)}
 .race h2{margin-top:4px;font-size:30px}
 .race .meta{color:var(--soft);font-size:14px;margin-top:6px}
@@ -116,7 +126,7 @@ nav.views a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
 .step.filled .p{color:var(--ink)}
 .step.land{animation:land .35s var(--spring)}
 @keyframes land{from{transform:translateY(-6px)}}
-.step .x{position:absolute;right:8px;top:9px;font-size:12px;color:var(--soft);text-decoration:underline;min-height:24px}
+.step .x{position:absolute;right:0;top:0;padding:10px 8px;font-size:12px;color:var(--soft);text-decoration:underline;min-height:44px}
 .podbase{height:1px;background:var(--ink);margin-bottom:14px}
 .morerow{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
 select{font-size:15px;min-height:44px;border:1px solid var(--rule);border-radius:2px;background:var(--bg);padding:8px 10px;max-width:100%}
@@ -170,6 +180,9 @@ tr.me td:first-child{box-shadow:inset 2px 0 0 var(--teal)}
 .note{color:var(--soft);font-size:13px}
 .split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:56px}
 .split.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cmp{margin-top:14px;min-width:520px}
+/* on the narrowest phones the by-level table drops its bars; the percentages are in the Bought column */
+@media(max-width:400px){.tiers th:last-child,.tiers td:last-child{display:none}}
 .cmp td,.cmp th{text-align:center}.cmp td:first-child,.cmp th:first-child{text-align:left}
 .cmp .ck{display:inline-block;width:11px;height:6px;border:2px solid var(--ink);border-top:0;border-right:0;transform:rotate(-45deg) translateY(-2px)}
 .cmp .dash{color:var(--silver)}
@@ -211,6 +224,8 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
  .sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum div:nth-child(3){padding-left:0;border-left:0}.sum div:nth-child(n+3){border-top:1px solid var(--rule)}
  .buy{grid-template-columns:84px minmax(0,1fr)}.buy .btn{grid-column:1/-1}
  .closes{text-align:left}.demos .brand small{display:none}.hidep{display:none}
+ nav.views{flex-wrap:wrap;gap:0 22px}nav.views a{padding:11px 0 9px}
+ .cmp{min-width:0}.cmp th,.cmp td{padding-left:3px;padding-right:3px}.cmp th{font-size:11px;letter-spacing:0}
  .race h2{font-size:26px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tally li{opacity:1;transform:none}.stamp.on{opacity:1;transform:rotate(-8deg)}}
@@ -253,7 +268,7 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
           <rect x="70" y="84" width="10" height="12" rx="2" fill="#8c939c"/>
         </svg>
         <div class="passw"><div class="pass" id="pass" role="img" aria-label="Your fan pass"></div></div>
-        <p class="sidenote">Sample fan. Your pass and points stay in this browser.</p>
+        <p class="sidenote">Sample fan. Your pass and points stay in this browser. <button type="button" class="again" id="again" hidden>Start over</button></p>
       </aside>
       <div class="slip" id="slip"></div>
     </div>
@@ -262,7 +277,7 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
   <section class="view" id="v-leaderboard" aria-labelledby="h-lb">
     <h2 id="h-lb">Leaderboard</h2>
     <div class="lbtools">
-      <p class="note">Top 10 of 48,210 players this season. Names and scores are sample data.</p>
+      <p class="note" id="lbNote">Top 10 of 48,210 players this season, then you. Names, scores and places are sample data.</p>
       <div class="tabs" role="group" aria-label="Range"><button id="lb-season" aria-pressed="true">Season</button><button id="lb-round" aria-pressed="false">Last round</button></div>
     </div>
     <table><thead><tr><th class="r" style="width:3.5em">Pos</th><th>Player</th><th>Pass level</th><th class="r">Points</th></tr></thead><tbody id="lbBody"></tbody></table>
@@ -273,23 +288,23 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
       <div>
         <h2 id="h-dr">Pass levels</h2>
         <p class="note" style="margin-top:6px">Points come only from predictions. Buying never earns points.</p>
-        <div style="overflow-x:auto"><table class="cmp" style="margin-top:14px;min-width:520px"><thead id="cmpHead"></thead><tbody id="cmpBody"></tbody></table></div>
+        <div style="overflow-x:auto"><table class="cmp"><thead id="cmpHead"></thead><tbody id="cmpBody"></tbody></table></div>
       </div>
       <div id="levelNow"></div>
     </div>
     <h2 style="margin-top:56px">Example drops</h2>
-    <p class="note" style="margin-top:6px;max-width:74ch">Each drop opens to the highest level first, then steps down to everyone. Five of the six products are real: their names, photos and prices are from the team's US store on 23 December 2026. The race-win tee is a concept design. Drop sizes, times and level rules are sample data.</p>
-    <div class="grid" id="drops"></div>
+    <p class="note" style="margin-top:6px;max-width:74ch">Each drop opens to the highest level first, then steps down to everyone. Five of the six products are real: their names, photos and prices are from the team's US store on 23 December 2026. The race winner tee is a concept design, and it works by reservation instead of by level, as the <a href="../drop/">race-win drop</a> shows. Drop sizes, times and level rules are sample data.</p>
+    <div class="grid" id="dropGrid"></div>
     <div class="rules3">
       <div><strong>0%</strong><p>No discounts. Everyone pays the same price; levels only change when you can buy.</p></div>
-      <div><strong>20%</strong><p>Of every drop is held for the public window, so new fans can still buy.</p></div>
+      <div><strong>20%</strong><p>Of every drop is held for the public window, so new fans can still buy. Runs for one level only are the exception.</p></div>
       <div><strong>2 per fan</strong><p>Early windows limit each account to two items, which keeps resellers out.</p></div>
     </div>
   </section>
 
   <section class="view" id="v-store" aria-labelledby="h-st">
     <h2 id="h-st">Store team view</h2>
-    <p class="note" style="margin-top:6px">Pole Pass is pitched as an upgrade to the team's existing race predictors: fans keep predicting each race, and their points also build a pass level that opens early access to drops, never discounts. The picks in this demo are simplified, and a real version would keep the team's own questions. This view shows how a merch team would check that it sells. All figures are sample data for one made-up drop of 1,500 special-edition caps.</p>
+    <p class="note" style="margin-top:6px">Pole Pass is pitched as an upgrade to the team's existing race predictors: fans keep predicting each race, and their points also build a pass level that opens early access to drops, never discounts. The picks in this demo are simplified, and a real version would keep the team's own questions. This view shows how a merch team would check that it sells. All figures are sample data for one made-up drop of 600 special-edition caps, sized to sit inside the ranges of the <a href="../model/">impact model</a>: 300 to 2,500 fans with an early window, and 5% to 15% of them buying.</p>
     <div class="sum">
       <div><strong class="num">80%</strong><span>of units sold in early windows, the most allowed</span></div>
       <div><strong class="num">11 min</strong><span>for the public 20% to sell out</span></div>
@@ -300,10 +315,12 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
       <div>
         <h3>From playing to buying</h3>
         <table style="margin-top:10px"><thead><tr><th>Step</th><th class="r">Fans</th><th class="r">Of previous</th><th style="width:28%"></th></tr></thead><tbody id="funnel"></tbody></table>
+        <p class="note" style="margin-top:8px">Grey bars are a share of all players. Black bars are a share of the fans who had an early window.</p>
       </div>
       <div>
         <h3>Bought in their window, by level</h3>
-        <table style="margin-top:10px"><thead><tr><th>Level</th><th class="r">Window</th><th class="r">Bought</th><th style="width:34%"></th></tr></thead><tbody id="byTier"></tbody></table>
+        <table class="tiers" style="margin-top:10px"><thead><tr><th>Level</th><th class="r">Window</th><th class="r">Fans</th><th class="r">Bought</th><th style="width:24%"></th></tr></thead><tbody id="byTier"></tbody></table>
+        <p class="note" style="margin-top:8px">Fans at each level who had a window, and how many of them bought in it. The 300 buyers took 480 caps, at most two each.</p>
       </div>
     </div>
     <div class="split eq" style="margin-top:40px">
@@ -313,7 +330,7 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
   </section>
 </main>
 
-<footer>Unofficial concept by Oscar Leung for an F1 e-commerce application. Not affiliated with or endorsed by the team. Team and sponsor marks appear only on the car picture and on the store's own product photos. Race facts are real; sales, fan and stock figures are sample data. No real payments.</footer>
+<footer><div class="fin">Unofficial concept by Oscar Leung for an F1 e-commerce application. Not affiliated with or endorsed by the team. Team and sponsor marks appear only on the car picture and on the store's own product photos. Race facts are real; sales, fan and stock figures are sample data. No real payments.</div></footer>
 
 <script>
 {
@@ -339,9 +356,9 @@ function teeSVG(o){
   const sv=dark?`url(#${id}sv)`:'#2a2b2f', F='font-family="Inter Tight,Inter,Arial,sans-serif" text-anchor="middle"';
   const num=(y,size)=>`<text x="${400+size*.025}" y="${y+size*.025}" font-size="${size}" font-weight="700" letter-spacing="-4" fill="none" stroke="${acc}" stroke-width="2.5" ${F}>${o.no}</text><text x="400" y="${y}" font-size="${size}" font-weight="700" letter-spacing="-4" fill="${sv}" ${F}>${o.no}</text>`;
   const pin=`<path d="M326 122 L206 148 C160 168 110 202 66 246" fill="none" stroke="#c3c8cf" stroke-width="5" opacity=".85"/><path d="M328 132 L208 158 C162 178 114 212 72 256" fill="none" stroke="${acc}" stroke-width="3"/><path d="M474 122 L594 148 C640 168 690 202 734 246" fill="none" stroke="#c3c8cf" stroke-width="5" opacity=".85"/><path d="M472 132 L592 158 C638 178 686 212 728 256" fill="none" stroke="${acc}" stroke-width="3"/>`;
-  const print=o.print?o.print:(front&&o.no==null)?`<g fill="${ink}" ${F}><text x="400" y="292" font-size="26" font-weight="700" letter-spacing="7">RACE WINNER</text><rect x="352" y="310" width="96" height="4" fill="${acc}"/><text x="400" y="352" font-size="20" font-weight="500" letter-spacing="5">BAHRAIN · 14.03.2027</text></g>`
-   :front?`${pin}<g ${F}><text x="400" y="262" font-size="22" font-weight="600" letter-spacing="9" fill="#c3c8cf">${o.name}</text>${num(470,190)}<rect x="356" y="508" width="88" height="3" fill="${acc}"/><text x="400" y="544" font-size="15" font-weight="500" letter-spacing="5" fill="${ink}">RACE WINNER · BAHRAIN 2027</text></g>`
-   :`${pin}<g ${F}><text x="400" y="236" font-size="36" font-weight="700" letter-spacing="9" fill="${ink}">${o.name}</text>${num(470,240)}<rect x="300" y="506" width="200" height="5" fill="${acc}"/><text x="400" y="556" font-size="18" font-weight="500" letter-spacing="4" fill="${ink}">BAHRAIN GRAND PRIX · P1</text></g>`;
+  const print=o.blank?'':o.print?o.print:(front&&o.no==null)?`<g fill="${ink}" ${F}><text x="400" y="292" font-size="26" font-weight="700" letter-spacing="7">RACE WINNER</text><rect x="352" y="310" width="96" height="4" fill="${acc}"/><text x="400" y="352" font-size="20" font-weight="500" letter-spacing="5">${o.line||'BAHRAIN · 14.03.2027'}</text></g>`
+   :front?`${pin}<g ${F}><text x="400" y="262" font-size="22" font-weight="600" letter-spacing="9" fill="#c3c8cf">${o.name}</text>${num(470,190)}<rect x="356" y="508" width="88" height="3" fill="${acc}"/><text x="400" y="544" font-size="15" font-weight="500" letter-spacing="5" fill="${ink}">RACE WINNER · ${o.race||'BAHRAIN'} 2027</text></g>`
+   :`${pin}<g ${F}><text x="400" y="236" font-size="36" font-weight="700" letter-spacing="9" fill="${ink}">${o.name}</text>${num(470,240)}<rect x="300" y="506" width="200" height="5" fill="${acc}"/><text x="400" y="556" font-size="18" font-weight="500" letter-spacing="4" fill="${ink}">${o.gp||'BAHRAIN GRAND PRIX'} · P1</text></g>`;
   return `<svg viewBox="0 0 800 1000" role="img" aria-label="${o.label||'T-shirt'}"><defs>
 <filter id="${id}b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
 <filter id="${id}b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter>
@@ -383,26 +400,33 @@ const RACES=[
  {r:2,name:'Saudi Arabian Grand Prix',place:'Jeddah Corniche Circuit',dates:'19–21 Mar 2027',laps:50,lock:'Sat 20 Mar',flag:'Sun 21 Mar',short:'JEDDAH · 21.03.27'},
  {r:3,name:'Australian Grand Prix',place:'Albert Park, Melbourne',dates:'2–4 Apr 2027',laps:58,sprint:1,lock:'Sat 3 Apr',flag:'Sun 4 Apr',short:'MELBOURNE · 04.04.27'},
  {r:4,name:'Japanese Grand Prix',place:'Suzuka',dates:'9–11 Apr 2027',laps:53,sprint:1,lock:'Sat 10 Apr',flag:'Sun 11 Apr',short:'SUZUKA · 11.04.27'}];
+/* the word a race winner tee carries for a race: BAHRAIN, JEDDAH, MELBOURNE or SUZUKA */
+const teeRace=r=>String(r&&r.short||'BAHRAIN').split(' · ')[0];
 const TIERS=[
  {k:'Paddock',a:'P',min:0,perk:'drop reminders'},
- {k:'Garage',a:'G',min:400,perk:'2 h early on everyday drops'},
+ {k:'Garage',a:'G',min:400,perk:'2 h early on race specials'},
  {k:'Pit Wall',a:'PW',min:1200,perk:'24 h early, plus limited replicas'},
- {k:'Grid',a:'GR',min:2500,perk:'48 h early, plus members-only items'}];
-const PERKS=[['Drop reminders',1,1,1,1],['Reserve your size before a drop',0,1,1,1],['Early window on everyday drops',0,'2 h','24 h','48 h'],['Limited replicas, 300 or fewer',0,0,1,1],['Members-only colourways',0,0,0,1],['Items per fan in early windows','–',2,2,2]];
+ {k:'Grid',a:'GR',min:2500,perk:'48 h early, plus Grid-only runs'}];
+const PERKS=[['Drop reminders',1,1,1,1],['Reserve a race winner tee before the race',1,1,1,1],['Early window on race specials',0,'2 h','24 h','48 h'],['Early window on limited replicas',0,0,'24 h','48 h'],['Grid-only runs',0,0,0,1],['Items per fan in early windows','–',2,2,2]];
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 /* Five of the six drops are real products from the team's public US store (names, photos and prices as listed on 23 December 2026).
-   The race-win tee is a concept design, because it cannot exist before the race. Drop sizes, times and level rules are sample data. */
+   The race winner tee is a concept design, because it cannot exist before the race, and it works by reservation (see the race-win drop page),
+   so it has steps instead of level windows. Drop sizes, times and level rules are sample data. */
 const SHOT='https://cdn.shopify.com/s/files/1/0665/3126/2712/files/';
 const DROPS=[
- {n:'Race-win tee',price:45,sub:'Printed only if Russell or Antonelli wins. Sold for 72 hours, made to order.',flag:1,h:{Grid:120,'Pit Wall':60,Garage:30},sh:'tee',c:'#eceef1',bg:'#f3f3f3'},
- {n:'2026 Special Edition Miami Driver Cap Pink',price:55,im:'KR2383_1_Photography_Front.jpg?v=1775125454',bg:'#ecedef',sub:'Race special. Sample drop: 1,500 caps.',pub:[4,18],h:{Grid:48,'Pit Wall':24,Garage:2},sh:'cap',c:'#16181c'},
+ {n:'Race winner tee',price:45,sub:'Printed only if Russell or Antonelli wins. Anyone can reserve a size before the race.',flag:1,h:{},steps:[['Reserve a size','Before the race'],['After a Mercedes win','Held for 72 hours'],['Everyone else','When the holds end']],sh:'tee',c:'#eceef1',bg:'#f3f3f3'},
+ {n:'2026 Special Edition Miami Driver Cap Pink',price:55,im:'KR2383_1_Photography_Front.jpg?v=1775125454',bg:'#ecedef',sub:'Race special. Sample drop: 600 caps.',pub:[4,18],h:{Grid:48,'Pit Wall':24,Garage:2},sh:'cap',c:'#16181c'},
  {n:'Kimi Antonelli 2026 Mini Bell Helmet Replica 1:2',price:240,im:'4100527_KA_Mini_Helmet_1.jpg?v=1774973906',bg:'#ecedef',sub:'Half-scale replica. Sample drop: 300 helmets.',pub:[3,18],h:{Grid:48,'Pit Wall':24},sh:'helm',c:'#d4d8de'},
- {n:'Mens Las Vegas Jacket Black',price:200,im:'KT6348_1_APPAREL_Photography_Front_Center_View_grey.jpg?v=1789555620',bg:'#e9eef2',sub:'Race special. Sample rule: Grid sees it two days before launch.',pub:[5,10],h:{Grid:48},sh:'jacket',c:'#16181c'},
- {n:'Mens Mexico City Hoody Green',price:120,im:'KY7105_1_APPAREL_Photography_Front_Center_View_grey.jpg?v=1789554901',bg:'#eaeff3',sub:'Race special. Sample rule: a run that only Grid can buy.',pub:[2,18],h:{Grid:0},only:'Grid',sh:'hood',c:'#1c7d75'},
+ {n:'Mens Las Vegas Jacket Black',price:200,im:'KT6348_1_APPAREL_Photography_Front_Center_View_grey.jpg?v=1789555620',bg:'#e9eef2',sub:'Race special. Sample drop: 400 jackets.',pub:[5,10],h:{Grid:48,'Pit Wall':24,Garage:2},sh:'jacket',c:'#16181c'},
+ {n:'Mens Mexico City Hoody Green',price:120,im:'KY7105_1_APPAREL_Photography_Front_Center_View_grey.jpg?v=1789554901',bg:'#eaeff3',sub:'Grid-only run. Sample rule: only fans at Grid level can buy it.',pub:[2,18],h:{Grid:0},only:'Grid',sh:'hood',c:'#1c7d75'},
  {n:'DNA Bottle Black',price:30,im:'KF1783_2_HARDWARE_Photography_Back_Center_View_grey.jpg?v=1767866508',bg:'#ecedef',sub:'Everyday item. Restocks open to everyone at the same time.',pub:[1,12],h:{},sh:'mug',c:'#f7f7f7'}];
-const FANS=[['Rhea_Laps',2860,58],['boxboxbex',2710,71],['apexhunter',2590,40],['DRSzone_Dan',2380,62],['Mila.K',2240,35],['torque_tom',2105,49],['slipstreamSam',1990,77],['NoorRaces',1875,44],['lateBraker',1760,30],['ChiaraP',1650,52],['gridwalk_gus',1530,23],['jules_sector3',1420,66]];
-const FUNNEL=[['Players this season',48210,1],['Locked picks for the round',31900,1],['Had an early window for the cap',9400,0],['Opened the drop in their window',6150,0],['Bought in an early window',1200,0]];
-const BYTIER=[['Grid','48 h',62],['Pit Wall','24 h',41],['Garage','2 h',14],['Public','none',2]];
+/* Sample players and sample store figures, chosen to agree with each other and with the impact model page:
+   48,210 players, 31,900 of them locked picks for the round; 100 fans are at Grid, 500 at Pit Wall and 1,800 at Garage,
+   so 2,400 had an early window for the cap (the model uses 300 to 2,500) and 300 of them bought (12.5%; the model uses 5% to 15%). */
+const POP=48210,LOCKED=31900;
+const FANS=[['Rhea_Laps',4960,81],['boxboxbex',4815,90],['apexhunter',4700,75],['DRSzone_Dan',4540,85],['Mila.K',4425,71],['torque_tom',4310,80],['slipstreamSam',4180,86],['NoorRaces',4075,76],['lateBraker',3960,70],['ChiaraP',3850,80],['gridwalk_gus',3790,75],['jules_sector3',3705,85]];
+const FUNNEL=[['Players this season',POP,1],['Locked picks for the round',LOCKED,1],['Had an early window for the cap',2400,0],['Opened the drop in their window',1560,0],['Bought in an early window',300,0]];
+const BYTIER=[['Grid','48 h',100,60],['Pit Wall','24 h',500,120],['Garage','2 h',1800,120]];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const drv=id=>GRID.find(d=>d.id===id)||GRID[0];
@@ -413,7 +437,9 @@ const fmt=n=>n.toLocaleString('en-US');
 let S;
 const blank=()=>({win:null,pod:[],fl:'',sc:null});
 const fresh=()=>({pts:1085,ri:0,streak:1,pick:blank(),locked:false,last:null,lastPts:0,lb:'season'});
-function save(){try{localStorage.setItem('pole-pass-v4',JSON.stringify(S))}catch(e){}}
+const isFresh=()=>S.ri===0&&S.pts===1085&&!S.locked&&!S.last&&!S.pick.win&&!S.pick.pod.length&&!S.pick.fl&&!S.pick.sc;
+let gen=0;   // goes up on "Start over", so anything still waiting from an earlier round stops
+function save(){try{localStorage.setItem('pole-pass-v4',JSON.stringify(S))}catch(e){}const b=$('again');if(b)b.hidden=isFresh()}
 
 /* pass */
 function barcode(seed){let x=seed,b='',pos=0;for(let i=0;i<46;i++){x=(x*9301+49297)%233280;const w=1+x%3;if(i%2===0)b+=`<rect x="${pos}" y="0" width="${w}" height="34" fill="currentColor"/>`;pos+=w+1}return `<svg viewBox="0 0 ${pos} 34" preserveAspectRatio="none" aria-hidden="true">${b}</svg>`}
@@ -430,7 +456,8 @@ function passHTML(pts){
   <div class="meter"><i id="meter" style="transform:scaleX(${frac(pts).toFixed(3)})"></i></div>
   <div class="gap">${n?`${fmt(n.min-pts)} to ${esc(n.k)}: ${esc(n.perk)}`:'Top level reached'}</div>
   <div class="code">${barcode(pts%997+11)}<span>MER · 27 · ${esc(t.a)}</span></div>
- </div><div class="stamp" id="stamp">LEVEL UP</div>`}
+  <div class="stamp" id="stamp" aria-hidden="true"></div>
+ </div>`}
 function renderPass(){$('pass').innerHTML=passHTML(S.pts);$('pass').setAttribute('aria-label',`Your fan pass: ${tierOf(S.pts).k}, ${fmt(S.pts)} points`)}
 function dropIn(){
  if(RM.matches)return;
@@ -440,15 +467,17 @@ function tweenNum(el,from,to,ms=420){
  if(!el)return;if(RM.matches||from===to){el.textContent=fmt(to);return}
  const t0=performance.now(),step=now=>{const k=Math.min(1,(now-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function reissue(){
- const p=$('pass');
+ const p=$('pass'),g=gen;
  if(RM.matches){renderPass();$('stamp').classList.add('on');return}
  p.animate([{transform:'perspective(1400px) rotateY(0)'},{transform:'perspective(1400px) rotateY(90deg)'}],{duration:260,easing:'cubic-bezier(.5,0,.75,0)'}).onfinish=()=>{
+  if(g!==gen)return;
   renderPass();
-  p.animate([{transform:'perspective(1400px) rotateY(-90deg)'},{transform:'perspective(1400px) rotateY(0)'}],{duration:560,easing:'cubic-bezier(.34,1.3,.64,1)'}).onfinish=()=>$('stamp').classList.add('on')};
+  p.animate([{transform:'perspective(1400px) rotateY(-90deg)'},{transform:'perspective(1400px) rotateY(0)'}],{duration:560,easing:'cubic-bezier(.34,1.3,.64,1)'}).onfinish=()=>{if(g===gen)$('stamp').classList.add('on')}};
 }
 
 /* slip */
-const race=()=>RACES[S.ri%RACES.length];
+const race=()=>RACES[Math.min(S.ri,RACES.length-1)];
+const over=()=>S.ri>=RACES.length;   // the demo holds four races
 function drvRows(key){
  const p=S.pick;
  return `<div class="drv" role="group" aria-label="${key==='win'?'Race winner':'Podium drivers'}">${DRIVERS.map(d=>{
@@ -461,7 +490,19 @@ function podHTML(land){
  const p=S.pick;
  return `<div class="podium">${[1,2,3].map(s=>{const id=p.pod[s-1],d=id&&drv(id);
   return `<div class="step${d?' filled':''}${land===s?' land':''}" data-s="${s}" id="step${s}"><span class="p">P${s}</span>${d?`<span class="who">${esc(d.n)}<small>${esc(d.t)}</small></span>${S.locked?'':`<button class="x" data-clear="${s}" aria-label="Remove ${esc(d.n)} from P${s}">Remove</button>`}`:`<span class="who" style="color:var(--soft);font-weight:400;font-size:13px;font-family:Inter">Empty</span>`}</div>`}).join('')}</div><div class="podbase"></div>`}
-function renderSlip(land){
+function renderEnd(){
+ const t=tierOf(S.pts),n=nextTier(S.pts);
+ $('slip').innerHTML=`
+ <div class="race"><div><span class="lab">End of the demo</span><h2>Four rounds played</h2><p class="meta">The demo holds the first four races of 2027. The live game would run to round 24.</p></div></div>
+ <div class="q"><p>You finished on <strong class="num">${fmt(S.pts)}</strong> points at ${esc(t.k)} level${n?`, ${fmt(n.min-S.pts)} short of ${esc(n.k)}`:''}.</p>
+ <div class="act"><button class="btn" id="againEnd">Start over</button><a class="btn ghost" href="#drops">See what your level opens</a></div></div>`;
+}
+/* The slip is redrawn after every pick. Keyboard focus goes back to the control that was in use (or to "want"). */
+function renderSlip(land,want){
+ morePending=false;
+ if(over()){renderEnd();return}
+ const a=document.activeElement,had=!!a&&$('slip').contains(a);
+ const key=want||(had?(a.id?'#'+a.id:a.dataset.k?`button[data-k="${a.dataset.k}"][data-v="${a.dataset.v}"]`:''):'');
  const r=race(),p=S.pick;
  const left=4-[p.win,p.pod.length===3,p.fl,p.sc].filter(Boolean).length;
  const others=GRID.filter(d=>!DRIVERS.includes(d));
@@ -473,7 +514,8 @@ function renderSlip(land){
  <div class="q"><div class="qh"><h3>Podium, in order</h3><span class="pts">10 per exact spot, 4 if on the podium</span></div>
   ${podHTML(land)}
   ${drvRows('pod')}
-  <div class="morerow"><label for="more" class="note">Someone else on the podium?</label><select id="more" ${S.locked||p.pod.length>=3?'disabled':''}><option value="">Rest of the grid</option>${others.map(d=>`<option value="${d.id}" ${p.pod.includes(d.id)?'disabled':''}>${esc(d.n)} · ${esc(d.t)}</option>`).join('')}</select></div></div>
+  <div class="morerow"><label for="more" class="note" id="moreLab">Someone else on the podium?</label><select id="more" ${S.locked||p.pod.length>=3?'disabled':''}><option value="">Rest of the grid</option>${others.map(d=>`<option value="${d.id}" ${p.pod.includes(d.id)?'disabled':''}>${esc(d.n)} · ${esc(d.t)}</option>`).join('')}</select></div>
+  ${p.win&&p.pod[0]&&p.win!==p.pod[0]?`<p class="note" style="margin-top:10px">Your race winner is ${esc(drv(p.win).n)} and your P1 is ${esc(drv(p.pod[0]).n)}. The two picks are scored separately, so only one of them can be right.</p>`:''}</div>
  <div class="q"><div class="qh"><h3><label for="fl">Fastest lap</label></h3><span class="pts">10 points</span></div>
   <select id="fl" ${S.locked?'disabled':''}><option value="">Choose a driver</option>${GRID.map(d=>`<option value="${d.id}" ${p.fl===d.id?'selected':''}>${esc(d.n)} · ${esc(d.t)}</option>`).join('')}</select></div>
  <div class="q"><div class="qh"><h3>Safety car during the race</h3><span class="pts">5 points</span></div>
@@ -482,14 +524,19 @@ function renderSlip(land){
    ?`<button class="btn" id="run">Replay the race</button><button class="btn ghost" id="edit">Change picks</button><span class="hint">Demo replay. In the live game, results arrive after the flag on ${esc(r.flag)}.</span>`
    :`<button class="btn" id="lockBtn" ${left?'disabled':''}>Lock picks</button><span class="hint">${left?`${left} of 4 still to choose`:'Locking before Friday adds 5 points.'}</span>`}</div>
  <div id="replay"></div>`;
+ if(key||had){const n=(key&&$('slip').querySelector(key))||$('slip').querySelector(S.locked?'#run':'#lockBtn');if(n&&!n.disabled)n.focus({preventScroll:true})}
 }
+/* A podium pick flies to its box. The pick itself counts from the click; land() finishes a flight at once. */
+let flight=null;
+function land(){if(!flight)return;const f=flight;flight=null;f.an.onfinish=null;f.an.cancel();f.el.remove();f.done()}
 function flyTo(fromEl,toEl,text,done){
  if(RM.matches||!fromEl||!toEl){done();return}
  const a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect();
  const f=document.createElement('div');f.className='fly';f.textContent=text;document.body.appendChild(f);
  f.style.left=a.left+40+'px';f.style.top=a.top+a.height/2-17+'px';
  const dx=b.left+9-(a.left+40),dy=b.bottom-48-(a.top+a.height/2-17);
- f.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx}px,${dy}px) scale(.96)`}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'}).onfinish=()=>{f.remove();done()};
+ const an=f.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx}px,${dy}px) scale(.96)`}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
+ flight={an,el:f,done};an.onfinish=land;
 }
 
 /* race */
@@ -516,11 +563,12 @@ function runRace(){
  const before=S.pts,tb=tierOf(before).k;
  S.pts+=total;S.lastPts=total;S.streak++;
  S.last={r:r.r,name:r.name,short:r.short,laps:r.laps,R,lines,total,before,up:tierOf(S.pts).k!==tb?tierOf(S.pts).k:null,pick:p};
- S.ri++;S.locked=false;S.pick=blank();save();
+ /* the round moves on when the visitor presses Next, so a reload during the replay still shows this result */
+ S.show=true;save();
  playReplay();
 }
-function playReplay(){
- const L=S.last,R=L.R,box=$('replay');
+function playReplay(instant){
+ const L=S.last,R=L.R,box=$('replay'),g=gen;
  $('slip').querySelectorAll('button,select').forEach(b=>b.disabled=true);
  box.innerHTML=`<div class="replay"><div class="rhead"><div><span class="lab">Replay · ${esc(L.name)}</span><div class="lap num" id="lapN">Lap 1 <small>of ${L.laps}</small></div></div><span class="live" id="liveTag">Live timing</span></div>
  <div class="tower" id="tower" style="height:${10*38}px"></div><p class="note" style="margin-top:8px">Simulated result, weighted by 2026 points.</p></div><div id="after"></div>`;
@@ -533,43 +581,54 @@ function playReplay(){
  for(let s=0;s<=steps;s++){const k=s/steps,noise=id=>s<steps?Math.sin(s*5.3+gp(id)*1.7)*1.1:0;orders.push([...ids].sort((a,b)=>(gp(a)*(1-k)+fp(a)*k+noise(a))-(gp(b)*(1-k)+fp(b)*k+noise(b))))}
  const place=o=>o.forEach((id,i)=>{const el=tw.querySelector(`[data-id="${id}"]`);el.style.transform=`translateY(${i*38}px)`;el.querySelector('.ps').textContent=i+1;el.style.opacity=i<10?1:0});
  place(orders[0]);
- box.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});
+ if(!instant)box.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});
  const fin=()=>{$('lapN').innerHTML=`Lap ${L.laps} <small>of ${L.laps} · Finished</small>`;$('liveTag').textContent='Final';$('liveTag').classList.remove('live');$('liveTag').className='lab'};
- if(RM.matches){place(orders[steps]);fin();showAfter();return}
- let s=0;const iv=setInterval(()=>{s++;place(orders[s]);$('lapN').innerHTML=`Lap ${Math.max(1,Math.round(L.laps*s/steps))} <small>of ${L.laps}</small>`;if(s>=steps){clearInterval(iv);fin();setTimeout(showAfter,400)}},520);
+ if(RM.matches||instant){place(orders[steps]);fin();showAfter(instant);return}
+ let s=0;const iv=setInterval(()=>{
+  if(g!==gen){clearInterval(iv);return}
+  s++;place(orders[s]);$('lapN').innerHTML=`Lap ${Math.max(1,Math.round(L.laps*s/steps))} <small>of ${L.laps}</small>`;
+  if(s>=steps){clearInterval(iv);fin();setTimeout(()=>{if(g===gen)showAfter()},400)}},520);
 }
-function showAfter(){
- const L=S.last,a=$('after');
- const w=drv(L.R.res[0]),t=tierOf(S.pts),mw=DROPS[0].h[t.k]||0,minAfter=120-mw;
+function showAfter(quiet){
+ const L=S.last,a=$('after'),g=gen;if(!a)return;
+ const w=drv(L.R.res[0]),more=S.ri+1<RACES.length;
  a.innerHTML=`<div class="tally"><ul>${L.lines.map(l=>`<li><span><span class="${l[2]?'y':''}">${esc(l[0])}</span> <span class="z">· ${esc(l[1])}</span></span><span class="num ${l[2]?'y':'z'}">${l[2]?'+'+l[2]:'0'}</span></li>`).join('')}</ul>
  <div class="total"><span class="lab">Points this round</span><strong class="num" id="rtot">0</strong></div></div>
- ${w.ours?`<div class="buy"><div class="ph">${teeSVG({id:'buy'+L.r,side:'front',color:'black',no:w.no,name:w.n.split(' ').pop().toUpperCase()})}</div><div><span class="tag t">Drop open</span><h3 style="margin-top:8px">Race-win tee, ${esc(w.n)}</h3><p>$45 (sample price). As ${esc(t.k)} you can buy from ${minAfter===0?'the chequered flag':minAfter+' min after the flag'}${mw?`, ${mw} min before everyone else`:''}. Made to order, sold for 72 hours.</p></div><a class="btn" href="${DROP_URL}">Shop the race-win tee</a></div>`
- :`<div class="buy"><div class="ph">${teeSVG({id:'buy'+L.r,side:'front',color:'black'})}</div><div><span class="tag s">No drop</span><h3 style="margin-top:8px">${esc(w.n)} won, so there is no race-win tee this time</h3><p>Your points still move you toward earlier windows on the next drops.</p></div><a class="btn ghost" href="#drops">See upcoming drops</a></div>`}
- <div class="act"><button class="btn" id="next">Next: ${esc(race().name)}</button></div>`;
+ ${w.ours?`<div class="buy"><div class="ph">${teeSVG({id:'buy'+L.r,side:'front',color:'black',no:w.no,name:w.n.split(' ').pop().toUpperCase(),race:teeRace(L),label:'Black T-shirt, front: '+w.n.split(' ').pop().toUpperCase()+' '+w.no+', race winner '+teeRace(L)+' 2027. Concept design'})}</div><div><span class="tag t">Drop open</span><h3 style="margin-top:8px">Race winner tee, ${esc(w.n)}</h3><p>$45 (sample price). The tee is printed only after a Mercedes win. Fans who reserved a size before the race now have it held for 72 hours, and what is left goes on general sale after that.</p></div><a class="btn" href="${DROP_URL}">See the race-win drop demo</a></div>`
+ :`<div class="buy"><div class="ph">${teeSVG({id:'buy'+L.r,side:'front',color:'black',blank:1,label:'Plain black T-shirt: nothing was printed'})}</div><div><span class="tag s">No drop</span><h3 style="margin-top:8px">${esc(w.n)} won, so no race winner tee is printed this time</h3><p>Reservations carry over to the next race. Your points still move you towards earlier windows on the next drops.</p></div><a class="btn ghost" href="#drops">See upcoming drops</a></div>`}
+ <div class="act"><button class="btn" id="next">${more?`Next: ${esc(RACES[S.ri+1].name)}`:'Finish the demo'}</button></div>`;
  const lis=[...a.querySelectorAll('.tally li')];
  lis.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),RM.matches?0:i*60));
  setTimeout(()=>{
+  if(g!==gen)return;
   tweenNum($('rtot'),0,L.total);
   tweenNum($('passPts'),L.before,S.pts,600);
-  if(L.up){$('meter').style.transform='scaleX(1)';setTimeout(reissue,RM.matches?0:650)}
-  else{$('meter').style.transform=`scaleX(${frac(S.pts).toFixed(3)})`;setTimeout(renderPass,RM.matches?0:700)}
+  if(L.up){$('meter').style.transform='scaleX(1)';setTimeout(()=>{if(g===gen)reissue()},RM.matches?0:650)}
+  else{$('meter').style.transform=`scaleX(${frac(S.pts).toFixed(3)})`;setTimeout(()=>{if(g===gen)renderPass()},RM.matches?0:700)}
   renderLB();renderDrops();
+  if(!quiet&&document.activeElement===document.body&&$('next'))$('next').focus({preventScroll:true});
  },RM.matches?0:lis.length*60+150);
 }
 
 /* leaderboard */
+/* The place of the sample fan below the listed players comes from the sample level sizes:
+   100 fans at Grid (2,500 points), 600 at Pit Wall or above (1,200) and 2,400 at Garage or above (400), out of 48,210 players. */
+const placeAt=(v,pts)=>{for(let i=1;i<pts.length;i++)if(v>=pts[i][0]){const[a,ra]=pts[i-1],[b,rb]=pts[i];return Math.round(ra+(a-v)/(a-b)*(rb-ra))}return pts[pts.length-1][1]};
 function renderLB(){
- const m=S.lb,rows=FANS.map(f=>({n:f[0],p:m==='season'?f[1]:f[2]}));
- rows.push({n:'You (sample fan)',p:m==='season'?S.pts:S.lastPts,me:1});rows.sort((a,b)=>b.p-a.p);
- const mi=rows.findIndex(r=>r.me),show=rows.slice(0,10).map((r,i)=>[i+1,r]);
- if(mi>=10)show.push([mi+1,rows[mi]]);
- $('lbBody').innerHTML=show.map(([pos,r])=>`<tr class="${r.me?'me':''}"><td class="r">${pos}</td><td>${esc(r.n)}</td><td>${m==='season'?esc(tierOf(r.p).k):'–'}</td><td class="r">${fmt(r.p)}</td></tr>`).join('');
+ const m=S.lb,season=m==='season',rows=FANS.map(f=>({n:f[0],p:season?f[1]:f[2]})).sort((a,b)=>b.p-a.p);
+ const mine=season?S.pts:S.lastPts,played=season||!!S.last,low=rows[rows.length-1].p,me={n:'You (sample fan)',p:mine,me:1};
+ let show;
+ if(played&&mine>=low){const all=[...rows,me].sort((a,b)=>b.p-a.p),mi=all.indexOf(me);show=all.slice(0,10).map((r,i)=>[i+1,r]);if(mi>=10)show.push([mi+1,me])}
+ else{show=rows.slice(0,10).map((r,i)=>[i+1,r]);
+  show.push([played?fmt(placeAt(mine,season?[[low,rows.length+1],[2500,100],[1200,600],[400,2400],[0,POP]]:[[low,rows.length+1],[60,400],[40,4000],[20,16000],[0,LOCKED]])):'–',me])}
+ $('lbBody').innerHTML=show.map(([pos,r])=>`<tr class="${r.me?'me':''}"><td class="r">${pos}</td><td>${esc(r.n)}</td><td>${season?esc(tierOf(r.p).k):'–'}</td><td class="r">${r.me&&!played?'–':fmt(r.p)}</td></tr>`).join('');
+ $('lbNote').textContent=season?`Top 10 of ${fmt(POP)} players this season, then you. Names, scores and places are sample data.`:`Top 10 of the ${fmt(LOCKED)} players who locked picks for the last round, then you. Names, scores and places are sample data.`;
  $('lb-season').setAttribute('aria-pressed',m==='season');$('lb-round').setAttribute('aria-pressed',m==='round');
 }
 
 /* products, drawn as flat-lays */
 const art={
- tee:()=>teeSVG({id:'card',side:'front',color:'black',no:12,name:'ANTONELLI'}),
+ tee:()=>teeSVG({id:'card',side:'front',color:'black',no:12,name:'ANTONELLI',race:teeRace(race()),label:'Black T-shirt, front: ANTONELLI 12, race winner '+teeRace(race())+' 2027. Concept design'}),
  teeOld:(c,line)=>`<svg viewBox="0 0 300 260" aria-hidden="true"><ellipse cx="150" cy="236" rx="96" ry="8" fill="#000" opacity=".07"/><path d="M104 30 L66 42 L22 82 L46 120 L74 104 L76 226 Q150 236 224 226 L226 104 L254 120 L278 82 L234 42 L196 30 Q150 62 104 30Z" fill="${c}" stroke="rgba(0,0,0,.16)"/><path d="M104 30 Q150 62 196 30 Q150 50 104 30Z" fill="rgba(0,0,0,.1)"/><path d="M108 34 Q150 66 192 34" fill="none" stroke="rgba(0,0,0,.25)" stroke-dasharray="2 3"/><path d="M76 104 Q120 116 108 170 M226 104 Q188 124 196 186" fill="none" stroke="rgba(0,0,0,.05)" stroke-width="10"/><path d="M46 118 L70 104 M254 118 L230 104" stroke="rgba(0,0,0,.18)" stroke-dasharray="2 3"/><path d="M80 218 Q150 228 220 218" fill="none" stroke="rgba(0,0,0,.18)" stroke-dasharray="2 3"/><text x="150" y="112" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="21" fill="#0a0a0a">RACE WINNER</text><text x="150" y="134" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" letter-spacing="2" fill="#0a0a0a">${line||'BAHRAIN · 14.03.27'}</text><path d="M122 146 h56" stroke="#0e9e92" stroke-width="2"/></svg>`,
  cap:c=>`<svg viewBox="0 0 300 260" aria-hidden="true"><ellipse cx="160" cy="214" rx="118" ry="10" fill="#000" opacity=".09"/><path d="M62 176 Q60 76 150 70 Q236 76 236 176Z" fill="${c}"/><path d="M150 72 Q160 120 156 176 M150 72 Q118 120 108 176 M150 72 Q194 120 200 176" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="2"/><path d="M226 170 Q292 166 294 196 Q250 208 208 194Z" fill="#0c0d0f"/><path d="M62 174 Q150 186 236 174" stroke="#25d0bf" stroke-width="3" fill="none"/><circle cx="150" cy="70" r="6" fill="#2a2e35"/><path d="M82 130 Q90 96 120 84" stroke="rgba(255,255,255,.12)" stroke-width="8" fill="none"/><text x="150" y="146" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="15" fill="#c3c8cf" letter-spacing="1.5">LAS VEGAS</text></svg>`,
  helm:c=>`<svg viewBox="0 0 300 260" aria-hidden="true"><ellipse cx="150" cy="222" rx="104" ry="9" fill="#000" opacity=".09"/><path d="M60 196 Q48 72 158 62 Q248 60 250 150 L250 186 Q196 206 160 200 L150 170 L72 172Z" fill="${c}" stroke="rgba(0,0,0,.12)"/><path d="M140 104 Q200 96 250 112 L250 150 Q196 140 146 148Z" fill="#0a0a0a"/><path d="M150 110 Q200 104 246 118" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none"/><path d="M64 180 Q150 188 248 176" stroke="#0e9e92" stroke-width="4" fill="none"/><path d="M80 120 Q110 80 160 76" stroke="rgba(255,255,255,.7)" stroke-width="5" fill="none"/><text x="96" y="158" font-family="Inter Tight,sans-serif" font-weight="700" font-size="30" fill="#0a0a0a">12</text></svg>`,
@@ -577,7 +636,6 @@ const art={
  hood:c=>`<svg viewBox="0 0 300 260" aria-hidden="true"><ellipse cx="150" cy="238" rx="104" ry="8" fill="#000" opacity=".09"/><path d="M112 40 L70 54 L34 150 L42 210 L72 208 L82 124 L82 230 L218 230 L218 124 L228 208 L258 210 L266 150 L230 54 L188 40 Q190 10 150 8 Q110 10 112 40Z" fill="${c}"/><path d="M118 40 Q150 82 182 40 Q176 20 150 18 Q124 20 118 40Z" fill="rgba(0,0,0,.25)"/><path d="M140 70 v40 M160 70 v40" stroke="#eceef1" stroke-width="2"/><path d="M112 168 h76 v36 h-76z" fill="rgba(0,0,0,.12)"/><path d="M42 202 h30 M228 202 h30 M82 222 h136" stroke="rgba(0,0,0,.2)" stroke-dasharray="2 3"/></svg>`,
  mug:c=>`<svg viewBox="0 0 300 260" aria-hidden="true"><ellipse cx="146" cy="214" rx="76" ry="9" fill="#000" opacity=".09"/><path d="M84 70 h112 v130 q0 12 -12 12 h-88 q-12 0 -12 -12z" fill="${c}" stroke="rgba(0,0,0,.15)"/><ellipse cx="140" cy="70" rx="56" ry="9" fill="#d9dce1" stroke="rgba(0,0,0,.12)"/><path d="M196 96 h18 q24 0 24 32 q0 32 -24 32 h-18" fill="none" stroke="${c}" stroke-width="14"/><path d="M196 89 h18 q31 0 31 39 q0 39 -31 39 h-18 M196 103 h18 q17 0 17 25 q0 25 -17 25 h-18" fill="none" stroke="rgba(0,0,0,.15)"/><path d="M98 84 v110" stroke="rgba(0,0,0,.04)" stroke-width="10"/><text x="140" y="146" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="14" fill="#0a0a0a" letter-spacing="1.5">PIT CREW</text><path d="M118 156 h44" stroke="#0e9e92" stroke-width="2"/></svg>`};
 function when(d,h){
- if(d.flag)return 120-h===0?'At the flag':(120-h)+' min after the flag';
  const m=d.pub[0]*24+d.pub[1]-h,day=Math.floor(m/24),hh=((m%24)+24)%24;
  return `${DAYS[(day%7+7)%7]} ${String(hh).padStart(2,'0')}:00`}
 function renderDrops(){
@@ -586,55 +644,91 @@ function renderDrops(){
  $('cmpBody').innerHTML=PERKS.map(r=>`<tr><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td>${v===1?'<span class="ck" role="img" aria-label="Included"></span>':v===0?'<span class="dash" role="img" aria-label="Not included">–</span>':esc(v)}</td>`).join('')}</tr>`).join('');
  const n=nextTier(S.pts);
  $('levelNow').innerHTML=`<span class="lab">Your level</span><h2 style="font-size:44px;margin-top:6px">${esc(t.k)}</h2><p class="num" style="margin-top:8px">${fmt(S.pts)} points${n?`, ${fmt(n.min-S.pts)} more for ${esc(n.k)}`:''}</p><div class="meter" style="margin:14px 0 10px"><i style="transform:scaleX(${frac(S.pts).toFixed(3)})"></i></div><p class="note">${n?`${esc(n.k)} gives ${esc(n.perk)}. A good race is worth 40 to 90 points.`:'Top level.'}</p>`;
- $('drops').innerHTML=DROPS.map(d=>{
+ $('dropGrid').innerHTML=DROPS.map(d=>{
   const tiers=Object.entries(d.h),mine=d.only?(d.only===t.k?0:null):(d.h[t.k]??0),listed=tiers.some(([k])=>k===t.k);
-  const rows=tiers.map(([k,h])=>`<div class="${k===t.k?'you':''}"><span>${esc(k)}</span><span>${d.only?'Only this level':esc(when(d,h))}</span></div>`).join('')+(d.only?'':`<div class="${listed?'':'you'}"><span>${tiers.length?'Everyone else':'Everyone'}</span><span>${esc(when(d,0))}</span></div>`);
-  const tag=mine===null?`<span class="tag s">Grid only</span>`:mine?`<span class="tag t">You: ${d.flag?mine+' min':mine+' h'} early</span>`:'';
+  const rows=d.flag?d.steps.map(([a,b])=>`<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join(''):tiers.map(([k,h])=>`<div class="${k===t.k?'you':''}"><span>${esc(k)}</span><span>${d.only?'Only this level':esc(when(d,h))}</span></div>`).join('')+(d.only?'':`<div class="${listed?'':'you'}"><span>${tiers.length?'Everyone else':'Everyone'}</span><span>${esc(when(d,0))}</span></div>`);
+  const tag=d.flag?`<span class="tag t">By reservation</span>`:mine===null?`<span class="tag s">Grid only</span>`:mine?`<span class="tag t">You: ${mine} h early</span>`:'';
   const pic=d.im?`<img src="${SHOT+d.im}&amp;width=640" width="640" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(d.n)}, product photo from the team's US store" data-sh="${d.sh}" data-c="${d.c}">`:art[d.sh](d.c);
   return `<article class="prod"><div class="ph"${d.bg?` style="background:${d.bg}"`:''}>${pic}${tag}</div><h3>${esc(d.n)}</h3><div class="price num">$${d.price} <span class="note">${d.im?'US store price':'sample price · concept design'}</span></div><p class="sub">${esc(d.sub)}</p><div class="when">${rows}</div>${d.flag?`<a class="btn" style="margin-top:14px;width:100%" href="${DROP_URL}">Reserve your size</a>`:''}</article>`}).join('');
 }
 
 /* if a store photo cannot load, the drawing of that item takes its place */
-$('drops').addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!art[i.dataset.sh])return;i.parentNode.style.background='';i.outerHTML=art[i.dataset.sh](i.dataset.c)},true);
+$('dropGrid').addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!art[i.dataset.sh])return;i.parentNode.style.background='';i.outerHTML=art[i.dataset.sh](i.dataset.c)},true);
 
 /* store team */
 function renderStore(){
- $('funnel').innerHTML=FUNNEL.map((r,i)=>`<tr><td>${esc(r[0])}</td><td class="r">${fmt(r[1])}</td><td class="r">${i?Math.round(r[1]/FUNNEL[i-1][1]*100)+'%':'–'}</td><td><div class="bar"><i class="${r[2]?'s':''}" style="width:${Math.max(3,r[1]/FUNNEL[0][1]*100).toFixed(1)}%"></i></div></td></tr>`).join('');
- $('byTier').innerHTML=BYTIER.map(r=>`<tr><td>${esc(r[0])}</td><td class="r">${esc(r[1])}</td><td class="r">${r[2]}%</td><td><div class="bar"><i style="width:${Math.max(3,r[2])}%"></i></div></td></tr>`).join('');
+ const base=FUNNEL.find(r=>!r[2])[1];   // grey bars are a share of all players, black bars a share of the fans with a window
+ $('funnel').innerHTML=FUNNEL.map((r,i)=>`<tr><td>${esc(r[0])}</td><td class="r">${fmt(r[1])}</td><td class="r">${i?Math.round(r[1]/FUNNEL[i-1][1]*100)+'%':'–'}</td><td><div class="bar"><i class="${r[2]?'s':''}" style="width:${Math.max(3,r[1]/(r[2]?FUNNEL[0][1]:base)*100).toFixed(1)}%"></i></div></td></tr>`).join('');
+ $('byTier').innerHTML=BYTIER.map(r=>{const pc=Math.round(r[3]/r[2]*100);return `<tr><td>${esc(r[0])}</td><td class="r">${esc(r[1])}</td><td class="r">${fmt(r[2])}</td><td class="r">${fmt(r[3])} <span class="note">(${pc}%)</span></td><td><div class="bar"><i style="width:${Math.max(3,pc)}%"></i></div></td></tr>`}).join('');
 }
 let drawn=false;
 function drawBars(){if(drawn)return;drawn=true;requestAnimationFrame(()=>requestAnimationFrame(()=>$('v-store').classList.add('drawn')))}
 
 const VIEWS=['predict','leaderboard','drops','store'];
+let viewNow=null;
 function route(){
  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'predict';
  for(const k of VIEWS){$('v-'+k).classList.toggle('on',k===v);const a=$('n-'+k);k===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
  if(v==='store')drawBars();
+ /* a section always opens at its top: if the section tabs are out of sight, bring them back */
+ if(viewNow&&viewNow!==v){const top=document.querySelector('nav.views').getBoundingClientRect().top;if(top<0||top>innerHeight-80)scrollTo({top:scrollY+top-8,behavior:'auto'})}
+ viewNow=v;
 }
 
+const toSlip=()=>{if($('slip').getBoundingClientRect().top<0)$('slip').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})};
+function again(){
+ gen++;land();S=fresh();save();
+ renderPass();renderSlip();renderLB();renderDrops();toSlip();dropIn();
+}
+let hit={t:-1e9,x:0,y:0};
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
+ /* the second press of a double-click must not land on whatever has just replaced the button */
+ if(e.detail>0){
+  if(e.detail>1||(e.timeStamp-hit.t<450&&Math.hypot(e.clientX-hit.x,e.clientY-hit.y)<14))return;
+  hit={t:e.timeStamp,x:e.clientX,y:e.clientY}}
+ if(b.id==='again'||b.id==='againEnd'){again();return}
+ if(b.id==='lb-season'||b.id==='lb-round'){S.lb=b.id==='lb-season'?'season':'round';renderLB();save();return}
+ if(!$('slip').contains(b))return;
+ land();
  const p=S.pick;
  if(b.dataset.k==='win'&&!S.locked){p.win=b.dataset.v;renderSlip();save();return}
  if(b.dataset.k==='pod'&&!S.locked){
   const id=b.dataset.v,i=p.pod.indexOf(id);
   if(i>=0){p.pod.splice(i,1);renderSlip();save();return}
   if(p.pod.length>=3)return;
-  const slot=p.pod.length+1;
-  flyTo(b,$('step'+slot),drv(id).n,()=>{p.pod.push(id);renderSlip(slot);save()});return}
- if(b.dataset.clear){p.pod.splice(+b.dataset.clear-1,1);renderSlip();save();return}
+  /* the pick counts from the click, so a quick second click cannot add the same driver twice, or a fourth driver */
+  p.pod.push(id);save();const slot=p.pod.length;
+  flyTo($('slip').querySelector(`button[data-k="pod"][data-v="${id}"]`),$('step'+slot),drv(id).n,()=>renderSlip(slot));return}
+ if(b.dataset.clear){const id=p.pod[+b.dataset.clear-1];p.pod.splice(+b.dataset.clear-1,1);renderSlip(0,`button[data-k="pod"][data-v="${id}"]`);save();return}
  if(b.dataset.k==='sc'&&!S.locked){p.sc=b.dataset.v;renderSlip();save();return}
  if(b.id==='lockBtn'){S.locked=true;renderSlip();save();return}
  if(b.id==='edit'){S.locked=false;renderSlip();save();return}
  if(b.id==='run'){runRace();return}
- if(b.id==='next'){renderSlip();$('slip').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'});return}
- if(b.id==='lb-season'||b.id==='lb-round'){S.lb=b.id==='lb-season'?'season':'round';renderLB();save()}
+ if(b.id==='next'){S.ri++;S.locked=false;S.pick=blank();S.show=false;save();renderSlip(0,'button[data-k="win"]');renderDrops();toSlip();return}
+});
+/* Lists. With the keyboard, arrow keys and typing move through the closed "rest of the grid" list,
+   so the driver is added on Enter or on leaving the list, not on every key. A choice made with the mouse is added at once. */
+let moreKey={k:'',t:-1e9},morePending=false;
+function addMore(left){
+ const m=$('more'),p=S.pick;morePending=false;
+ if(!m||!m.value||S.locked||p.pod.length>=3||p.pod.includes(m.value))return;
+ land();p.pod.push(m.value);save();renderSlip(p.pod.length,left?'':p.pod.length>=3?'#fl':'#more');
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.id!=='more')return;
+ moreKey={k:e.key,t:e.timeStamp};
+ if(e.key==='Enter'&&morePending){e.preventDefault();addMore()}
 });
 document.addEventListener('change',e=>{
  const p=S.pick;
- if(e.target.id==='fl'){p.fl=e.target.value;renderSlip();save()}
- if(e.target.id==='more'&&e.target.value&&p.pod.length<3){p.pod.push(e.target.value);renderSlip(p.pod.length);save()}
+ if(e.target.id==='fl'){land();p.fl=e.target.value;renderSlip();save()}
+ if(e.target.id==='more'){
+  const byKey=e.timeStamp-moreKey.t<120&&moreKey.k!=='Enter'&&moreKey.k!==' ';
+  if(byKey&&e.target.value){morePending=true;$('moreLab').textContent='Press Enter to add this driver'}
+  else addMore()}
 });
+document.addEventListener('focusout',e=>{if(e.target.id==='more'&&morePending)setTimeout(()=>addMore(true),0)});
 addEventListener('hashchange',route);
 
 function start(d){
@@ -642,6 +736,9 @@ function start(d){
  if(!S){try{const x=JSON.parse(localStorage.getItem('pole-pass-v4'));if(x&&x.pick&&Array.isArray(x.pick.pod))S=x}catch(e){}}
  if(!S)S=fresh();
  renderPass();renderSlip();renderLB();renderDrops();renderStore();route();dropIn();
+ $('again').hidden=isFresh();
+ /* a result that was on screen when the page was closed or reloaded is shown again */
+ if(S.show&&S.last&&S.locked&&!over())playReplay(true);
 }
 start({});
 }
