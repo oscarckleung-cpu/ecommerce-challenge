@@ -47,6 +47,7 @@ main [hidden]{display:none!important}
 .crumb a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin-left:-10px;padding-left:10px}
 main .lede{font-size:17px;max-width:none;text-wrap:pretty}
 main .try{margin:14px 0 0}
+main button[hidden]{display:none}
 main button,.btn{font:600 15px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:2px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;transition:background-color .15s}
 main button:hover,.btn:hover{background:var(--quiet)}
 main .pri{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
@@ -128,7 +129,7 @@ main tfoot th,main tfoot td{border-bottom:0;border-top:1px solid var(--ink)}
 .no{color:var(--soft);margin-right:.35em}
 @media(min-width:640px){.sumt tbody th{white-space:nowrap}}
 /* on a phone the chart, the scenario buttons and the rows below already give these numbers */
-@media(max-width:639px){.sumt{display:none}}
+@media(max-width:639px){#numbers{display:none}}
 
 /* initiative blocks */
 #sections{border-bottom:1px solid var(--rule)}
@@ -316,8 +317,8 @@ main p.src{align-self:center}
 <main class="wrap" id="main">
 <nav class="crumb" aria-label="Breadcrumb"><ol role="list"><li><a href="../">Tools</a></li><li>All five initiatives</li><li aria-current="page">Impact model</li></ol></nav>
 <h1>Base case: about $565,000 of added sales and $234,000 of contribution in a full year</h1>
-<p class="lede">My estimate for one full year with all five initiatives running, in US dollars. None of the inputs is a team figure.</p>
-<div class="try"><span class="k">Try this</span><p>Press <b>Low</b>, then <b>High</b>, to see how far the totals move. Then <b>open an initiative</b> below to change its inputs.</p></div>
+<p class="lede">My estimate with all five initiatives, in US dollars. No input is a team figure.</p>
+<div class="try"><span class="k">Try this</span><p id="tryT">This is my base case. See how far the totals move if my inputs are wrong.</p><div class="do"><button type="button" id="go" data-to="lo">Show the low case</button></div></div>
 <noscript><p>This page needs JavaScript to recalculate. The base case is about $565,000 of added sales and $234,000 of contribution in a full year, and the full model is in the <a href="../files/initiative-model.xlsx">workbook (Excel)</a>.</p></noscript>
 
 <div class="bar" id="bar" role="region" aria-label="Scenario and totals">
@@ -326,7 +327,7 @@ main p.src{align-self:center}
 <div class="seg" role="group" aria-labelledby="scl">
 <button type="button" data-sc="lo" aria-pressed="false">Low</button><button type="button" data-sc="base" aria-pressed="true">Base</button><button type="button" data-sc="hi" aria-pressed="false">High</button>
 </div>
-<button type="button" id="reset">Reset to base</button>
+<button type="button" id="reset" hidden>Reset to base</button>
 </div>
 <dl class="tot" id="tot">
 <div><dt>Added sales</dt><dd id="tR">$565,290</dd></div>
@@ -338,8 +339,7 @@ main p.src{align-self:center}
 
 <section class="blk" id="by-initiative" aria-labelledby="h-ch">
 <h2 id="h-ch">Contribution by initiative</h2>
-<p class="sub">A full year, before set-up cost.</p>
-<div class="cgrid">
+<p class="sub">Contribution is what is left of the added sales after product, duty and delivery costs. A full year, before set-up cost.</p>
 <figure class="ch">
 <div id="chart"></div>
 <ul class="key">
@@ -348,13 +348,6 @@ main p.src{align-self:center}
 <li id="keyneg" hidden><i class="r"></i>A red bar is a loss</li>
 </ul>
 </figure>
-<table class="sumt" id="sumt" role="table">
-<caption class="vh">Added sales and contribution by initiative, a full year, US dollars</caption>
-<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Initiative</th><th scope="col" role="columnheader">Added sales</th><th scope="col" role="columnheader">Contribution</th><th scope="col" role="columnheader">Contribution, low case</th><th scope="col" role="columnheader">Contribution, high case</th></tr></thead>
-<tbody id="sumb" role="rowgroup"></tbody>
-<tfoot role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Total</th><td role="cell" id="sR" data-l="Added sales"></td><td role="cell" id="sC" data-l="Contribution"></td><td role="cell" id="sL" data-l="Contribution, low case"></td><td role="cell" id="sH" data-l="Contribution, high case"></td></tr></tfoot>
-</table>
-</div>
 </section>
 
 <section class="blk" id="inputs" aria-labelledby="h-in">
@@ -364,6 +357,14 @@ main p.src{align-self:center}
 </section>
 
 <div class="folds">
+<details class="fold" id="numbers"><summary><h2>The numbers behind the chart</h2><span class="d">Added sales and contribution for each initiative, with the low and high cases.</span></summary><div class="in">
+<table class="sumt" id="sumt" role="table">
+<caption class="vh">Added sales and contribution by initiative, a full year, US dollars</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Initiative</th><th scope="col" role="columnheader">Added sales</th><th scope="col" role="columnheader">Contribution</th><th scope="col" role="columnheader">Contribution, low case</th><th scope="col" role="columnheader">Contribution, high case</th></tr></thead>
+<tbody id="sumb" role="rowgroup"></tbody>
+<tfoot role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Total</th><td role="cell" id="sR" data-l="Added sales"></td><td role="cell" id="sC" data-l="Contribution"></td><td role="cell" id="sL" data-l="Contribution, low case"></td><td role="cell" id="sH" data-l="Contribution, high case"></td></tr></tfoot>
+</table>
+</div></details>
 <details class="fold" id="moves"><summary><h2>What moves the total most</h2><span class="d">The twelve inputs with the biggest effect on contribution.</span></summary><div class="in">
 <p class="sub" id="mvsub"></p>
 <div id="torbox"></div>
@@ -757,7 +758,11 @@ const v=state, m=calc(v);last=m;
 put($('tR'),usd0(m.R),m.R);put($('tC'),usd0(m.C),m.C);
 const sc=['lo','base','hi'].find(k=>INPUTS.every(d=>v[d.id]===d[k]))||'custom';
 $('tS').textContent=SCN[sc];
-idle($('reset'),sc==='base');
+/* the reset button shows only for a visitor's own mix of inputs: Base, beside it, does the rest */
+const own=sc==='custom';if(!own&&document.activeElement===$('reset'))document.querySelector('[data-sc=base]').focus({preventScroll:true});$('reset').hidden=!own;
+const both=`<b>${usd0(m.R)}</b> of added sales and <b>${usd0(m.C)}</b> of contribution.`;
+$('tryT').innerHTML={base:'This is my base case. See how far the totals move if my inputs are wrong.',lo:'Every input at its low value: '+both,hi:'Every input at its high value: '+both,custom:'With your inputs: '+both}[sc];
+$('go').dataset.to={base:'lo',lo:'hi'}[sc]||'base';$('go').textContent={base:'Show the low case',lo:'Show the high case'}[sc]||'Back to base';
 document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sc===sc)));
 const lines=(id,list)=>list.forEach((c,j)=>{
 $('x'+id+'-'+j).textContent=c.x(v,m);
@@ -795,7 +800,7 @@ let s=`<title id="cht">Contribution by initiative in a full year, US dollars</ti
 INI.forEach((I,i)=>{
 const y=i*ROW, top=y+BY0, cy=top+BH/2, v=val[i], z=X(0), xv=X(v);
 const a=Math.min(lo[i],hi[i]), b=Math.max(lo[i],hi[i]);
-s+=`<text x="0" y="${y+17}">${I.n} ${W<350?I.sh:I.t}</text><text class="v${roundTo(v,0)<0?' neg':''}" x="${W}" y="${y+17}" text-anchor="end">${usd0(v)}</text>`;
+s+=`<text x="0" y="${y+17}">${I.n} ${W<350?I.sh:I.t}<tspan class="v${roundTo(v,0)<0?' neg':''}" dx="12">${usd0(v)}</tspan></text>`;
 s+=`<path class="grid" d="${ticks.filter(t=>t!==0).map(t=>`M${X(t)+.5} ${top-4}v${BH+8}`).join('')}"/>`;
 s+=`<path class="rng" d="M${X(a)} ${cy}H${X(b)}M${X(a)} ${cy-5}v10M${X(b)} ${cy-5}v10"/>`;
 if(v!==0){
@@ -941,6 +946,7 @@ buildMoves();
 buildCost();
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>applyCase(b.dataset.sc)));
 $('reset').addEventListener('click',()=>applyCase('base'));
+$('go').addEventListener('click',e=>applyCase(e.currentTarget.dataset.to));
 $('creset').addEventListener('click',resetCost);
 const measure=()=>{
 const w=Math.floor($('chart').getBoundingClientRect().width);

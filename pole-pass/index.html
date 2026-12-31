@@ -91,6 +91,7 @@ nav.views a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
 .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
 .live.still::before{animation:none}
+.won{font:600 17px/1.2 "Inter Tight",Inter,sans-serif;color:var(--t-teal)}
 .q{padding:22px 0;border-bottom:1px solid var(--rule)}
 .q2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .racing>.race,.racing>.q,.racing>.q2,.racing>.act{display:none}.racing .replay{border-top:0;margin-top:0;padding-top:0}
@@ -269,13 +270,13 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
   <nav class="crumb" aria-label="Breadcrumb"><ol role="list"><li><a href="../">Tools</a></li><li>Initiative 5: bring fans back all year</li><li aria-current="page">Pole Pass</li></ol></nav>
   <div class="head">
     <h1>Pole Pass gives fans a reason to come back all year</h1>
-    <p>Race predictions, off-season games and orders all add points to one pass. More points open limited products earlier, never cheaper.</p>
+    <p>Race predictions, off-season games and orders all add points to one pass. More points unlock limited products earlier, never cheaper.</p>
   </div>
   <div class="try" id="try"><span class="k">Try this</span><p id="tryText" aria-live="polite"></p><div class="do" id="tryDo"></div></div>
   <nav class="views" aria-label="Sections">
     <a href="#predict" id="n-predict">Race weekend</a>
     <a href="#offseason" id="n-offseason">Off-season</a>
-    <a href="#drops" id="n-drops">What points open</a>
+    <a href="#drops" id="n-drops">What points unlock</a>
     <a href="#store" id="n-store">Store team view</a>
   </nav>
 </div>
@@ -609,13 +610,17 @@ function playReplay(instant){
  if(!instant){const y=box.getBoundingClientRect();if(y.top<0||y.top>innerHeight*.6)box.scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})}
  const fin=()=>{$('lapN').innerHTML=`Lap ${L.laps} <small>of ${L.laps} · Finished</small>`;$('liveTag').textContent='Final';$('liveTag').classList.remove('live');$('liveTag').className='lab'};
  if(RM.matches||instant){place(orders[steps]);fin();showAfter(instant);return}
- let s=0;const iv=setInterval(()=>{
+ let s=0,y0=null;const iv=setInterval(()=>{
   if(g!==gen){clearInterval(iv);return}
-  s++;place(orders[s]);$('lapN').innerHTML=`Lap ${Math.max(1,Math.round(L.laps*s/steps))} <small>of ${L.laps}</small>`;
-  if(s>=steps){clearInterval(iv);fin();setTimeout(()=>{if(g===gen)showAfter()},400)}},520);
+  s++;place(orders[s]);if(s===5)y0=scrollY;$('lapN').innerHTML=`Lap ${Math.max(1,Math.round(L.laps*s/steps))} <small>of ${L.laps}</small>`;
+  if(s>=steps){clearInterval(iv);fin();
+   /* on a phone the pass is above the race: go back to it, unless the visitor has scrolled on, so the points are seen to arrive */
+   const up=$('pass').getBoundingClientRect().bottom<80;
+   setTimeout(()=>{if(g!==gen)return;showAfter();if(up&&Math.abs(scrollY-y0)<60)scrollTo({top:scrollY+$('try').getBoundingClientRect().top-8,behavior:'smooth'})},up?1300:400)}},520);
 }
 function showAfter(quiet){
  const L=S.last,a=$('after'),g=gen;if(!a)return;busy=false;renderTry();
+ $('liveTag').className='won num';$('liveTag').textContent=`+${fmt(L.total)} points`;
  const w=drv(L.R.res[0]),more=S.ri+1<RACES.length;
  a.innerHTML=`<div class="tally"><ul>${L.lines.map(l=>`<li><span><span class="${l[2]?'y':''}">${esc(l[0])}</span> <span class="z">· ${esc(l[1])}</span></span><span class="num ${l[2]?'y':'z'}">${l[2]?'+'+l[2]:'0'}</span></li>`).join('')}</ul>
  <div class="total"><span class="lab">Points this round</span><strong class="num" id="rtot">0</strong></div></div>
@@ -667,6 +672,14 @@ function renderOff(){
   (o.order?`<p class="note" tabindex="-1" id="orderDone">Sample order added</p>`:`<button type="button" class="btn" id="orderBtn">Add the $${BAG} order</button>`);
  /* the two T-shirt pictures share one drawing: keep each picture square around the shirt */
  $('m-feb').querySelectorAll('svg').forEach(s=>s.setAttribute('viewBox','0 60 800 860'));
+}
+/* "Play the off-season" answers the quiz and votes, as "Play a sample race" does for a race */
+function playOff(){
+ const o=S.off;let n=0;
+ o.ans=o.ans.map((x,j)=>x===null?(n+=20,QUIZ[j].a):x);o.q=QUIZ.length-1;
+ if(!o.vote){o.vote='black';n+=20}
+ award(n,'Quiz answered and vote cast.');
+ const go=$('tryDo').querySelector('a');if(go)go.focus({preventScroll:true});
 }
 function offClick(b){
  const o=S.off;
@@ -732,7 +745,7 @@ function drawBars(){if(drawn)return;drawn=true;requestAnimationFrame(()=>request
 
 const VIEWS=['predict','offseason','drops','store'];
 let viewNow=null;
-/* one instruction at a time: play a race, then the off-season, then see what the points open */
+/* one instruction at a time: play a race, then the off-season, then see what the points unlock */
 function renderTry(){
  const v=viewNow||'predict',o=S.off,go=(h,t)=>`<a class="go" href="#${h}">${t}</a>`;
  let t='',b='';
@@ -743,8 +756,8 @@ function renderTry(){
   else if(S.locked)t='Your picks are locked. Press <b>Run the race</b> below.';
   else{t='Press <b>Play a sample race</b>. The demo fills in the picks, runs the race and adds the points to the pass.';b='<button type="button" id="sample">Play a sample race</button>'}
  }else if(v==='offseason'){
-  if(!o.pts)t='Answer the <b>quiz</b>, <b>vote</b> on a T-shirt or add the <b>order</b>. Each one adds points to the pass.';
-  else{t=`<b>+${fmt(o.pts)} points</b> without a race. Keep going, or see <b>what the points open</b>.`;b=go('drops','See what points open')}
+  if(!o.pts){t='Press <b>Play the off-season</b>. The demo answers the quiz and votes on a T-shirt. Or do it yourself below.';b='<button type="button" id="sampleOff">Play the off-season</button>'}
+  else{t=`<b>+${fmt(o.pts)} points</b> without a race. Next, see <b>what the points unlock</b>.`;b=go('drops','See what points unlock')}
  }
  $('try').hidden=!t;$('tryText').innerHTML=t;$('tryDo').innerHTML=b;$('tryDo').hidden=!b;
 }
@@ -774,6 +787,7 @@ document.addEventListener('click',e=>{
   hit={t:e.timeStamp,x:e.clientX,y:e.clientY}}
  if(b.id==='again'||b.id==='againEnd'){again();return}
  if(b.id==='sample'){playSample();return}
+ if(b.id==='sampleOff'){playOff();return}
  if(b.id==='allD'){allD=true;renderSlip('#p0-law');return}
  if(b.id==='lb-season'||b.id==='lb-round'){S.lb=b.id==='lb-season'?'season':'round';renderLB();save();return}
  if($('v-offseason').contains(b)&&!$('side').contains(b)){offClick(b);return}

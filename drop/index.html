@@ -178,6 +178,7 @@ main{display:block;max-width:calc(1280px + 2*max(4vw,16px));margin:0 auto;paddin
 .radio{display:flex;gap:10px;align-items:center;border:1px solid var(--ink);box-shadow:inset 0 0 0 1px var(--ink);padding:12px;font-size:14px}
 .radio i{width:16px;height:16px;border-radius:50%;border:5px solid var(--ink);flex:none}
 .radio b{margin-left:auto;font-weight:500}
+.radio span{min-width:0}
 .off{background:var(--sub);padding:12px;font-size:13px;color:var(--soft)}
 .done{padding:24px 16px 8px;display:grid;gap:6px}
 .done h2{font-size:24px;overflow-wrap:anywhere}
@@ -280,7 +281,7 @@ svg.chart{width:100%;height:200px;display:block}
 <noscript><p style="padding:16px 0">This demo needs JavaScript to run.</p></noscript>
 <header class="head"><h1>A race win turns reservations into orders</h1><p class="lede">Fans pick a size before the race and pay nothing. If their driver wins, they have 72 hours to buy.</p></header>
 <div class="try demo" id="demo" role="region" aria-label="Demo controls"><span class="k">Try this</span><p id="demoNext" role="status"></p>
-<div class="do"><button type="button" id="win">Antonelli wins</button><button type="button" class="alt" id="lose">No win</button><button type="button" id="skip" hidden>Skip 24 hours</button><button type="button" class="alt" id="reset" hidden>Start over</button></div></div>
+<div class="do"><button type="button" id="win">Antonelli wins</button><button type="button" class="alt" id="lose">No win</button><button type="button" id="buy" hidden>Buy the tee</button><button type="button" class="alt" id="skip" data-repeat hidden>Skip 24 hours</button><button type="button" id="end" hidden>Jump to 72 hours</button><button type="button" class="alt" id="reset" hidden>Start over</button></div></div>
 <nav class="tabs" aria-label="View"><button type="button" id="tFan" aria-pressed="true">What the fan sees</button><button type="button" id="tStaff" aria-pressed="false">What the store team sees</button></nav>
 <section id="fanP" class="fan" aria-label="What the fan sees">
   <div class="device"><div class="notch" aria-hidden="true"></div><div class="screen" id="phone"></div></div>
@@ -355,11 +356,11 @@ const BASE=[];
 for(let i=0;i<2418;i++){BASE.push({d:rnd()<.57?'ant':'rus',s:SIZES[pick(SW)],r:REGIONS[pick(RW)],n:FIRST[Math.floor(rnd()*FIRST.length)]+' '+String.fromCharCode(65+Math.floor(rnd()*26))+'.',m:Math.floor(rnd()*600)})}
 BASE.sort((a,b)=>a.m-b.m);
 
-const fresh=()=>({view:'fan',driver:'ant',size:'M',region:'North America',name:'',email:'',push:true,news:false,guide:false,
-  joined:false,lost:false,rd:0,won:false,wonAt:0,skip:0,pushSeen:false,checkout:false,addr:'',city:'',post:'',claimed:false,orderAt:0,
+const fresh=()=>({view:'fan',driver:'ant',size:'M',region:'North America',name:'Sam',email:'sam@example.com',push:true,news:false,guide:false,
+  joined:false,lost:false,rd:0,won:false,wonAt:0,skip:0,pushSeen:false,checkout:false,addr:'1 Example Street',city:'Example City',post:'00000',claimed:false,orderAt:0,
   sWin:'ant',sH:null,split:false});
 let S=fresh();
-const KEY='f1-drop-v5';
+const KEY='f1-drop-v6';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Math.round(n).toLocaleString('en-US');
@@ -471,29 +472,41 @@ function renderFan(){
 /* the strip says what to do next, and shows only the buttons that do something now */
 function renderStrip(){
   const d=drv(S.driver),held=myPlace()<=STOCK[S.size],open_=S.won&&!S.claimed&&left().ms>0,r2=race()!==ROUNDS[0],staff=S.view==='staff',W=`<b>${d.last} wins</b>`,O='<b>Start over</b>';
-  const next=staff?'Drag <b>Hours after the race</b> to see the orders come in and what has to be printed again.'
-    :S.claimed?`Order placed. Press ${O} to try the other result.`
-    :S.won?(open_?(held?`${d.last} won, so the size is held for 72 hours. ${S.checkout?'<b>Finish the order on the phone</b>. Nothing is charged.':'<b>Buy on the phone</b>, or press <b>Skip 24 hours</b>.'}`:`The first run of ${S.size} is full, so this fan gets an unclaimed shirt or one from the second run. ${S.checkout?'<b>Finish the order on the phone</b>. Nothing is charged.':'<b>Buy on the phone</b>, or press <b>Skip 24 hours</b>.'}`):`The 72 hours are over. Unclaimed shirts go to waiting fans first, then on general sale. Press ${O} to run it again.`)
+  const over=S.won&&left().ms<=0,order=held?'Buy':'Order';
+  const done=staff&&staffHours()>=HOLD_H,[sold,again]=done?atEnd():[];
+  const next=done?`After 72 hours: ${fmt(sold)} shirts bought, and only <b>${fmt(again)} to print again</b>.`
+    :staff?'Jump to the end of the 72 hours to see what has to be printed again, or drag <b>Hours after the race</b>.'
+    :over?`The 72 hours are over. Unclaimed shirts go to waiting fans first, then on general sale. Press ${O} to run it again.`
+    :S.claimed?'Order placed. <b>Skip to the end</b> to see how many shirts are printed again.'
+    :S.checkout?'<b>Place the order</b>. The address is a sample and nothing is charged.'
+    :S.won?(held?`${d.last} won, so the size is held for 72 hours. <b>Buy the tee</b> now, or skip ahead.`:`The first run of ${S.size} is full, so this fan gets an unclaimed shirt or one from the second run. <b>Order the tee</b> now, or skip ahead.`)
     :S.joined?(S.lost?`No win, so nothing is charged and the reservation moves to the next race. Press ${W} to run that race.`:r2?`Size reserved for the next race. Press ${W} to run it.`:`Size ${S.size} reserved and nothing charged. Now choose the race result.`)
     :r2?`Press ${W} to run the next race.`
-    :`Press ${W} and watch the phone. Or reserve a size on it first.`;
-  const on={win:!staff&&!S.won,lose:!staff&&!S.won&&!r2,skip:!staff&&open_,reset:S.joined||S.won||S.lost},fa=document.activeElement;
+    :'<b>Choose the race result</b> to see what the fan gets. You can reserve a size first.';
+  const on={end:staff&&!done,win:!staff&&!S.won,lose:!staff&&!S.won&&!r2,buy:!staff&&open_,skip:!staff&&S.won&&!over&&!(S.checkout&&!S.claimed),reset:S.joined||S.won||S.lost},fa=document.activeElement;
+  $('buy').textContent=S.checkout?'Place the order':order+' the tee';$('skip').textContent=S.claimed?'Skip to the end':'Skip 24 hours';
   $('win').textContent=`${d.last} wins`;
   for(const k in on)$(k).hidden=!on[k];
   if($('demoNext').innerHTML!==next)$('demoNext').innerHTML=next;
   /* a button that has just gone cannot keep the keyboard focus: hand it to the next one */
   if(fa&&fa.hidden&&fa.closest('#demo')){const n=[...$('demo').querySelectorAll('button')].find(x=>!x.hidden);if(n)n.focus({preventScroll:true})}
 }
+/* the store team's two numbers at the end: shirts bought, and shirts to print again */
+function atEnd(){const w=S.won?S.driver:S.sWin,n={};SIZES.forEach(s=>n[s]=0);list().forEach(x=>{if(x.d===w)n[x.s]++});
+  const end=s=>Math.round(n[s]*claimFrac(HOLD_H))+(S.claimed&&S.won&&S.sH==null&&s===S.size?1:0);
+  return[SIZES.reduce((a,s)=>a+end(s),0),SIZES.reduce((a,s)=>a+Math.max(0,end(s)-STOCK[s]),0)]}
 /* the four steps beside the phone, with the one the demo is at marked */
 function renderFlow(){
   const d=drv(S.driver),n={},L=list(),sum=g=>SIZES.reduce((a,s)=>a+g(s),0);SIZES.forEach(s=>n[s]=0);L.forEach(x=>{if(x.d===S.driver)n[x.s]++});
   const end=s=>Math.round(n[s]*claimFrac(HOLD_H))+(S.claimed&&s===S.size?1:0);
-  const at=S.won?(left().ms<=0&&!S.claimed?3:2):S.lost?1:0;
+  /* orders and the second print run show only once they have happened */
+  const over=S.won&&left().ms<=0,h=S.won?Math.min(HOLD_H,(now()-S.wonAt)/3600e3):0,sold=s=>Math.round(n[s]*claimFrac(h))+(S.claimed&&s===S.size?1:0);
+  const at=over?3:S.won?2:S.lost?1:0;
   const st=[['Before the race',`The fan reserves a size and pays nothing. A first run of ${fmt(sum(s=>STOCK[s]))} shirts is printed and ready.`,L.length,'reserved'],
     ['The race',`If ${d.last} wins, the fans who reserved hear within minutes. If not, nothing is charged and the reservation moves to the next race.`,sum(s=>n[s]),`for ${d.last}`],
-    ['The next 72 hours',`Fans buy the size held for them. It is already printed, so it ships within ${SHIP_WD} working days.`,sum(end),'bought'],
-    ['After 72 hours','Unclaimed shirts go to waiting fans, then on general sale. Only the sizes still short are printed again, and they ship within three weeks.',sum(s=>Math.max(0,end(s)-STOCK[s])),'printed again']];
-  $('flow').innerHTML=st.map(([t,p,v,c],i)=>`<li${i===at?' aria-current="step"':''}><span class="n" aria-hidden="true">${i+1}</span><div><b>${t}${i===at?'<span class="now">Now</span>':''}</b><p>${p}</p></div><div class="q"><b>${fmt(v)}</b> ${c}</div></li>`).join('');
+    ['The next 72 hours',`Fans buy the size held for them. It is already printed, so it ships within ${SHIP_WD} working days.`,S.won?sum(sold):null,over||!S.won?'bought':'bought so far'],
+    ['After 72 hours','Unclaimed shirts go to waiting fans, then on general sale. Only the sizes still short are printed again, and they ship within three weeks.',over?sum(s=>Math.max(0,end(s)-STOCK[s])):null,'printed again']];
+  $('flow').innerHTML=st.map(([t,p,v,c],i)=>`<li${i===at?' aria-current="step"':''}><span class="n" aria-hidden="true">${i+1}</span><div><b>${t}${i===at?'<span class="now">Now</span>':''}</b><p>${p}</p></div><div class="q"><b>${v==null?'–':fmt(v)}</b> ${c}</div></li>`).join('');
 }
 
 /* ---------- store team view ---------- */
@@ -516,7 +529,7 @@ function renderStaff(){
   const claimed=sum(s=>at(s,hrs)),run2=sum(short_),unsold=sum(spare);
   const finalC=sum(end),closed=hrs>=HOLD_H;
   const hl=Math.max(0,HOLD_H-hrs);
-  const stat=closed?['grey','Closed']:S.won?['','Live']:['grey','Waiting for race'];
+  const stat=S.won?(closed?['grey','Closed']:['','Live']):['grey',closed?'Example: 72 hours after a win':`Example: ${Math.floor(hrs)} ${Math.floor(hrs)===1?'hour':'hours'} after a win`];
   const fun=[['Reserved, all drivers',total,''],[`Reserved for ${fd.last}`,wanted,wanted/total],['Bought',claimed,claimed/wanted],[closed?'Of those, printed again':'Printed again, projected',run2,closed?run2/claimed:'']];
   const pts=[];for(let x=0;x<=HOLD_H;x+=1)pts.push([x,wanted*claimFrac(x)]);
   const T=S.split?splitTable(regW,sizeD,win):reg;
@@ -614,14 +627,20 @@ addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v==='fan'||
 const phone=$('phone'),demo=$('demo');
 const standIn=()=>{if(S.joined)return;if(!S.name.trim())S.name='Sam';
   if(!/^\S+@\S+\.\S+$/.test(S.email.trim()))S.email=(S.name.trim().toLowerCase().replace(/[^a-z0-9]+/g,'')||'fan')+'@example.com'};
-const act={guideB(){S.guide=!S.guide},win(){standIn();S.joined=true;S.won=true;S.wonAt=Date.now();S.skip=0;if(S.lost)S.rd=1;S.lost=false;S.pushSeen=false;S.sH=null},lose(){standIn();S.joined=true;S.lost=true;S.rd=1},
+/* place the sample order; a box the visitor emptied is named instead */
+function place(){const err=$('err2'),no=x=>{err.textContent=x;err.hidden=false;err.scrollIntoView({block:'nearest'});return false};
+  if(!/^\S+@\S+\.\S+$/.test(S.email.trim()))return no('Enter an email address for the order confirmation.');
+  if(!S.name.trim()||!S.addr.trim()||!S.city.trim()||!S.post.trim())return no('Enter your name, address, city and postcode.');
+  if(left().ms<=0)return no('The 72-hour hold has ended.');
+  S.claimed=true;S.checkout=false;S.orderAt=now();return true}
+const act={end(){S.sH=HOLD_H},buy(){if(!S.checkout){act.claim();return true}return place()},guideB(){S.guide=!S.guide},win(){standIn();S.joined=true;S.won=true;S.wonAt=Date.now();S.skip=0;if(S.lost)S.rd=1;S.lost=false;S.pushSeen=false;S.sH=null},lose(){standIn();S.joined=true;S.lost=true;S.rd=1},
   push(){S.pushSeen=true},claim(){S.checkout=true;S.pushSeen=true},back(){S.checkout=false},edit(){S.joined=false},leave(){S.joined=false;S.lost=false},
-  skip(){S.skip+=24*3600e3;S.pushSeen=true;if(left().ms<=0)S.checkout=false},reset(){const v=S.view;S=fresh();S.view=v}};
+  skip(){S.skip+=S.claimed?left().ms+1000:24*3600e3;S.pushSeen=true;if(left().ms<=0)S.checkout=false},reset(){const v=S.view;S=fresh();S.view=v}};
 function click(e){const b=e.target.closest('button');if(!b||b.disabled)return;
   if(b.dataset.d){S.driver=b.dataset.d;S.sWin=S.driver;render();return}
   if(b.dataset.s){S.size=b.dataset.s;render();return}
   if(b.id==='gPrev'||b.id==='gNext'){const g=$('gal');g.scrollBy({left:(b.id==='gNext'?1:-1)*g.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
-  if(act[b.id]){act[b.id]();render(e.currentTarget===demo)}}
+  if(act[b.id]&&act[b.id]()!==false)render(e.currentTarget===demo)}
 phone.addEventListener('click',click);demo.addEventListener('click',click);
 /* the strip's height sets how tall the phone can be */
 const demoH=()=>document.documentElement.style.setProperty('--demoH',(getComputedStyle(demo).position==='sticky'?demo.offsetHeight:0)+'px');
@@ -639,16 +658,12 @@ phone.addEventListener('submit',e=>{e.preventDefault();
     if(!S.name.trim()){err.textContent='Enter your first name.';err.hidden=false;return}
     if(!/^\S+@\S+\.\S+$/.test(S.email.trim())){err.textContent='Enter an email address so we can tell you if he wins.';err.hidden=false;return}
     S.joined=true;render()}
-  if(e.target.id==='payF'){const err=$('err2');
-    if(!/^\S+@\S+\.\S+$/.test(S.email.trim())){err.textContent='Enter an email address for the order confirmation.';err.hidden=false;return}
-    if(!S.name.trim()||!S.addr.trim()||!S.city.trim()||!S.post.trim()){err.textContent='Enter your name, address, city and postcode.';err.hidden=false;return}
-    if(left().ms<=0){err.textContent='The 72-hour hold has ended.';err.hidden=false;return}
-    S.claimed=true;S.checkout=false;S.orderAt=now();render()}});
+  if(e.target.id==='payF'&&place())render()});
 const panel=$('panel');
 panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.w){S.sWin=b.dataset.w;renderStaff();save();return}
+  if(b.dataset.w){S.sWin=b.dataset.w;renderStaff();renderStrip();save();return}
   if(b.dataset.t){S.split=b.dataset.t==='1';renderStaff();save();return}
-  if(b.id==='live'){S.sH=null;renderStaff();save();return}
+  if(b.id==='live'){S.sH=null;renderStaff();renderStrip();save();return}
   if(b.id==='csv'){const tbl=[...$('regT').rows].map(tr=>[...tr.cells].map(c=>c.textContent.replace(/,/g,'')).join(',')).join('\n');
     const u=URL.createObjectURL(new Blob([tbl+'\n'],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=S.split?`${race().file}-2027-race-winner-tee-stock-split-${drv(S.won?S.driver:S.sWin).last.toLowerCase()}.csv`:`${race().file}-2027-race-winner-tee-reservations-by-region.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);$('toast').textContent='CSV file downloaded.'}});
 let hrsFrame=0,dragging=false;
@@ -660,7 +675,7 @@ panel.addEventListener('change',e=>{if(e.target.id==='hrs')dragEnd()});
 panel.addEventListener('toggle',e=>{if(e.target.id==='moreD')moreOpen=e.target.open},true);
 panel.addEventListener('input',e=>{if(e.target.id!=='hrs')return;S.sH=+e.target.value;
   const o=e.target.parentNode.querySelector('output');if(o)o.textContent=`${S.sH} of 72`;
-  if(!hrsFrame)hrsFrame=requestAnimationFrame(()=>{hrsFrame=0;renderStaff();save()})});
+  if(!hrsFrame)hrsFrame=requestAnimationFrame(()=>{hrsFrame=0;renderStaff();renderStrip();save()})});
 let lastW=0;const ro=new ResizeObserver(()=>{const w=panel.clientWidth;if(w!==lastW){lastW=w;renderStaff()}});ro.observe(panel);
 let tick=0;
 setInterval(()=>{if(S.won&&!S.claimed&&!S.checkout&&$('clk')){const t=left();$('clk').textContent=`${two(t.h)}:${two(t.m)}:${two(t.s)}`}
@@ -671,5 +686,6 @@ const start=d=>{try{const s=d&&d.S?d.S:JSON.parse(localStorage.getItem(KEY)||'nu
 start({});
 }
 </script>
+<script src="../assets/start.js"></script>
 </body>
 </html>

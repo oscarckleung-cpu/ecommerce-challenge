@@ -90,7 +90,7 @@ td{padding-top:8px}
 td .l{display:block;font-size:13px;font-weight:500;color:var(--soft)}
 }
 @media(max-width:980px){.two{grid-template-columns:minmax(0,1fr)}.lead{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:620px){main h1{padding-top:24px}.lead .tx{padding:20px 18px 22px}.lead .go,.lead .go .btn{width:100%}.row{grid-template-columns:96px minmax(0,1fr) 10px;gap:14px;align-items:start}.row img{margin-top:3px}.row::after{align-self:center}.row .tx{grid-template-columns:minmax(0,1fr)}.two h2{padding-top:32px}}
+@media(max-width:620px){main h1{padding-top:24px}.lead .tx{padding:20px 18px 22px;order:-1}.lead .go{order:1}.lead .tx>p:nth-of-type(3){order:2}.lead .ini{order:3}.lead .go,.lead .go .btn{width:100%}.row{grid-template-columns:96px minmax(0,1fr) 10px;gap:14px;align-items:start}.row img{margin-top:3px}.row::after{align-self:center}.row .tx{grid-template-columns:minmax(0,1fr)}.two h2{padding-top:32px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="assets/site.css">
@@ -108,12 +108,12 @@ td .l{display:block;font-size:13px;font-weight:500;color:var(--soft)}
 <a href="pole-pass/">Pole Pass</a>
 <a href="model/">Impact model</a>
 </div></div></nav>
-<p class="sitenote"><span>Unofficial concept by Oscar Leung. Not affiliated with or endorsed by the Mercedes F1 team. Each page says which of its figures are real and which are sample data.</span></p>
+<p class="sitenote"><span>Unofficial concept by Oscar Leung. Not affiliated with or endorsed by the Mercedes F1 team.</span></p>
 
 <main>
 <header>
 <h1>Small tools that show my ideas working</h1>
-<p class="lede">I built them to test my five initiatives for the Mercedes F1 team's online stores. They open in a browser, with no login.</p>
+<p class="lede">They go with my e-commerce review for the Mercedes F1 team. No login needed.</p>
 </header>
 
 <section class="lead" aria-labelledby="lead-h">
@@ -133,7 +133,7 @@ td .l{display:block;font-size:13px;font-weight:500;color:var(--soft)}
 <h2 id="ideas-h">Try the other ideas</h2>
 <ul class="rows" role="list">
 <li><a class="row" href="basket/"><img src="assets/shots/t-basket.jpg" width="480" height="320" alt="" loading="lazy" decoding="async">
-<span class="tx"><b>Basket builder</b><span class="ini">Initiative 4</span><span class="q">What can a fan buy when their shirt is sold out?</span><span class="press">Press Today, then With the plan.</span></span></a></li>
+<span class="tx"><b>Basket builder</b><span class="ini">Initiative 4</span><span class="q">What can a fan buy when their shirt is sold out?</span><span class="press">Press Show the plan.</span></span></a></li>
 <li><a class="row" href="pole-pass/"><img src="assets/shots/t-pole-pass.jpg" width="480" height="320" alt="" loading="lazy" decoding="async">
 <span class="tx"><b>Pole Pass</b><span class="ini">Initiative 5</span><span class="q">What brings a fan back when there is no race?</span><span class="press">Press Play a sample race.</span></span></a></li>
 </ul>
@@ -143,11 +143,11 @@ td .l{display:block;font-size:13px;font-weight:500;color:var(--soft)}
 <h2 id="nums-h">Check my numbers</h2>
 <ul class="rows" role="list">
 <li><a class="row" href="stock/"><img src="assets/shots/t-stock.jpg" width="480" height="320" alt="" loading="lazy" decoding="async">
-<span class="tx"><b>Stock tracker</b><span class="ini">Initiative 1</span><span class="q">Which sizes were sold out in the US while the UK had them?</span><span class="press">Choose a bar to list the products.</span></span></a></li>
+<span class="tx"><b>Stock tracker</b><span class="ini">Initiative 1</span><span class="q">Which sizes were sold out in the US while the UK had them?</span><span class="press">Press Show the products.</span></span></a></li>
 <li><a class="row" href="forecast/"><img src="assets/shots/t-forecast.jpg" width="480" height="320" alt="" loading="lazy" decoding="async">
-<span class="tx"><b>Demand forecast</b><span class="ini">Initiative 1</span><span class="q">Do the US and the UK need different sizes?</span><span class="press">Press A split for each region.</span></span></a></li>
+<span class="tx"><b>Demand forecast</b><span class="ini">Initiative 1</span><span class="q">Do the US and the UK need different sizes?</span><span class="press">Press Split by region.</span></span></a></li>
 <li><a class="row" href="model/"><img src="assets/shots/t-model.jpg" width="480" height="320" alt="" loading="lazy" decoding="async">
-<span class="tx"><b>Impact model</b><span class="ini">All five initiatives</span><span class="q">What could they add in a full year?</span><span class="press">Press Low, then High.</span></span></a></li>
+<span class="tx"><b>Impact model</b><span class="ini">All five initiatives</span><span class="q">What could they add in a full year?</span><span class="press">Press Show the low case.</span></span></a></li>
 </ul>
 </section>
 </div>

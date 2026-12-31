@@ -82,7 +82,7 @@ input[type=number]{font:16px Inter,system-ui,sans-serif;width:120px;min-height:4
 <h1>The US and the UK are likely to need different sizes</h1>
 <p class="lede">If both warehouses get the same size split, the US runs short of the largest sizes and the UK is left with them.</p>
 
-<div class="try"><span class="k">Try this</span><p>Press <b>A split for each region</b> and watch the shortages disappear.</p></div>
+<div class="try"><span class="k">Try this</span><p id="tryT" role="status">Both regions get the same size split, so some fans in each miss their size.</p><div class="do"><button type="button" id="go">Split by region</button></div></div>
 
 <section class="first" aria-labelledby="h0"><h2 id="h0" class="vh">What each split does to an order</h2>
 <div class="ctl"><fieldset><legend>How the order is split by size</legend><div class="pick">
@@ -90,7 +90,6 @@ input[type=number]{font:16px Inter,system-ui,sans-serif;width:120px;min-height:4
 <div><label for="q">T-shirts ordered per region</label><input id="q" type="number" min="100" max="20000" step="100" value="1000" inputmode="numeric"></div></div>
 <ul class="key" role="list"><li><i class="us"></i><i class="uk" style="margin-left:-4px"></i>Fans who need the size</li><li><i class="l"></i>T-shirts ordered</li></ul>
 <div class="two" id="regs"></div>
-<p class="vh" id="say" role="status" aria-live="polite"></p>
 <p class="soft" style="margin-top:12px">The example assumes each region has as many buyers as T-shirts, so any gap comes from the size split alone. "The same split for both" is the average of the two regions.</p>
 </section>
 
@@ -141,13 +140,18 @@ $('cols').innerHTML=Z.map(function(z,i){return'<li>'+['us','uk'].map(function(k)
 var big=function(k){return Math.round(R[k].s[5]+R[k].s[6])};
 $('take').textContent='About '+big('us')+'% of US men need 2XL or 3XL, against '+big('uk')+'% in the UK.';
 function clamp(e){var v=Math.round(Number(e.value));if(!isFinite(v)||e.value==='')v=Number(e.defaultValue);return Math.min(Number(e.max),Math.max(Number(e.min),v))}
-function draw(){var q=clamp($('q')),own=document.querySelector('[name=m]:checked').value==='own',say=[];
+function draw(){var q=clamp($('q')),own=document.querySelector('[name=m]:checked').value==='own',lost=0;
  $('regs').innerHTML=['us','uk'].map(function(k){var need=split(R[k].s,q),ord=own?need:split(same,q),mx=Math.max.apply(null,split(R.uk.s,q).concat(split(R.us.s,q)))*1.08,miss=0;
   var rows=Z.map(function(z,i){var d=ord[i]-need[i];if(d<0)miss-=d;
    return'<div class="row"><b>'+z+'</b><div class="trk" aria-hidden="true"><i class="'+k+'" style="width:'+(need[i]/mx*100).toFixed(2)+'%"></i><u style="left:'+(ord[i]/mx*100).toFixed(2)+'%"></u></div><span class="d'+(d<0?' sh':'')+'">'+(d<0?fmt(-d)+' short':d>0?fmt(d)+' left over':'matched')+'</span></div>'}).join('');
-  say.push(R[k].n+': '+fmt(miss)+' fans miss their size.');
-  return'<div class="reg"><h3>'+R[k].n+'<span>'+fmt(q)+' ordered</span></h3><p class="big">'+fmt(miss)+'</p><p class="soft">fans miss their size, and as many T-shirts are left over</p>'+rows+'</div>'}).join('');
- $('say').textContent=say.join(' ')}
+  lost+=miss;
+  return'<div class="reg"><h3>'+R[k].n+'<span>'+fmt(q)+' ordered</span></h3><p class="big">'+fmt(miss)+'</p><p class="soft">fans miss their size, and '+(miss?'as many':'no')+' T-shirts are left over</p>'+rows+'</div>'}).join('');
+ $('tryT').innerHTML=own?'Each region gets its own size split, so every fan finds their size.':'Both regions get the same size split, so <b>'+fmt(lost)+' fans</b> miss their size.';
+ $('go').textContent=own?'Back to one split':'Split by region';$('go').className=own?'alt':''}
+/* the button in the strip: switch the split, then bring both regions' numbers into view */
+$('go').addEventListener('click',function(){var o=document.querySelector('[name=m]:checked').value==='own',a=$('regs').getBoundingClientRect(),b;
+ document.querySelector('[name=m][value='+(o?'same':'own')+']').checked=true;draw();b=$('regs').lastChild.querySelector('.big').getBoundingClientRect();
+ if(b.bottom>innerHeight)scrollTo({top:scrollY+document.querySelector('.ctl').getBoundingClientRect().top-12,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 function calc(){var s=clamp($('sold')),w=clamp($('wk')),n=Math.min(w,clamp($('ins'))),t=Math.round(s/n*w);
  $('out').textContent=n>=w?'It never sold out, so sales of '+fmt(s)+' are the demand.':'About '+fmt(t)+' fans wanted it, so '+fmt(t-s)+' missed out.'}
 document.querySelectorAll('[name=m]').forEach(function(r){r.addEventListener('change',draw)});
@@ -156,5 +160,6 @@ document.querySelectorAll('input[type=number]').forEach(function(e){e.addEventLi
 draw();calc();
 })();
 </script>
+<script src="../assets/start.js"></script>
 </body>
 </html>

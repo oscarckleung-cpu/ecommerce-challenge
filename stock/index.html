@@ -193,7 +193,7 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 <p class="lede">The Mercedes F1 team’s UK and US stores, compared size by size on 23 December 2026: 181 products, 811 sizes.</p>
 </header>
 
-<div class="try js"><span class="k">Try this</span><p><b>Choose a bar</b> to list the products behind it, or <b>search for a product</b> you know.</p></div>
+<div class="try js"><span class="k">Try this</span><p>See the products behind those 198 sizes, or <b>choose any bar</b> below.</p><div class="do"><button type="button" id="go">Show the products</button></div></div>
 
 <section id="picture" aria-labelledby="pic-h">
 <h2 id="pic-h">Where the 811 sizes were in stock</h2>
@@ -227,7 +227,7 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 <option value="usfull">Fully in stock in the US</option>
 </select></div>
 <div class="f"><label for="sort">Sort by</label><select id="sort" name="sort">
-<option value="cover">Most sizes the UK could cover</option>
+<option value="cover" id="most">Most sizes the UK could cover</option>
 <option value="name">Name A to Z</option>
 <option value="price">US price high to low</option>
 </select></div>
@@ -373,6 +373,7 @@ var rows=$('rows'),count=$('count'),empty=$('empty'),pager=$('pager'),more=$('mo
     var o=document.createElement('option');o.value=r;o.textContent=r;rangeSel.appendChild(o);
   }
 });
+var MOST={cover:'Most sizes the UK could cover',bothout:'Most sizes sold out in both',bothin:'Most sizes in stock in both',usonly:'Most sizes in the US only'};
 var TEST={
   cover:function(p){return p.n.cover>0},
   bothout:function(p){return p.n.bothout>0},
@@ -382,7 +383,8 @@ var TEST={
 };
 function byName(a,b){return a.key<b.key?-1:a.key>b.key?1:a.h<b.h?-1:a.h>b.h?1:0}
 var SORT={
-  cover:function(a,b){return b.n.cover-a.n.cover||byName(a,b)},
+  /* the products with most sizes in the group being shown come first */
+  cover:function(a,b){var k=tot[statusSel.value]?statusSel.value:'cover';return b.n[k]-a.n[k]||byName(a,b)},
   name:byName,
   price:function(a,b){return b.usd-a.usd||byName(a,b)}
 };
@@ -450,7 +452,9 @@ function apply(){
   rows.hidden=!found.length;
   empty.hidden=found.length>0;
   n=found.length;
-  setText(count,words.length||r||s?n+' of '+TOTAL+(n===1?' products matches':' products match'):TOTAL+' products');
+  var z=tot[s]?found.reduce(function(a,p){return a+p.n[s]},0):0;
+  setText($('most'),MOST[s]||MOST.cover);
+  setText(count,z?z+(z===1?' size in ':' sizes in ')+n+(n===1?' product':' products'):words.length||r||s?n+' of '+TOTAL+(n===1?' products matches':' products match'):TOTAL+' products');
   idle(resetBtn,q.value===''&&!r&&!s&&sortSel.value==='cover');
   setText(say,'');
   add();
@@ -475,12 +479,13 @@ more.addEventListener('click',function(){
 
 /* a group label in the picture sets the status filter, clears the others and moves to the list */
 var calm=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
-Array.prototype.forEach.call(document.querySelectorAll('.blkb'),function(b){
+Array.prototype.forEach.call(document.querySelectorAll('.blkb,#go'),function(b){
   b.addEventListener('click',function(){
-    q.value='';rangeSel.value='';statusSel.value=b.getAttribute('data-status');
+    q.value='';rangeSel.value='';sortSel.value='cover';statusSel.value=b.getAttribute('data-status')||'cover';
     apply();
     $('list-h').focus({preventScroll:true});
-    $('list').scrollIntoView({behavior:calm&&calm.matches?'auto':'smooth',block:'start'});
+    /* on a phone the filters fill the screen, so go straight to the count and the first products */
+    (window.innerWidth<700?count.parentNode:$('list')).scrollIntoView({behavior:calm&&calm.matches?'auto':'smooth',block:'start'});
   });
 });
 
@@ -501,5 +506,6 @@ apply();
 window.addEventListener('pageshow',function(){if(stateKey()!==applied)apply()});
 })();
 </script>
+<script src="../assets/start.js"></script>
 </body>
 </html>
