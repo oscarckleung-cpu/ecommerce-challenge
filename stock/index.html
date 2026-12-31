@@ -73,21 +73,24 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 main select,main input{font:16px/1.2 Inter,system-ui,sans-serif;width:100%;min-height:44px;padding:0 12px;border-radius:2px;border:1px solid var(--mid);background:var(--bg);color:var(--ink)}
 main select:hover,main input:hover{border-color:var(--ink)}
 
-/* picture: one square per size */
-.pic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;--s:10px}
-.grp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;align-content:start}
-.grp h3{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:10px;border-top:1px solid var(--ink);font:600 14px/1.3 Inter,system-ui,sans-serif;letter-spacing:0}
+/* picture: one bar per group, all on one scale */
+.pic{display:grid;gap:22px}
+.grp h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:10px;border-top:1px solid var(--ink);font:600 14px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;margin-bottom:4px}
 .grp h3 span{font-weight:400;color:var(--soft);font-variant-numeric:tabular-nums}
-.blkb{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 12px;text-align:left}
-.blkb b{font:600 24px/1 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums;min-width:1.9em}
-.blkb .l{flex:1;font-weight:500;line-height:1.3;text-wrap:balance}
-.sq{display:grid;grid-template-columns:repeat(auto-fill,var(--s));gap:2px;margin-top:10px}
-.sq i{display:block;width:var(--s);height:var(--s);background:var(--mid)}
-.sq.t i{background:var(--teal)}
-.sq.k i{background:var(--ink)}
-.sq.o i{background:none;border:1px solid var(--ink)}
-@media(max-width:900px){.pic{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.grp{grid-template-columns:minmax(0,1fr)}.pic{--s:8px}}
+main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap:4px 16px;align-items:center;width:100%;min-height:52px;padding:6px 8px 6px 0;text-align:left;border:0}
+.blkb .l{font-weight:500;line-height:1.3}
+.blkb .v{display:flex;align-items:center;gap:10px}
+.blkb .bar1{height:28px;background:var(--mid);width:calc((100% - 60px)*var(--w));transition:width .3s}
+.blkb b{font:600 22px/1 "Inter Tight",Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.blkb[data-status=cover] .bar1{background:var(--teal)}
+@media(max-width:640px){main button.blkb{grid-template-columns:minmax(0,1fr) 12px}.blkb .v{grid-row:2;grid-column:1/-1}}
+/* sold out by size */
+.bys{display:grid;gap:6px;margin:14px 0 0;padding:0;list-style:none;max-width:900px}
+.bys li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--rule)}
+.bys li>b{font-weight:600}
+.bys .r{display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.2}
+.bys .r span{white-space:nowrap}.bys .r i{height:13px;background:var(--mid);width:calc((100% - 118px)*var(--w))}.bys .r.k i{background:var(--teal)}
+.lg{list-style:none;display:flex;gap:6px 20px;flex-wrap:wrap;padding:0;margin:0;font-size:14px}.lg li{display:flex;align-items:center;gap:7px}.lg i{width:12px;height:12px;background:var(--mid)}.lg .k{background:var(--teal)}
 
 /* controls */
 .ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.6fr) minmax(0,1.6fr) minmax(0,1.4fr) auto;gap:12px 14px;align-items:end;padding:6px 0 16px}
@@ -167,7 +170,7 @@ main select:hover,main input:hover{border-color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
-<noscript><style>#ctl,.bar,#rows,.blkb .ic,.js{display:none}.blkb{pointer-events:none}</style></noscript>
+<noscript><style>#ctl,.bar,#rows,#bysize,.blkb .ic,.js{display:none}.blkb{pointer-events:none}</style></noscript>
 </head>
 <body>
 <nav class="sitenav" aria-label="E-commerce challenge tools"><div class="in">
@@ -189,7 +192,7 @@ main select:hover,main input:hover{border-color:var(--ink)}
 <main>
 <nav class="crumb" aria-label="Breadcrumb"><ol role="list">
 <li><a href="../">Tools</a></li>
-<li>Initiative 1: share stock between stores</li>
+<li>Initiative 1: move stock between warehouses</li>
 <li aria-current="page">Stock tracker</li>
 </ol></nav>
 
@@ -207,21 +210,26 @@ main select:hover,main input:hover{border-color:var(--ink)}
 <p class="note">A size in stock tells you it can be sold, not how many are left. The store pages do not show quantities.</p>
 
 <section id="picture" aria-labelledby="pic-h">
-<h2 id="pic-h">All 811 sizes, one square each</h2>
-<p class="sub">Each square is one size of one product. <span class="js">Choose a group to see its products in the list below.</span></p>
-<p class="vh" id="pic-alt">Chart of 811 squares in four groups. 198 sizes were in stock in the UK and sold out in the US. 433 were sold out in both stores. 148 were in stock in both stores. 32 were in stock in the US only.</p>
-<div class="pic" role="group" aria-labelledby="pic-h" aria-describedby="pic-alt">
-<div class="grp">
-<h3>Sold out in the US <span><span id="n-usout">631</span> sizes</span></h3>
-<div class="blk"><button type="button" class="blkb" data-status="cover"><b id="n-cover">198</b><span class="vh"> sizes: </span><span class="l">In stock in the UK, sold out in the US</span><span class="vh js">. Show these products in the list.</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button><div class="sq t" id="sq-cover" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="blk"><button type="button" class="blkb" data-status="bothout"><b id="n-bothout">433</b><span class="vh"> sizes: </span><span class="l">Sold out in both</span><span class="vh js">. Show these products in the list.</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button><div class="sq" id="sq-bothout" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<h2 id="pic-h">Where the 811 sizes were in stock</h2>
+<p class="sub">The teal bar is the opportunity: sizes the US had sold out while the UK still had them. <span class="js">Choose a bar to see its products in the list below.</span></p>
+<div class="pic" role="group" aria-labelledby="pic-h">
+<div class="grp"><h3>Sold out in the US <span><span id="n-usout">631</span> sizes</span></h3>
+<button type="button" class="blkb" data-status="cover"><span class="l">In stock in the UK</span><span class="v"><span class="bar1" id="bar-cover" style="--w:0.4573"></span><b id="n-cover">198</b><span class="vh"> sizes</span></span><span class="vh js">. Show these products in the list.</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button>
+<button type="button" class="blkb" data-status="bothout"><span class="l">Sold out in the UK too</span><span class="v"><span class="bar1" id="bar-bothout" style="--w:1.0000"></span><b id="n-bothout">433</b><span class="vh"> sizes</span></span><span class="vh js">. Show these products in the list.</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button>
 </div>
-<div class="grp">
-<h3>In stock in the US <span><span id="n-usin">180</span> sizes</span></h3>
-<div class="blk"><button type="button" class="blkb" data-status="bothin"><b id="n-bothin">148</b><span class="vh"> sizes: </span><span class="l">In stock in both</span><span class="vh js">. Show these products in the list.</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button><div class="sq k" id="sq-bothin" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="blk"><button type="button" class="blkb" data-status="usonly"><b id="n-usonly">32</b><span class="vh"> sizes: </span><span class="l">In stock in the US only</span><span class="vh js">. Show these products in the list.</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button><div class="sq o" id="sq-usonly" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="grp"><h3>In stock in the US <span><span id="n-usin">180</span> sizes</span></h3>
+<button type="button" class="blkb" data-status="bothin"><span class="l">In stock in the UK too</span><span class="v"><span class="bar1" id="bar-bothin" style="--w:0.3418"></span><b id="n-bothin">148</b><span class="vh"> sizes</span></span><span class="vh js">. Show these products in the list.</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button>
+<button type="button" class="blkb" data-status="usonly"><span class="l">Sold out in the UK</span><span class="v"><span class="bar1" id="bar-usonly" style="--w:0.0739"></span><b id="n-usonly">32</b><span class="vh"> sizes</span></span><span class="vh js">. Show these products in the list.</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button>
 </div>
 </div>
+</section>
+
+<section id="bysize" aria-labelledby="bys-h">
+<h2 id="bys-h">Which sizes were sold out</h2>
+<p class="sub">Share of the products in each size that were sold out, for clothing sold in letter sizes.</p>
+<ul class="lg" role="list"><li><i></i>US store</li><li><i class="k"></i>UK store</li></ul>
+<ul class="bys" id="bys" role="list"></ul>
+<p class="note">Sold out can mean strong demand or a small order. The <a href="../forecast/">demand forecast</a> looks at which sizes each region is likely to need.</p>
 </section>
 
 <section id="list" aria-labelledby="list-h">
@@ -281,7 +289,7 @@ main select:hover,main input:hover{border-color:var(--ink)}
 <h3>What the figures mean</h3>
 <ul>
 <li>Sold out in the US: 631 of the 811 sizes could not be bought on the US store.</li>
-<li>In stock in the UK: 198 of those 631 could be bought on the UK store at the same moment. These are the sizes the UK could cover, and where sharing stock between the stores could help.</li>
+<li>In stock in the UK: 198 of those 631 could be bought on the UK store at the same moment. These are the sizes the UK could cover, and where moving stock to the US warehouse could help.</li>
 <li>Value at US prices: one of each of the 198 sizes, at the price the US store showed that day, comes to $18,941. It shows the scale. It is not a forecast.</li>
 <li>Prices are the ones each store showed that day, in pounds on the UK store and US dollars on the US store. Where a store showed a reduced price, its regular price is struck through.</li>
 <li>Range comes from the stores' own product labels. Some products have none, and some caps are listed as both Unisex and Kids.</li>
@@ -360,12 +368,14 @@ P.forEach(function(p){
   p.rs=p.r?p.r.split(', '):[];
 });
 
-/* picture: counts and one square per size (already in the page; redrawn only if the data says otherwise) */
-GROUPS.forEach(function(k){
-  var sq=$('sq-'+k);
-  setText($('n-'+k),tot[k]);
-  if(sq.children.length!==tot[k])sq.innerHTML=new Array(tot[k]+1).join('<i></i>');
-});
+/* picture: counts and one bar per group */
+var TOP=Math.max.apply(null,GROUPS.map(function(k){return tot[k]}));
+GROUPS.forEach(function(k){setText($('n-'+k),tot[k]);$('bar-'+k).style.setProperty('--w',tot[k]/TOP)});
+$('bys').innerHTML=['XS','S','M','L','XL','2XL','3XL'].map(function(z){
+  var n=0,u=0,s=0;
+  P.forEach(function(p){var i=p.z.indexOf(z);if(i<0)return;n++;if(p.uk.charAt(i)!=='1')u++;if(p.us.charAt(i)!=='1')s++});
+  function row(c,l,v){return '<div class="r'+c+'"><span class="vh">'+l+' </span><i style="--w:'+v/n+'"></i><span>'+Math.round(v/n*100)+'% ('+v+' of '+n+')</span></div>'}
+  return '<li><b>'+z+'</b><div>'+row('','US',s)+row(' k','UK',u)+'</div></li>'}).join('');
 setText($('n-usout'),tot.cover+tot.bothout);
 setText($('n-usin'),tot.bothin+tot.usonly);
 

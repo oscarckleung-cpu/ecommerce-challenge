@@ -486,7 +486,7 @@ function renderStaff(){
     </tbody></table></div></div>
    <div class="blk"><h2>Purchases during the hold</h2><p class="sub">Cumulative. Line ends at ${fmt(finalC)} if half of the holds buy.</p><svg class="chart" id="chart" role="img" aria-label="Purchases rise quickly in the first hours, then level off"></svg></div>
   </div>
-  <div class="blk"><div class="bh"><h2>Stock by size</h2>${SIZES.some(s=>sizeD[s][win]>STOCK[s])?`<span class="act" style="font-size:13px"><a href="${FORECAST}" title="The forecast page plans a reorder for another product, the Winner's tee 2026.">See an example reorder in the demand forecast</a></span>`:''}</div>
+  <div class="blk"><div class="bh"><h2>Stock by size</h2>${SIZES.some(s=>sizeD[s][win]>STOCK[s])?`<span class="act" style="font-size:13px"><a href="${FORECAST}" title="The forecast page estimates which sizes each region needs.">See the size split by region in the demand forecast</a></span>`:''}</div>
    <div class="scroll"><table class="stk"><thead><tr><th>Size</th><th>${DRIVERS[0].last}</th><th>${DRIVERS[1].last}</th><th>Drop stock</th><th>Held if ${fd.last} wins</th><th>Short</th><th class="w">Held vs stock</th></tr></thead><tbody>
    ${SIZES.map(s=>{const w=sizeD[s][win],k=STOCK[s],sh=Math.max(0,w-k);return `<tr><td>${s}</td><td>${fmt(sizeD[s].ant)}</td><td>${fmt(sizeD[s].rus)}</td><td>${fmt(k)}</td><td>${fmt(held[s])}</td><td class="${sh?'bad':''}">${sh?fmt(sh):'–'}</td><td class="w"><div class="bar"><i style="width:${Math.min(100,w/k*100)}%${sh?';background:var(--red)':''}"></i></div></td></tr>`}).join('')}
    </tbody></table></div></div>

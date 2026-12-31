@@ -53,25 +53,20 @@ nav.views a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
 @keyframes vin{from{opacity:0;transform:translateY(6px)}}
 .play{display:grid;grid-template-columns:360px minmax(0,1fr);gap:56px;align-items:start}
 .side{position:sticky;top:16px}
-.lanyard{display:block;width:150px;height:96px;margin:-30px auto -8px;position:relative;z-index:1}
 .passw{perspective:1400px}
 .pass{position:relative;background:var(--pass);border:1px solid var(--rule);border-radius:4px;transform-origin:50% -60px;box-shadow:0 18px 30px -22px rgba(0,0,0,.45),0 2px 4px -2px rgba(0,0,0,.12)}
-.pass .slot{position:absolute;left:50%;top:10px;width:46px;height:7px;margin-left:-23px;border-radius:4px;background:#2a2a2a;z-index:2}
-.pass .band{background:#0a0a0a;color:#fff;padding:26px 18px 12px;border-radius:3px 3px 0 0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.pass .band{background:#0a0a0a;color:#fff;padding:14px 18px 12px;border-radius:3px 3px 0 0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .pass .band b{font:700 13px "Inter Tight",sans-serif;letter-spacing:.08em}
 .pass .band span{font-size:11px;color:#9a9a9a;letter-spacing:.04em}
 .pass .art{background:var(--q);border-bottom:1px solid var(--rule);position:relative;overflow:hidden;padding:14px 10px 8px}
 .pass .art img{position:relative;z-index:1;display:block;width:100%;height:auto}
-.pass .art i{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 7px,var(--hatch) 7px 8px)}
 .pass .body{padding:14px 18px 16px;position:relative}
 .pass .who{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .pass .lvl{font:700 44px/1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:10px 0 2px}
 .zones{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--rule);margin:12px 0}
 .zones div{padding:7px 4px;border-left:1px solid var(--rule);text-align:center}
 .zones div:first-child{border-left:0}
-.zones b{display:block;font:700 16px "Inter Tight",sans-serif}
-.zones small{display:block;font-size:10.5px;color:var(--soft);white-space:nowrap}
-.zones .off{background:repeating-linear-gradient(135deg,transparent 0 4px,var(--rule) 4px 5px)}
+.zones b{display:block;font:600 13px Inter,sans-serif;white-space:nowrap}
 .zones .off b{color:var(--soft)}
 .zones .now{box-shadow:inset 0 -2px 0 var(--teal)}
 .ptsrow{display:flex;justify-content:space-between;align-items:baseline}
@@ -79,9 +74,6 @@ nav.views a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
 .meter{height:3px;background:var(--rule);margin:8px 0 6px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--ink);transform-origin:left;transition:transform .5s var(--out)}
 .pass .gap{font-size:12.5px;color:var(--soft)}
-.code{display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
-.code svg{height:34px;width:150px;color:var(--ink)}
-.code span{font:500 11px Inter,sans-serif;color:var(--soft);letter-spacing:.06em}
 .stamp{position:absolute;right:16px;top:38px;z-index:3;border:2px solid var(--teal);color:var(--teal);background:var(--bg);font:700 12px "Inter Tight",sans-serif;letter-spacing:.08em;padding:5px 8px;transform:rotate(-8deg) scale(1.4);opacity:0;pointer-events:none}
 .stamp.on{animation:stamp .5s var(--spring) forwards}
 .stamp::before{content:"LEVEL UP"}
@@ -100,35 +92,14 @@ nav.views a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
 .q{padding:22px 0;border-bottom:1px solid var(--rule)}
 .qh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
 .qh .pts{font-size:13px;color:var(--soft);text-align:right}
-.drv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule)}
-.drv button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);min-height:54px;transition:background .15s}
-.drv button:nth-child(odd){border-right:1px solid var(--rule)}
-.drv button:nth-child(even){padding-left:14px}
-.drv button:not(:disabled):hover{background:var(--q)}
-.drv .n{font:700 17px "Inter Tight",sans-serif;text-align:right}
-.drv .nm{font-weight:500}
-.drv .tm{display:block;font-size:12.5px;color:var(--soft)}
-.drv .r{font-size:12.5px;color:var(--soft);text-align:right;display:flex;align-items:center;gap:12px}
-.drv .box{width:18px;height:18px;border:1.5px solid var(--silver);display:grid;place-items:center;transition:background .15s,border-color .15s;flex:none}
-.drv [aria-pressed=true] .box{background:var(--ink);border-color:var(--ink)}
-.drv [aria-pressed=true] .box::after{content:"";width:8px;height:4px;border:2px solid var(--bg);border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
-.drv [aria-pressed=true] .nm{font-weight:700}
-.drv .ours .n{color:var(--teal)}
-.drv button:disabled{cursor:default}
-.drv .used{opacity:.4}
-.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:8px;margin:4px 0 0}
-.step{border:1px solid var(--rule);border-bottom:0;background:var(--q);display:flex;flex-direction:column;justify-content:space-between;padding:10px 10px 12px;position:relative;transition:background .2s,border-color .2s}
-.step[data-s="1"]{height:128px;order:2}.step[data-s="2"]{height:104px;order:1}.step[data-s="3"]{height:86px;order:3}
-.step .p{font:700 22px "Inter Tight",sans-serif;color:var(--soft)}
-.step .who{font:600 15px/1.2 "Inter Tight",sans-serif}
-.step .who small{display:block;font:400 12px Inter,sans-serif;color:var(--soft)}
-.step.filled{background:var(--bg);border-color:var(--ink)}
-.step.filled .p{color:var(--ink)}
-.step.land{animation:land .35s var(--spring)}
-@keyframes land{from{transform:translateY(-6px)}}
-.step .x{position:absolute;right:0;top:0;padding:10px 8px;font-size:12px;color:var(--soft);text-decoration:underline;min-height:44px}
-.podbase{height:1px;background:var(--ink);margin-bottom:14px}
-.morerow{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.top3{table-layout:fixed}
+.top3 th{padding:6px 0 8px;border-bottom:1px solid var(--ink)}.top3 th.p{width:64px;text-align:center}
+.top3 td{padding:0;height:42px}.top3 .nm{font-weight:500;font-size:15px}.top3 .tm{color:var(--soft);font-size:13px;margin-left:8px}
+.top3 td.p label{display:grid;place-items:center;height:42px;cursor:pointer}
+.top3 input{width:20px;height:20px;margin:0;accent-color:var(--ink);cursor:inherit}
+.top3 tr:hover td{background:var(--q)}.top3 tr.on .nm{font-weight:700}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.top3 .r2{width:88px;text-align:right;color:var(--soft);font-size:13px;padding-right:12px}
 select{font-size:15px;min-height:44px;border:1px solid var(--rule);border-radius:2px;background:var(--bg);padding:8px 10px;max-width:100%}
 .seg{display:inline-grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}
 .seg button{padding:10px 30px;min-height:44px;font-weight:600;transition:background .15s,color .15s}
@@ -140,7 +111,6 @@ select{font-size:15px;min-height:44px;border:1px solid var(--rule);border-radius
 .btn:disabled{opacity:.3;cursor:not-allowed}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
 .act .hint{color:var(--soft);font-size:13.5px}
-.fly{position:fixed;z-index:20;pointer-events:none;background:var(--bg);border:1px solid var(--ink);padding:6px 10px;font:600 14px "Inter Tight",sans-serif;white-space:nowrap;box-shadow:0 8px 16px -10px rgba(0,0,0,.4)}
 .replay{margin-top:30px;border-top:1px solid var(--ink);padding-top:18px}
 .rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:12px}
 .lap{font:700 30px "Inter Tight",sans-serif;margin-top:2px}
@@ -218,8 +188,8 @@ tr.me td:first-child{box-shadow:inset 2px 0 0 var(--teal)}
 footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);font-size:13px;padding:20px max(4vw,16px)}
 @media(max-width:980px){.play{grid-template-columns:minmax(0,1fr);gap:24px}.side{position:static}.passw{max-width:360px;margin:0 auto}.split,.split.eq{grid-template-columns:minmax(0,1fr);gap:36px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
- .lanyard,.pass .slot{display:none}.pass .band{padding-top:12px}.pass .lvl{font-size:36px}
- .drv{grid-template-columns:minmax(0,1fr)}.drv button:nth-child(odd){border-right:0}.drv button:nth-child(even){padding-left:0}
+ .pass .band{padding-top:12px}.pass .lvl{font-size:36px}
+ .top3 th.p{width:48px}.top3 .r2{display:none}.top3 .tm{display:block;margin:0;font-size:12px;line-height:1.2}.top3 td,.top3 td.p label{height:46px}
  .grid{grid-template-columns:minmax(0,1fr)}.rules3{grid-template-columns:minmax(0,1fr)}.rules3 div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
  .sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum div:nth-child(3){padding-left:0;border-left:0}.sum div:nth-child(n+3){border-top:1px solid var(--rule)}
  .buy{grid-template-columns:84px minmax(0,1fr)}.buy .btn{grid-column:1/-1}
@@ -261,12 +231,6 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
   <section class="view" id="v-predict" aria-label="Predict">
     <div class="play">
       <aside class="side">
-        <svg class="lanyard" viewBox="0 0 150 96" aria-hidden="true">
-          <path d="M18 0 L62 78 M132 0 L88 78" stroke="#0a0a0a" stroke-width="13"/>
-          <path d="M18 0 L62 78 M132 0 L88 78" stroke="#25d0bf" stroke-width="1.2" stroke-dasharray="7 9" opacity=".9"/>
-          <rect x="58" y="70" width="34" height="16" rx="3" fill="#c3c8cf" stroke="#8c939c"/>
-          <rect x="70" y="84" width="10" height="12" rx="2" fill="#8c939c"/>
-        </svg>
         <div class="passw"><div class="pass" id="pass" role="img" aria-label="Your fan pass"></div></div>
         <p class="sidenote">Sample fan. Your pass and points stay in this browser. <button type="button" class="again" id="again" hidden>Start over</button></p>
       </aside>
@@ -435,27 +399,24 @@ const nextTier=p=>TIERS.find(x=>x.min>p);
 const frac=p=>{const t=tierOf(p),n=nextTier(p);return n?(p-t.min)/(n.min-t.min):1};
 const fmt=n=>n.toLocaleString('en-US');
 let S;
-const blank=()=>({win:null,pod:[],fl:'',sc:null});
+const blank=()=>({pod:[null,null,null],fl:'',sc:null});
 const fresh=()=>({pts:1085,ri:0,streak:1,pick:blank(),locked:false,last:null,lastPts:0,lb:'season'});
-const isFresh=()=>S.ri===0&&S.pts===1085&&!S.locked&&!S.last&&!S.pick.win&&!S.pick.pod.length&&!S.pick.fl&&!S.pick.sc;
+const isFresh=()=>S.ri===0&&S.pts===1085&&!S.locked&&!S.last&&!S.pick.pod.some(Boolean)&&!S.pick.fl&&!S.pick.sc;
 let gen=0;   // goes up on "Start over", so anything still waiting from an earlier round stops
-function save(){try{localStorage.setItem('pole-pass-v4',JSON.stringify(S))}catch(e){}const b=$('again');if(b)b.hidden=isFresh()}
+function save(){try{localStorage.setItem('pole-pass-v5',JSON.stringify(S))}catch(e){}const b=$('again');if(b)b.hidden=isFresh()}
 
 /* pass */
-function barcode(seed){let x=seed,b='',pos=0;for(let i=0;i<46;i++){x=(x*9301+49297)%233280;const w=1+x%3;if(i%2===0)b+=`<rect x="${pos}" y="0" width="${w}" height="34" fill="currentColor"/>`;pos+=w+1}return `<svg viewBox="0 0 ${pos} 34" preserveAspectRatio="none" aria-hidden="true">${b}</svg>`}
 function passHTML(pts){
  const t=tierOf(pts),n=nextTier(pts),i=TIERS.indexOf(t);
- return `<span class="slot"></span>
- <div class="band"><b>2027 SEASON PASS</b><span>FAN · SAMPLE</span></div>
- <div class="art">${CAR}<i></i></div>
+ return `<div class="band"><b>2027 SEASON PASS</b><span>FAN · SAMPLE</span></div>
+ <div class="art">${CAR}</div>
  <div class="body">
-  <div class="who"><span class="lab">Pass level</span><span class="lab num">No. 048-2117</span></div>
+  <div class="who"><span class="lab">Pass level</span></div>
   <div class="lvl">${esc(t.k)}</div>
-  <div class="zones">${TIERS.map((z,j)=>`<div class="${j>i?'off':''}${j===i?' now':''}"><b>${z.a}</b><small>${esc(z.k)}</small></div>`).join('')}</div>
+  <div class="zones">${TIERS.map((z,j)=>`<div class="${j>i?'off':''}${j===i?' now':''}"><b>${esc(z.k)}</b></div>`).join('')}</div>
   <div class="ptsrow"><span class="lab">Points</span><strong class="num" id="passPts">${fmt(pts)}</strong></div>
   <div class="meter"><i id="meter" style="transform:scaleX(${frac(pts).toFixed(3)})"></i></div>
   <div class="gap">${n?`${fmt(n.min-pts)} to ${esc(n.k)}: ${esc(n.perk)}`:'Top level reached'}</div>
-  <div class="code">${barcode(pts%997+11)}<span>MER · 27 · ${esc(t.a)}</span></div>
   <div class="stamp" id="stamp" aria-hidden="true"></div>
  </div>`}
 function renderPass(){$('pass').innerHTML=passHTML(S.pts);$('pass').setAttribute('aria-label',`Your fan pass: ${tierOf(S.pts).k}, ${fmt(S.pts)} points`)}
@@ -478,18 +439,10 @@ function reissue(){
 /* slip */
 const race=()=>RACES[Math.min(S.ri,RACES.length-1)];
 const over=()=>S.ri>=RACES.length;   // the demo holds four races
-function drvRows(key){
+const ORD=['1st','2nd','3rd'];
+function topHTML(){
  const p=S.pick;
- return `<div class="drv" role="group" aria-label="${key==='win'?'Race winner':'Podium drivers'}">${DRIVERS.map(d=>{
-  const on=key==='win'?p.win===d.id:p.pod.includes(d.id);
-  const used=key==='pod'&&!on&&p.pod.length>=3;
-  return `<button data-k="${key}" data-v="${d.id}" aria-pressed="${on}" class="${d.ours?'ours':''}${used?' used':''}" ${S.locked?'disabled':''}>
-   <span class="n">${d.no}</span><span><span class="nm">${esc(d.n)}</span><span class="tm">${esc(d.t)}${key==='pod'&&on?` · P${p.pod.indexOf(d.id)+1}`:''}</span></span>
-   <span class="r">${key==='win'?`<span>2026 P${d.p}<br><span class="num">${d.pts} pts</span></span>`:''}<span class="box" aria-hidden="true"></span></span></button>`}).join('')}</div>`}
-function podHTML(land){
- const p=S.pick;
- return `<div class="podium">${[1,2,3].map(s=>{const id=p.pod[s-1],d=id&&drv(id);
-  return `<div class="step${d?' filled':''}${land===s?' land':''}" data-s="${s}" id="step${s}"><span class="p">P${s}</span>${d?`<span class="who">${esc(d.n)}<small>${esc(d.t)}</small></span>${S.locked?'':`<button class="x" data-clear="${s}" aria-label="Remove ${esc(d.n)} from P${s}">Remove</button>`}`:`<span class="who" style="color:var(--soft);font-weight:400;font-size:13px;font-family:Inter">Empty</span>`}</div>`}).join('')}</div><div class="podbase"></div>`}
+ return `<table class="top3"><caption class="vh">One driver for each place</caption><thead><tr><th scope="col">Driver</th><th scope="col" class="r2">2026 points</th>${ORD.map(o=>`<th scope="col" class="p">${o}</th>`).join('')}</tr></thead><tbody>${[...GRID].sort((a,b)=>b.pts-a.pts).map(d=>`<tr class="${p.pod.includes(d.id)?'on':''}"><td><span class="nm">${esc(d.n)}</span><span class="tm">${esc(d.t)}</span></td><td class="r2">${d.pts}</td>${ORD.map((o,i)=>`<td class="p"><label><input type="radio" name="p${i}" id="p${i}-${d.id}" value="${d.id}" ${p.pod[i]===d.id?'checked':''} ${S.locked?'disabled':''} aria-label="${esc(d.n)}, ${o}"></label></td>`).join('')}</tr>`).join('')}</tbody></table>`}
 function renderEnd(){
  const t=tierOf(S.pts),n=nextTier(S.pts);
  $('slip').innerHTML=`
@@ -498,47 +451,28 @@ function renderEnd(){
  <div class="act"><button class="btn" id="againEnd">Start over</button><a class="btn ghost" href="#drops">See what your level opens</a></div></div>`;
 }
 /* The slip is redrawn after every pick. Keyboard focus goes back to the control that was in use (or to "want"). */
-function renderSlip(land,want){
- morePending=false;
+function renderSlip(want){
  if(over()){renderEnd();return}
  const a=document.activeElement,had=!!a&&$('slip').contains(a);
  const key=want||(had?(a.id?'#'+a.id:a.dataset.k?`button[data-k="${a.dataset.k}"][data-v="${a.dataset.v}"]`:''):'');
  const r=race(),p=S.pick;
- const left=4-[p.win,p.pod.length===3,p.fl,p.sc].filter(Boolean).length;
- const others=GRID.filter(d=>!DRIVERS.includes(d));
+ const left=3-[p.pod.every(Boolean),p.fl,p.sc].filter(Boolean).length;
  $('slip').innerHTML=`
  <div class="race"><div><span class="lab">Round ${r.r} of 24${r.sprint?' · Sprint weekend':''}</span><h2>${esc(r.name)}</h2><p class="meta">${esc(r.place)} · ${esc(r.dates)} · ${r.laps} laps</p></div>
  <div class="closes">${S.locked?'<span class="live still">Picks locked</span>':`<span class="lab">Picks close</span><b>${esc(r.lock)}, before qualifying</b>`}</div></div>
- <div class="q"><div class="qh"><h3>Race winner</h3><span class="pts">25 points</span></div>${drvRows('win')}
-  <p class="note" style="margin-top:10px">Car numbers are 2026 race numbers. 2026 finishing positions and points are real.</p></div>
- <div class="q"><div class="qh"><h3>Podium, in order</h3><span class="pts">10 per exact spot, 4 if on the podium</span></div>
-  ${podHTML(land)}
-  ${drvRows('pod')}
-  <div class="morerow"><label for="more" class="note" id="moreLab">Someone else on the podium?</label><select id="more" ${S.locked||p.pod.length>=3?'disabled':''}><option value="">Rest of the grid</option>${others.map(d=>`<option value="${d.id}" ${p.pod.includes(d.id)?'disabled':''}>${esc(d.n)} · ${esc(d.t)}</option>`).join('')}</select></div>
-  ${p.win&&p.pod[0]&&p.win!==p.pod[0]?`<p class="note" style="margin-top:10px">Your race winner is ${esc(drv(p.win).n)} and your P1 is ${esc(drv(p.pod[0]).n)}. The two picks are scored separately, so only one of them can be right.</p>`:''}</div>
+ <div class="q"><div class="qh"><h3>Pick your top three</h3><span class="pts">One driver for each place</span></div>
+  ${topHTML()}
+  <p class="note" style="margin-top:10px">25 points for the winner, 10 for 2nd or 3rd, and 4 for the right driver in the wrong place.</p></div>
  <div class="q"><div class="qh"><h3><label for="fl">Fastest lap</label></h3><span class="pts">10 points</span></div>
   <select id="fl" ${S.locked?'disabled':''}><option value="">Choose a driver</option>${GRID.map(d=>`<option value="${d.id}" ${p.fl===d.id?'selected':''}>${esc(d.n)} · ${esc(d.t)}</option>`).join('')}</select></div>
  <div class="q"><div class="qh"><h3>Safety car during the race</h3><span class="pts">5 points</span></div>
   <div class="seg" role="group" aria-label="Safety car">${['Yes','No'].map(v=>`<button data-k="sc" data-v="${v}" aria-pressed="${p.sc===v}" ${S.locked?'disabled':''}>${v}</button>`).join('')}</div></div>
  <div class="act">${S.locked
    ?`<button class="btn" id="run">Replay the race</button><button class="btn ghost" id="edit">Change picks</button><span class="hint">Demo replay. In the live game, results arrive after the flag on ${esc(r.flag)}.</span>`
-   :`<button class="btn" id="lockBtn" ${left?'disabled':''}>Lock picks</button><span class="hint">${left?`${left} of 4 still to choose`:'Locking before Friday adds 5 points.'}</span>`}</div>
+   :`<button class="btn" id="lockBtn" ${left?'disabled':''}>Lock picks</button><span class="hint">${left?`${left} of 3 questions still to answer`:'Locking before Friday adds 5 points.'}</span>`}</div>
  <div id="replay"></div>`;
  if(key||had){const n=(key&&$('slip').querySelector(key))||$('slip').querySelector(S.locked?'#run':'#lockBtn');if(n&&!n.disabled)n.focus({preventScroll:true})}
 }
-/* A podium pick flies to its box. The pick itself counts from the click; land() finishes a flight at once. */
-let flight=null;
-function land(){if(!flight)return;const f=flight;flight=null;f.an.onfinish=null;f.an.cancel();f.el.remove();f.done()}
-function flyTo(fromEl,toEl,text,done){
- if(RM.matches||!fromEl||!toEl){done();return}
- const a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect();
- const f=document.createElement('div');f.className='fly';f.textContent=text;document.body.appendChild(f);
- f.style.left=a.left+40+'px';f.style.top=a.top+a.height/2-17+'px';
- const dx=b.left+9-(a.left+40),dy=b.bottom-48-(a.top+a.height/2-17);
- const an=f.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx}px,${dy}px) scale(.96)`}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'});
- flight={an,el:f,done};an.onfinish=land;
-}
-
 /* race */
 function simulate(){
  const pool=[...GRID],res=[],w=d=>d.pts+15;
@@ -549,8 +483,7 @@ function simulate(){
  return{res,fl,sc,grid};
 }
 function scoreLines(p,R){
- const L=[[`Winner: ${drv(R.res[0]).n}`,`you picked ${drv(p.win).n}`,p.win===R.res[0]?25:0]];
- p.pod.forEach((id,i)=>{const at=R.res.indexOf(id);L.push([`P${i+1}: ${drv(id).n}`,`finished P${at+1}`,R.res[i]===id?10:at<3?4:0])});
+ const L=p.pod.map((id,i)=>{const at=R.res.indexOf(id),hit=at===i;return[`${ORD[i]}: ${drv(id).n}`,`finished P${at+1}`,hit?(i?10:25):at<3?4:0]});
  L.push([`Fastest lap: ${drv(R.fl).n}`,`you picked ${drv(p.fl).n}`,p.fl===R.fl?10:0]);
  L.push([`Safety car: ${R.sc}`,`you said ${p.sc}`,p.sc===R.sc?5:0]);
  L.push(['Locked before Friday','early pick',5]);
@@ -572,7 +505,7 @@ function playReplay(instant){
  $('slip').querySelectorAll('button,select').forEach(b=>b.disabled=true);
  box.innerHTML=`<div class="replay"><div class="rhead"><div><span class="lab">Replay · ${esc(L.name)}</span><div class="lap num" id="lapN">Lap 1 <small>of ${L.laps}</small></div></div><span class="live" id="liveTag">Live timing</span></div>
  <div class="tower" id="tower" style="height:${10*38}px"></div><p class="note" style="margin-top:8px">Simulated result, weighted by 2026 points.</p></div><div id="after"></div>`;
- const picks=[L.pick.win,...L.pick.pod];
+ const picks=L.pick.pod;
  const ids=[...new Set([...R.res.slice(0,10),...R.grid.slice(0,12)])];
  const tw=$('tower');
  tw.innerHTML=ids.map(id=>{const d=drv(id);return `<div class="row${d.ours?' ours':''}${picks.includes(id)?' pick':''}" data-id="${id}"><span class="ps num"></span><span class="no">${d.no??''}</span><span>${esc(d.n)}</span><span class="tm hidep">${esc(d.t)}</span></div>`}).join('');
@@ -677,7 +610,7 @@ function route(){
 
 const toSlip=()=>{if($('slip').getBoundingClientRect().top<0)$('slip').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})};
 function again(){
- gen++;land();S=fresh();save();
+ gen++;S=fresh();save();
  renderPass();renderSlip();renderLB();renderDrops();toSlip();dropIn();
 }
 let hit={t:-1e9,x:0,y:0};
@@ -690,50 +623,24 @@ document.addEventListener('click',e=>{
  if(b.id==='again'||b.id==='againEnd'){again();return}
  if(b.id==='lb-season'||b.id==='lb-round'){S.lb=b.id==='lb-season'?'season':'round';renderLB();save();return}
  if(!$('slip').contains(b))return;
- land();
  const p=S.pick;
- if(b.dataset.k==='win'&&!S.locked){p.win=b.dataset.v;renderSlip();save();return}
- if(b.dataset.k==='pod'&&!S.locked){
-  const id=b.dataset.v,i=p.pod.indexOf(id);
-  if(i>=0){p.pod.splice(i,1);renderSlip();save();return}
-  if(p.pod.length>=3)return;
-  /* the pick counts from the click, so a quick second click cannot add the same driver twice, or a fourth driver */
-  p.pod.push(id);save();const slot=p.pod.length;
-  flyTo($('slip').querySelector(`button[data-k="pod"][data-v="${id}"]`),$('step'+slot),drv(id).n,()=>renderSlip(slot));return}
- if(b.dataset.clear){const id=p.pod[+b.dataset.clear-1];p.pod.splice(+b.dataset.clear-1,1);renderSlip(0,`button[data-k="pod"][data-v="${id}"]`);save();return}
  if(b.dataset.k==='sc'&&!S.locked){p.sc=b.dataset.v;renderSlip();save();return}
  if(b.id==='lockBtn'){S.locked=true;renderSlip();save();return}
  if(b.id==='edit'){S.locked=false;renderSlip();save();return}
  if(b.id==='run'){runRace();return}
- if(b.id==='next'){S.ri++;S.locked=false;S.pick=blank();S.show=false;save();renderSlip(0,'button[data-k="win"]');renderDrops();toSlip();return}
+ if(b.id==='next'){S.ri++;S.locked=false;S.pick=blank();S.show=false;save();renderSlip('#p0-ant');renderDrops();toSlip();return}
 });
-/* Lists. With the keyboard, arrow keys and typing move through the closed "rest of the grid" list,
-   so the driver is added on Enter or on leaving the list, not on every key. A choice made with the mouse is added at once. */
-let moreKey={k:'',t:-1e9},morePending=false;
-function addMore(left){
- const m=$('more'),p=S.pick;morePending=false;
- if(!m||!m.value||S.locked||p.pod.length>=3||p.pod.includes(m.value))return;
- land();p.pod.push(m.value);save();renderSlip(p.pod.length,left?'':p.pod.length>=3?'#fl':'#more');
-}
-document.addEventListener('keydown',e=>{
- if(e.target.id!=='more')return;
- moreKey={k:e.key,t:e.timeStamp};
- if(e.key==='Enter'&&morePending){e.preventDefault();addMore()}
-});
+/* One driver for each place: choosing a driver who already has a place moves them. */
 document.addEventListener('change',e=>{
- const p=S.pick;
- if(e.target.id==='fl'){land();p.fl=e.target.value;renderSlip();save()}
- if(e.target.id==='more'){
-  const byKey=e.timeStamp-moreKey.t<120&&moreKey.k!=='Enter'&&moreKey.k!==' ';
-  if(byKey&&e.target.value){morePending=true;$('moreLab').textContent='Press Enter to add this driver'}
-  else addMore()}
+ const p=S.pick,x=e.target;
+ if(x.id==='fl'){p.fl=x.value;renderSlip();save()}
+ if(x.type==='radio'&&/^p[012]$/.test(x.name)&&!S.locked){const i=+x.name[1];p.pod=p.pod.map((id,j)=>j===i?x.value:id===x.value?null:id);renderSlip();save()}
 });
-document.addEventListener('focusout',e=>{if(e.target.id==='more'&&morePending)setTimeout(()=>addMore(true),0)});
 addEventListener('hashchange',route);
 
 function start(d){
- S=d&&d.pick&&Array.isArray(d.pick.pod)?d:null;
- if(!S){try{const x=JSON.parse(localStorage.getItem('pole-pass-v4'));if(x&&x.pick&&Array.isArray(x.pick.pod))S=x}catch(e){}}
+ S=d&&d.pick&&d.pick.pod&&d.pick.pod.length===3?d:null;
+ if(!S){try{const x=JSON.parse(localStorage.getItem('pole-pass-v5'));if(x&&x.pick&&x.pick.pod&&x.pick.pod.length===3)S=x}catch(e){}}
  if(!S)S=fresh();
  renderPass();renderSlip();renderLB();renderDrops();renderStore();route();dropIn();
  $('again').hidden=isFresh();

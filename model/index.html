@@ -151,6 +151,7 @@ main tfoot th,main tfoot td{border-bottom:0;border-top:1px solid var(--ink)}
 .inp{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab num" "sl sl" "lbh lbh" "src src";column-gap:16px;row-gap:2px;align-items:center;padding:12px 0 15px;border-bottom:1px solid var(--rule)}
 .lab{grid-area:lab;font-weight:500}
 .sl{grid-area:sl;position:relative;z-index:0}
+.inp.fix{min-height:54px}.fix .sl input,.fix .ticks,.fix .num{display:none!important}main .fixv{margin:0;color:var(--soft);font-size:14px}
 .num{grid-area:num;display:flex;align-items:center;gap:8px}
 .lbh{grid-area:lbh;display:flex;flex-wrap:wrap;gap:2px 18px;margin:0;font-size:13px}
 .lbh div{display:flex;gap:5px;align-items:baseline}
@@ -310,7 +311,7 @@ main p.src{align-self:center}
 <main class="wrap" id="main">
 <nav class="crumb" aria-label="Breadcrumb"><a href="../">Tools</a> / <span aria-current="page">Impact model</span></nav>
 <h1>Base case: about $372,000 of added sales and $141,000 of contribution in a full year</h1>
-<p class="lede">An illustrative estimate. Every volume and margin on this page is my assumption, not a team figure. Change any input and the totals update.</p>
+<p class="lede">An illustrative estimate. Every volume and margin on this page is my assumption, not a team figure. Move an input within its range and the totals update.</p>
 <p class="lede2">The model covers one full year, in US dollars, with all five initiatives running, so the first year would come in lower. Four inputs are counts and prices from the <a href="../stock/">stock tracker</a> snapshot of the public stores on 23 December 2026, and they are tagged Store snapshot. The two prices are the typical (median) price of those sizes, because a few pieces at $200 or more lift the average. Every other input is tagged Assumption.</p>
 <noscript><p>This page needs JavaScript to recalculate. The base case is about $372,000 of added sales and $141,000 of contribution in a full year, and the full model is in the <a href="../files/initiative-model.xlsx">workbook (Excel)</a>.</p></noscript>
 
@@ -353,7 +354,8 @@ main p.src{align-self:center}
 
 <section class="blk" id="inputs" aria-labelledby="h-in">
 <h2 id="h-in">Inputs and results, initiative by initiative</h2>
-<p class="sub">Each input has a slider and a number box. The marks under a slider show its low, base and high values, and the tall mark is the base. Each note says where the number comes from.</p>
+<p class="sub">Each slider runs from its low case to its high case, and the tall mark is the base. The note beside it says where the number comes from.</p>
+<p class="sub"><b>Why prices are fixed.</b> Raising a price here would only show more sales. In the store some fans would stop buying, and I do not know how many, so prices stay at what the store charged on 23 December 2026.</p>
 <div id="sections"></div>
 </section>
 
@@ -370,7 +372,7 @@ main p.src{align-self:center}
 </section>
 
 <section class="blk" id="us-cost" aria-labelledby="h-us">
-<h2 id="h-us">Why initiative 1 moves stock in bulk</h2>
+<h2 id="h-us">Why Initiative 1 moves stock in bulk</h2>
 <p class="sub">What it costs to get one typical item from UK stock to a US customer, sent two ways. This is my estimate. The starting inputs describe the typical (median) item among the 198 sizes in initiative 1: $75.00 and 0.258&nbsp;kg.</p>
 <div class="cgrid c2">
 <div>
@@ -498,15 +500,17 @@ const INPUTS=[
 {id:'d4',g:4,k:'n',u:'fans',lo:300,base:1000,hi:2500,min:0,max:5000,step:50,tag:'a',label:'Pass holders with an early window at each drop',note:'My assumption. The number of fans who play the predictor is not public.'},
 {id:'a4',g:4,k:'n',u:'drops',lo:6,base:12,hi:18,min:0,max:30,step:1,tag:'a',label:'Limited drops with an early window in a year',note:MINE},
 {id:'v4',g:4,k:'pct',lo:5,base:10,hi:15,min:0,max:40,step:1,tag:'a',label:'Pass holders who buy in their window',note:MINE},
-{id:'k4',g:4,k:'usd',lo:65,base:80,hi:95,min:40,max:140,step:1,tag:'a',label:'Average basket at full price',note:MINE},
+{id:'k4',g:4,k:'usd',lo:65,base:80,hi:95,min:40,max:140,step:1,tag:'a',label:'Average basket at full price',note:'My assumption about what fans put in one order, not a price rise.'},
 {id:'i4',g:4,k:'pct',lo:20,base:30,hi:40,min:0,max:100,step:1,tag:'a',label:'Share that would not have bought anyway',note:MINE},
 {id:'o5',g:5,k:'n',u:'orders',lo:5000,base:10000,hi:20000,min:0,max:40000,step:500,tag:'a',label:'Orders in the trial',note:MINE},
 {id:'t5',g:5,k:'pct',lo:4,base:6,hi:8,min:0,max:25,step:1,tag:'a',label:'Orders returned for size',note:'My assumption. It is cautious, as Coresight (May 2026) puts US online clothing returns at 23.4%.'},
 {id:'q5',g:5,k:'pct',lo:14,base:26,hi:38,min:0,max:60,step:1,tag:'a',label:'Refunds turned into swaps',note:'Range from stores on the Loop returns platform, Oct 2026: UK 14%, US 38%. The base is the midpoint.'},
-{id:'k5',g:5,k:'usd',lo:70,base:80,hi:90,min:40,max:140,step:1,tag:'a',label:'Average item price',note:MINE},
+{id:'k5',g:5,k:'usd',lo:70,base:80,hi:90,min:40,max:140,step:1,tag:'a',label:'Average item price',note:'My assumption about which items come back, not a price rise.'},
 {id:'x5',g:5,k:'usd',lo:15,base:12,hi:10,min:0,max:30,step:.5,tag:'a',label:'Postage the store pays per swap',note:'My assumption. The low case uses the higher postage.'}
 ];
 // All inputs at one case: 'lo', 'base' or 'hi'.
+// Each slider stops at its low and high case, so no total can come from a value nobody has argued for.
+INPUTS.forEach(d=>{if(d.lo!==d.hi){d.min=Math.min(d.lo,d.hi);d.max=Math.max(d.lo,d.hi)}});
 function preset(k){const v={};INPUTS.forEach(d=>{v[d.id]=d[k]});return v}
 // The five initiatives. r is added sales, c is contribution, in US dollars for a full year.
 function calc(v){
@@ -586,7 +590,7 @@ const SCN={lo:'Low case',base:'Base case',hi:'High case',custom:'Custom'};
 const RANGE={lo:calc(preset('lo')),hi:calc(preset('hi'))};
 
 const INI=[
-{n:1,t:'Share stock between stores',logic:'US orders for sizes that are sold out in the US but in stock in the UK are filled from UK stock, so each one is an added sale, less the extra duty, freight and handling.',
+{n:1,t:'Move stock between warehouses',logic:'Sizes the US has sold out and the UK still holds move in bulk to the US warehouse. Each US order they fill is an added sale, less the extra duty, freight and handling.',
 calc:[
 {k:'Added sales',main:1,w:`sizes ${TIMES} US orders per size ${TIMES} typical US price`,x:v=>`${N(v.s1)} ${TIMES} ${N(v.u1)} ${TIMES} ${D(v.p1)}`,val:(v,m)=>usd0(m.r[0]),neg:(v,m)=>m.r[0]},
 {k:'Contribution',main:1,w:`sizes ${TIMES} US orders per size ${TIMES} (typical US price ${TIMES} gross margin ${MINUS} extra cost per item)`,x:v=>`${N(v.s1)} ${TIMES} ${N(v.u1)} ${TIMES} (${D(v.p1)} ${TIMES} ${P(v.gm)} ${MINUS} ${D(v.x1)})`,val:(v,m)=>usd0(m.c[0]),neg:(v,m)=>m.c[0]},
@@ -642,9 +646,9 @@ function rowHTML(d){
 const K=KIND[d.k], pos=x=>((x-d.min)/(d.max-d.min)).toFixed(4);
 const same=d.lo===d.hi;
 const ticks=same?`<i class="b" style="--p:${pos(d.base)}"></i>`:`<i style="--p:${pos(d.lo)}"></i><i style="--p:${pos(d.hi)}"></i><i class="b" style="--p:${pos(d.base)}"></i>`;
-return `<div class="inp" id="row-${d.id}" role="group" aria-labelledby="lab-${d.id}">
+return `<div class="inp${same?' fix':''}" id="row-${d.id}" role="group" aria-labelledby="lab-${d.id}">
 <label class="lab" id="lab-${d.id}" for="n-${d.id}">${d.label}</label>
-<div class="sl"><input type="range" id="s-${d.id}" autocomplete="off" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.base}" aria-labelledby="lab-${d.id}"><span class="ticks" aria-hidden="true">${ticks}</span></div>
+<div class="sl">${same?`<p class="fixv">Fixed at the store's ${d.k==='usd'?'price':'count'}</p>`:''}<input type="range" id="s-${d.id}" autocomplete="off" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.base}" aria-labelledby="lab-${d.id}"><span class="ticks" aria-hidden="true">${ticks}</span></div>
 <div class="num">${boxHTML('n-'+d.id,K,d,d.base,'','u-'+d.id+' m-'+d.id)}<span class="u${d.u?'':' vh'}" id="u-${d.id}">${d.u||K.unit}</span></div>
 ${same?`<dl class="lbh one"><div data-p="base"><dt>Every case</dt><dd>${K.f(d.base)}</dd></div></dl>`:`<dl class="lbh"><div data-p="lo"><dt>Low</dt><dd>${K.f(d.lo)}</dd></div><div data-p="base"><dt>Base</dt><dd>${K.f(d.base)}</dd></div><div data-p="hi"><dt>High</dt><dd>${K.f(d.hi)}</dd></div></dl>`}
 <p class="src">${d.tag==='s'?'<a class="tag snap" href="../stock/" title="Open the stock tracker this number comes from">Store snapshot</a>':'<span class="tag">Assumption</span>'}${d.note}</p>

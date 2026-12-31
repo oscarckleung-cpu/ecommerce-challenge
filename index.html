@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>E-commerce challenge tools by Oscar Leung</title>
-<meta name="description" content="Five working tools behind five initiatives for an F1 team's online store: a stock tracker, a size demand forecast, a race-win drop, a prediction game and an impact model.">
+<meta name="description" content="Five working tools behind five initiatives for an F1 team's online store: a stock tracker, a size demand forecast by region, a race-win drop, a prediction game and an impact model.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="assets/fonts.css">
 <style>
@@ -112,7 +112,7 @@ td .l{display:block;font-size:13px;font-weight:500;color:var(--soft)}
 <li class="tool">
 <a class="shot" href="stock/" tabindex="-1" aria-hidden="true"><img src="assets/shots/stock.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></a>
 <div class="body">
-<p class="for"><b>Initiative 1</b> Share stock between stores</p>
+<p class="for"><b>Initiative 1</b> Move stock between warehouses</p>
 <h3><a href="stock/">Stock tracker</a></h3>
 <p class="what">Compares 811 sizes on the UK and US stores, one by one, and finds the 198 that were sold out in the US while the UK had them.</p>
 <p class="data">Real store data, 23 December 2026</p>
@@ -125,8 +125,8 @@ td .l{display:block;font-size:13px;font-weight:500;color:var(--soft)}
 <div class="body">
 <p class="for"><b>Initiative 2</b> Spot size demand early</p>
 <h3><a href="forecast/">Demand forecast</a></h3>
-<p class="what">Turns race results and sales by size into a reorder plan for one tee: how many of each size, and by when.</p>
-<p class="data">Real race results, illustrative sales numbers</p>
+<p class="what">Estimates the size split for the US and the UK, and shows who misses out when both get the same one.</p>
+<p class="data">Public body-size surveys, example orders</p>
 <p class="go"><a class="btn" href="forecast/">Open the demand forecast</a></p>
 </div>
 </li>
@@ -154,17 +154,6 @@ td .l{display:block;font-size:13px;font-weight:500;color:var(--soft)}
 </li>
 
 <li class="tool">
-<a class="shot" href="model/" tabindex="-1" aria-hidden="true"><img src="assets/shots/model.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></a>
-<div class="body">
-<p class="for"><b>All five initiatives</b> The business case</p>
-<h3><a href="model/">Impact model</a></h3>
-<p class="what">Every assumption behind the full-year numbers, with a low, base and high case. Change any input and the totals follow.</p>
-<p class="data">My assumptions, shown one by one</p>
-<p class="go"><a class="btn" href="model/">Open the impact model</a></p>
-</div>
-</li>
-
-<li class="tool">
 <div class="shot steps" aria-hidden="true"><ol>
 <li><b>Pick</b> the new size</li>
 <li><b>Hold</b> it at once</li>
@@ -177,6 +166,17 @@ td .l{display:block;font-size:13px;font-weight:500;color:var(--soft)}
 <p class="what">A change to the returns steps, so it needs no new tool. One step picks the new size, and it is held while the old one travels back.</p>
 <p class="data">My assumptions, in the impact model</p>
 <p class="go"><a class="btn line" href="model/#i5">See its numbers in the model</a></p>
+</div>
+</li>
+
+<li class="tool">
+<a class="shot" href="model/" tabindex="-1" aria-hidden="true"><img src="assets/shots/model.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"></a>
+<div class="body">
+<p class="for"><b>The workings</b> Behind all five initiatives</p>
+<h3><a href="model/">Impact model</a></h3>
+<p class="what">Every assumption behind the full-year numbers, with a low, base and high case, and where each one comes from.</p>
+<p class="data">My assumptions, shown one by one</p>
+<p class="go"><a class="btn line" href="model/">Open the impact model</a></p>
 </div>
 </li>
 
@@ -198,7 +198,7 @@ td .l{display:block;font-size:13px;font-weight:500;color:var(--soft)}
 <thead><tr><th scope="col">Page</th><th scope="col">Real</th><th scope="col">Sample or assumed</th></tr></thead>
 <tbody>
 <tr><th scope="row">Stock tracker</th><td><span class="l">Real</span>Sizes, stock status and prices, as the public UK and US store pages showed them on 23 December 2026</td><td><span class="l">Sample or assumed</span>Nothing. It is a snapshot, so it is not live and it is not sales data.</td></tr>
-<tr><th scope="row">Demand forecast</th><td><span class="l">Real</span>2026 race results</td><td><span class="l">Sample or assumed</span>The tee, its sales numbers and its stock</td></tr>
+<tr><th scope="row">Demand forecast</th><td><span class="l">Real</span>Waist measurements from US and England health surveys, and the adidas size chart</td><td><span class="l">Sample or assumed</span>The size shares, which are my estimate from those sources, and the example orders</td></tr>
 <tr><th scope="row">Race-win drop</th><td><span class="l">Real</span>Race facts, drivers and the 2027 calendar</td><td><span class="l">Sample or assumed</span>The product, reservations, prices and stock. No real payments.</td></tr>
 <tr><th scope="row">Pole Pass</th><td><span class="l">Real</span>Race facts, drivers and the 2027 calendar. Five of the six example drops are store products, with their names, photos and prices</td><td><span class="l">Sample or assumed</span>Fans, points, the leaderboard, and the size, timing and level rules of each drop. The race winner tee is a concept design. No real payments.</td></tr>
 <tr><th scope="row">Impact model</th><td><span class="l">Real</span>The stock counts and typical (median) prices taken from the snapshot</td><td><span class="l">Sample or assumed</span>Every volume, rate and margin. Each one is labelled as my assumption, with a low and a high value.</td></tr>
