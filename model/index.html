@@ -161,6 +161,9 @@ main tfoot th,main tfoot td{border-bottom:0;border-top:1px solid var(--ink)}
 main p.src{margin:4px 0 0;max-width:none;font-size:13px;line-height:1.5;color:var(--soft)}
 .inp .src{grid-area:src}
 .tag{display:inline-block;margin-right:6px;padding:0 6px;border:1px solid var(--mid);border-radius:2px;font-size:13px;line-height:1.45;color:var(--ink);white-space:nowrap}
+.tag.pub{border-style:dashed}
+main h4.part{margin:20px 0 8px}
+main h4.part:first-of-type{margin-top:4px}
 .tag.snap{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 main p a.tag{padding:0 6px;color:var(--bg);text-decoration:none}
 main p a.tag::after{content:" \2192"}
@@ -303,6 +306,7 @@ main p.src{align-self:center}
 <a href="../stock/">Stock tracker</a>
 <a href="../forecast/">Demand forecast</a>
 <a href="../drop/">Race-win drop</a>
+<a href="../basket/">Basket builder</a>
 <a href="../pole-pass/">Pole Pass</a>
 <a href="../model/" aria-current="page">Impact model</a>
 </div></div></nav>
@@ -310,10 +314,10 @@ main p.src{align-self:center}
 
 <main class="wrap" id="main">
 <nav class="crumb" aria-label="Breadcrumb"><a href="../">Tools</a> / <span aria-current="page">Impact model</span></nav>
-<h1>Base case: about $372,000 of added sales and $141,000 of contribution in a full year</h1>
-<p class="lede">An illustrative estimate. Every volume and margin on this page is my assumption, not a team figure. Move an input within its range and the totals update.</p>
-<p class="lede2">The model covers one full year, in US dollars, with all five initiatives running, so the first year would come in lower. Four inputs are counts and prices from the <a href="../stock/">stock tracker</a> snapshot of the public stores on 23 December 2026, and they are tagged Store snapshot. The two prices are the typical (median) price of those sizes, because a few pieces at $200 or more lift the average. Every other input is tagged Assumption.</p>
-<noscript><p>This page needs JavaScript to recalculate. The base case is about $372,000 of added sales and $141,000 of contribution in a full year, and the full model is in the <a href="../files/initiative-model.xlsx">workbook (Excel)</a>.</p></noscript>
+<h1>Base case: about $565,000 of added sales and $234,000 of contribution in a full year</h1>
+<p class="lede">An illustrative estimate, built on one line: sales = visits × conversion × basket × repeat orders. Each initiative moves at least one of the four. Move an input within its range and the totals update.</p>
+<p class="lede2">The model covers one full year, in US dollars, with all five initiatives running, so the first year would come in lower. Each input has a tag. Store snapshot is a count or a price from the public stores on 23 December 2026, as in the <a href="../stock/">stock tracker</a>. Public source is a figure someone else publishes, such as Similarweb's estimate of visits. Assumption is mine, and none of them is a team figure.</p>
+<noscript><p>This page needs JavaScript to recalculate. The base case is about $565,000 of added sales and $234,000 of contribution in a full year, and the full model is in the <a href="../files/initiative-model.xlsx">workbook (Excel)</a>.</p></noscript>
 
 <div class="bar" id="bar" role="region" aria-label="Scenario and totals">
 <div class="scen">
@@ -324,8 +328,8 @@ main p.src{align-self:center}
 <button type="button" id="reset">Reset to base</button>
 </div>
 <dl class="tot" id="tot">
-<div><dt>Added sales</dt><dd id="tR">$371,592</dd></div>
-<div><dt>Contribution</dt><dd id="tC">$140,813</dd></div>
+<div><dt>Added sales</dt><dd id="tR">$565,290</dd></div>
+<div><dt>Contribution</dt><dd id="tC">$233,773</dd></div>
 <div><dt>Inputs</dt><dd id="tS">Base case</dd></div>
 </dl>
 </div>
@@ -372,7 +376,7 @@ main p.src{align-self:center}
 </section>
 
 <section class="blk" id="us-cost" aria-labelledby="h-us">
-<h2 id="h-us">Why Initiative 1 moves stock in bulk</h2>
+<h2 id="h-us">Why initiative 1 moves stock in bulk</h2>
 <p class="sub">What it costs to get one typical item from UK stock to a US customer, sent two ways. This is my estimate. The starting inputs describe the typical (median) item among the 198 sizes in initiative 1: $75.00 and 0.258&nbsp;kg.</p>
 <div class="cgrid c2">
 <div>
@@ -428,11 +432,10 @@ main p.src{align-self:center}
 <h3>What is included</h3>
 <ul>
 <li>The cost of the goods in every initiative, through the gross margin.</li>
-<li>Initiative 1: extra duty, freight and handling on each item sent from UK stock.</li>
-<li>Initiative 2: the cost of extra units that are left over and written off.</li>
-<li>Initiatives 3 and 4: only orders that would not have happened anyway count as added sales.</li>
-<li>Initiative 4: no discount cost, because early access is sold at full price.</li>
-<li>Initiative 5: the postage the store pays for each swap.</li>
+<li>Initiative 1: extra duty, freight and handling on each item sent from UK stock, and the cost of extra units that are left over and written off.</li>
+<li>Initiatives 3 and 5: only orders that would not have happened anyway count as added sales.</li>
+<li>Initiative 4: the delivery charge the store gives up when a bigger order ships free.</li>
+<li>Initiative 5: no discount cost, because early access is sold at full price.</li>
 </ul>
 </div>
 <div>
@@ -440,6 +443,7 @@ main p.src{align-self:center}
 <ul>
 <li>Set-up cost and team time for any of the five, because I cannot see them.</li>
 <li>Overlap between initiatives. The total is a straight sum of the five.</li>
+<li>Easier size exchanges, my next idea. The workbook keeps them apart from the total: about $12,000 of sales kept and $4,000 of contribution a year at base.</li>
 <li>The slower start while the five are set up, and anything after one full year.</li>
 <li>Any running cost that is not listed under what is included.</li>
 </ul>
@@ -455,15 +459,16 @@ main p.src{align-self:center}
 <div>
 <h3>Limits</h3>
 <ul>
-<li>Illustrative. Every volume and margin is my assumption and should be replaced with the store's own figures.</li>
-<li>The four Store snapshot inputs are from one day, 23 December 2026.</li>
-<li>US dollars. The snapshot prices are what the US store charged that day, marked-down prices included.</li>
-<li>The two prices are medians. The averages are $95.66 and $123.68, because 15 of the 198 sizes and 48 of the 433 cost $200 or more.</li>
+<li>Illustrative. Every input tagged Assumption is mine and should be replaced with the store's own figure.</li>
+<li>Visits are Similarweb's public estimates for August 2026, the quietest of the four months I could read. November was 519,000.</li>
+<li>The Store snapshot inputs are from one day, 23 December 2026, in the winter sale. US dollars, marked-down prices included.</li>
+<li>The prices of the 198 and the 433 sizes are medians. The averages are $95.66 and $123.68, because 15 of the 198 sizes and 48 of the 433 cost $200 or more.</li>
+<li>Some of the 198 sizes would have sold in the UK anyway. Counted only as the gain over a UK sale on the 129 marked-down sizes, the stock move adds about $25,000 a year, not $43,000.</li>
 <li>Figures are rounded for display, so parts can differ from a total by a dollar.</li>
 </ul>
 </div>
 </div>
-<p class="dl">The same model is in the workbook, on the sheets Model, Bulk transfer and Sensitivity. At low, base and high this page gives the same totals as the workbook. Two more sheets compare a US sale with the UK sale price for each of the 198 sizes.</p>
+<p class="dl">The same model is in the workbook, on the sheets Model, Bulk transfer and Sensitivity. At low, base and high this page gives the same totals as the workbook. The other sheets hold the scores, the store visits, the search check, the close matches for sold-out products, and a US sale against the UK sale price for each of the 198 sizes.</p>
 <p><a class="btn pri" href="../files/initiative-model.xlsx" download>Download the workbook (Excel)</a></p>
 </section>
 </main>
@@ -478,35 +483,48 @@ main p.src{align-self:center}
 /* model:start */
 // Every input of the model. Rates are held in per cent and divided by 100 in calc().
 // lo, base and hi are the low, base and high cases. min, max and step set the slider.
-// k: n = whole number, usd = US dollars, pct = per cent, pct1 = per cent with one decimal.
+// k: n = whole number, usd = US dollars, pct = per cent, pct1 = per cent with one decimal, of = a count out of 130.
+// tag: s = store snapshot (in the stock tracker), l = store snapshot (from the store's product list), p = public source, a = my assumption. who = the initiatives an input feeds, when it is not just its own.
 const MINE='My assumption.';
 const STOCK='<a href="../stock/">Stock tracker</a>, <span class="nw">23 Dec 2026</span>.';
+const LK=(u,w)=>`<a href="${u}">${w}</a>`;
+const SIMUK='https://www.similarweb.com/website/shop.mercedesamgf1.com/', SIMUS='https://www.similarweb.com/website/shop-us.mercedesamgf1.com/';
 const INPUTS=[
-{id:'gm',g:0,k:'pct',lo:45,base:50,hi:55,min:30,max:70,step:1,tag:'a',label:'Gross margin, as a share of price',note:MINE},
-{id:'s1',g:1,k:'n',u:'sizes',lo:198,base:198,hi:198,min:0,max:400,step:1,tag:'s',label:'Sizes sold out in the US, in stock in the UK',note:STOCK},
-{id:'p1',g:1,k:'usd',lo:75,base:75,hi:75,min:25,max:125,step:1,tag:'s',label:'Typical (median) US price of those sizes',note:STOCK+' The median, because 15 of the 198 sizes cost $200 or more and lift the average to $95.66.'},
-{id:'u1',g:1,k:'n',u:'orders',lo:4,base:10,hi:20,min:0,max:30,step:1,tag:'a',label:'US orders per size in a year',note:MINE},
-{id:'x1',g:1,k:'usd',lo:22,base:16,hi:10,min:0,max:60,step:.5,tag:'a',label:'Extra duty, freight and handling per item',note:'My estimate for a weekly bulk transfer: $10 to $22 an item, with the base at the midpoint. The low case uses the higher cost. See <a href="#us-cost">the US cost section</a>.'},
-{id:'s2',g:2,k:'n',u:'sizes',lo:433,base:433,hi:433,min:0,max:800,step:1,tag:'s',label:'Sizes sold out in both stores',note:STOCK},
-{id:'p2',g:2,k:'usd',lo:88,base:88,hi:88,min:38,max:138,step:1,tag:'s',label:'Typical (median) US price of those sizes',note:STOCK+' The median, because 48 of the 433 sizes cost $200 or more and lift the average to $123.68.'},
-{id:'h2',g:2,k:'pct',lo:10,base:20,hi:30,min:0,max:50,step:1,tag:'a',label:'Share worth buying deeper',note:MINE},
-{id:'u2',g:2,k:'n',u:'units',lo:10,base:15,hi:20,min:0,max:40,step:1,tag:'a',label:'Extra units sold per size',note:MINE},
-{id:'l2',g:2,k:'pct',lo:30,base:20,hi:10,min:0,max:60,step:1,tag:'a',label:'Extra units left over and written off',note:'My assumption, as a share of the extra units sold. The low case writes off more.'},
+{id:'gm',g:0,k:'pct',lo:45,base:50,hi:55,min:30,max:70,step:1,tag:'a',who:'All five initiatives',label:'Gross margin, as a share of price',note:MINE},
+{id:'vis',g:0,k:'n',u:'visits',lo:307000,base:307000,hi:307000,min:0,max:1000000,step:1000,tag:'p',fix:'Fixed at the August estimate',label:'Visits a month, UK and US stores together',note:`Similarweb estimates for August 2026, ${LK(SIMUK,'UK')} and ${LK(SIMUS,'US')}, the quietest of the last four months. November was 519,000.`},
+{id:'cv',g:0,k:'pct1',lo:1.2,base:1.5,hi:2.1,min:0,max:5,step:.1,tag:'a',who:'Initiatives 2, 4 and 5',label:'Visits that become an order',note:`Low and high: the median and the top fifth of 96 fashion stores (${LK('https://www.littledata.io/benchmarks/fashion','Littledata, Dec 2026')}). The base in between is my assumption.`},
+{id:'ip',g:0,k:'usd',lo:65,base:65,hi:65,min:25,max:125,step:1,tag:'l',label:'Typical price of an item in stock',note:'US store, <span class="nw">23 Dec 2026</span>: the median of the 126 products from the 2026 season with a size in stock.'},
+{id:'s1',g:1,pt:'a',k:'n',u:'sizes',lo:198,base:198,hi:198,min:0,max:400,step:1,tag:'s',label:'Sizes sold out in the US, in stock in the UK',note:STOCK},
+{id:'p1',g:1,pt:'a',k:'usd',lo:75,base:75,hi:75,min:25,max:125,step:1,tag:'s',label:'Typical (median) US price of those sizes',note:STOCK+' The median, because 15 of the 198 sizes cost $200 or more and lift the average to $95.66.'},
+{id:'u1',g:1,pt:'a',k:'n',u:'orders',lo:4,base:10,hi:20,min:0,max:30,step:1,tag:'a',label:'US orders per transferred size in a year',note:MINE},
+{id:'x1',g:1,pt:'a',k:'usd',lo:22,base:16,hi:10,min:0,max:60,step:.5,tag:'a',label:'Extra duty, freight and handling per item',note:'My estimate for a weekly bulk transfer: $10 to $22 an item, with the base at the midpoint. The low case uses the higher cost. See <a href="#us-cost">the US cost section</a>.'},
+{id:'s2',g:1,pt:'b',k:'n',u:'sizes',lo:433,base:433,hi:433,min:0,max:800,step:1,tag:'s',label:'Sizes sold out in both stores',note:STOCK},
+{id:'p2',g:1,pt:'b',k:'usd',lo:88,base:88,hi:88,min:38,max:138,step:1,tag:'s',label:'Typical (median) US price of those sizes',note:STOCK+' The median, because 48 of the 433 sizes cost $200 or more and lift the average to $123.68.'},
+{id:'h2',g:1,pt:'b',k:'pct',lo:10,base:20,hi:30,min:0,max:50,step:1,tag:'a',label:'Share of sold-out sizes worth buying deeper',note:'My assumption, for the next order.'},
+{id:'u2',g:1,pt:'b',k:'n',u:'units',lo:10,base:15,hi:20,min:0,max:40,step:1,tag:'a',label:'Extra units sold per size',note:MINE},
+{id:'l2',g:1,pt:'b',k:'pct',lo:30,base:20,hi:10,min:0,max:60,step:1,tag:'a',label:'Extra units left over and written off',note:'My assumption, as a share of the extra units sold. The low case writes off more.'},
+{id:'org',g:2,k:'pct',lo:30,base:30,hi:30,min:0,max:100,step:1,tag:'p',fix:'Fixed at the public estimate',label:'Share of visits that come from organic search',note:`Similarweb: 43% at the ${LK(SIMUS,'US store')} and 26% at the ${LK(SIMUK,'UK store')}, weighted by visits.`},
+{id:'g2',g:2,k:'pct',lo:3,base:10,hi:20,min:0,max:50,step:1,tag:'a',label:'Extra visits from search',note:`My assumption, once the products show up in free cards. For scale: Google reports a 35% rise in visits at Food Network after it added this kind of page data (${LK('https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data','Google')}).`},
 {id:'w3',g:3,k:'n',u:'drops',lo:2,base:4,hi:6,min:0,max:13,step:1,tag:'a',label:'Race-win drops in a year',note:'My assumption. The team won 13 races in 2026.'},
 {id:'n3',g:3,k:'n',u:'fans',lo:1500,base:3000,hi:5000,min:0,max:10000,step:100,tag:'a',label:'Fans who reserve per drop',note:MINE},
 {id:'v3',g:3,k:'pct',lo:15,base:25,hi:35,min:0,max:60,step:1,tag:'a',label:'Reservations that become orders',note:MINE},
-{id:'p3',g:3,k:'usd',lo:45,base:45,hi:45,min:20,max:80,step:1,tag:'a',label:'T-shirt price',note:'US price of the 2026 Constructors\' World Championship T-shirt.'},
+{id:'p3',g:3,k:'usd',lo:35,base:35,hi:35,min:20,max:80,step:1,tag:'l',label:'T-shirt price',note:'US price of the store\'s Monza race winner T-shirt, <span class="nw">31 Dec 2026</span>.'},
 {id:'i3',g:3,k:'pct',lo:40,base:50,hi:60,min:0,max:100,step:1,tag:'a',label:'Share that would not have bought anyway',note:MINE},
-{id:'d4',g:4,k:'n',u:'fans',lo:300,base:1000,hi:2500,min:0,max:5000,step:50,tag:'a',label:'Pass holders with an early window at each drop',note:'My assumption. The number of fans who play the predictor is not public.'},
-{id:'a4',g:4,k:'n',u:'drops',lo:6,base:12,hi:18,min:0,max:30,step:1,tag:'a',label:'Limited drops with an early window in a year',note:MINE},
-{id:'v4',g:4,k:'pct',lo:5,base:10,hi:15,min:0,max:40,step:1,tag:'a',label:'Pass holders who buy in their window',note:MINE},
-{id:'k4',g:4,k:'usd',lo:65,base:80,hi:95,min:40,max:140,step:1,tag:'a',label:'Average basket at full price',note:'My assumption about what fans put in one order, not a price rise.'},
-{id:'i4',g:4,k:'pct',lo:20,base:30,hi:40,min:0,max:100,step:1,tag:'a',label:'Share that would not have bought anyway',note:MINE},
-{id:'o5',g:5,k:'n',u:'orders',lo:5000,base:10000,hi:20000,min:0,max:40000,step:500,tag:'a',label:'Orders in the trial',note:MINE},
-{id:'t5',g:5,k:'pct',lo:4,base:6,hi:8,min:0,max:25,step:1,tag:'a',label:'Orders returned for size',note:'My assumption. It is cautious, as Coresight (May 2026) puts US online clothing returns at 23.4%.'},
-{id:'q5',g:5,k:'pct',lo:14,base:26,hi:38,min:0,max:60,step:1,tag:'a',label:'Refunds turned into swaps',note:'Range from stores on the Loop returns platform, Oct 2026: UK 14%, US 38%. The base is the midpoint.'},
-{id:'k5',g:5,k:'usd',lo:70,base:80,hi:90,min:40,max:140,step:1,tag:'a',label:'Average item price',note:'My assumption about which items come back, not a price rise.'},
-{id:'x5',g:5,k:'usd',lo:15,base:12,hi:10,min:0,max:30,step:.5,tag:'a',label:'Postage the store pays per swap',note:'My assumption. The low case uses the higher postage.'}
+{id:'a4',g:4,pt:'a',k:'pct',lo:1,base:3,hi:5,min:0,max:20,step:1,tag:'a',label:'Orders that add a matching item',note:MINE},
+{id:'k4',g:4,pt:'a',k:'usd',lo:25,base:35,hi:45,min:10,max:90,step:1,tag:'a',label:'Price of the matching item',note:'My assumption. The median in-stock accessory in the US store cost $34.50 on <span class="nw">23 Dec 2026</span>.'},
+{id:'f4',g:4,pt:'a',k:'pct',lo:50,base:50,hi:50,min:0,max:100,step:1,tag:'a',fix:'Fixed at one half',label:'Share of those orders that now ship free',note:MINE},
+{id:'d4',g:4,pt:'a',k:'usd',lo:6.95,base:6.95,hi:6.95,min:0,max:30,step:.5,tag:'p',label:'Delivery charge the store gives up on them',note:`US store: standard delivery $6.95, free over $120 (${LK('https://shop-us.mercedesamgf1.com/pages/delivery','delivery page')}).`},
+{id:'s4',g:4,pt:'b',k:'pct',lo:5,base:10,hi:15,min:0,max:50,step:1,tag:'a',label:'Visits that reach a sold-out product',note:'My assumption. 130 of the 256 US 2026-season products were sold out in every size on <span class="nw">23 Dec 2026</span>.'},
+{id:'m4',g:4,pt:'b',k:'of',lo:87,base:87,hi:87,min:0,max:130,step:1,tag:'l',label:'Sold-out products with a close match in stock',note:'My count, <span class="nw">23 Dec 2026</span>: 67%. The <a href="../basket/">basket builder</a> shows each match.'},
+{id:'b4',g:4,pt:'b',k:'pct',lo:30,base:30,hi:30,min:0,max:100,step:1,tag:'p',fix:'Fixed at the published figure',label:'Fans who leave when a product is sold out',note:`${LK('https://baymard.com/research-articles/handling-out-of-stock-products','Baymard Institute')}: 30% of users are likely to leave the site.`},
+{id:'t4',g:4,pt:'b',k:'pct',lo:25,base:50,hi:75,min:0,max:100,step:1,tag:'a',label:'Of those, fans who buy the match instead',note:MINE},
+{id:'d5',g:5,pt:'a',k:'n',u:'fans',lo:300,base:1000,hi:2500,min:0,max:5000,step:50,tag:'a',label:'Pass holders with an early window at each drop',note:'My assumption. The number of fans who play the predictor is not public.'},
+{id:'a5',g:5,pt:'a',k:'n',u:'drops',lo:6,base:12,hi:18,min:0,max:30,step:1,tag:'a',label:'Limited drops with an early window in a year',note:'My assumption. The US store added three or more products on 19 days in 2026, counting products still listed on <span class="nw">23 Dec</span>.'},
+{id:'v5',g:5,pt:'a',k:'pct',lo:5,base:10,hi:15,min:0,max:40,step:1,tag:'a',label:'Pass holders who buy in their window',note:MINE},
+{id:'k5',g:5,pt:'a',k:'usd',lo:65,base:80,hi:95,min:40,max:140,step:1,tag:'a',label:'Average basket at full price',note:'My assumption about what fans put in one order, not a price rise.'},
+{id:'i5',g:5,pt:'a',k:'pct',lo:20,base:30,hi:40,min:0,max:100,step:1,tag:'a',label:'Share that would not have bought anyway',note:MINE},
+{id:'w5',g:5,pt:'b',k:'n',u:'weeks',lo:14,base:14,hi:14,min:0,max:52,step:1,tag:'p',fix:'Fixed by the race calendar',label:'Weeks without a race',note:'Abu Dhabi, <span class="nw">6 Dec 2026</span>, to Bahrain, <span class="nw">14 Mar 2027</span>: 98 days.'},
+{id:'o5',g:5,pt:'b',k:'pct',lo:1,base:2,hi:4,min:0,max:20,step:1,tag:'a',label:'Extra orders in those weeks',note:MINE}
 ];
 // All inputs at one case: 'lo', 'base' or 'hi'.
 // Each slider stops at its low and high case, so no total can come from a value nobody has argued for.
@@ -514,24 +532,30 @@ INPUTS.forEach(d=>{if(d.lo!==d.hi){d.min=Math.min(d.lo,d.hi);d.max=Math.max(d.lo
 function preset(k){const v={};INPUTS.forEach(d=>{v[d.id]=d[k]});return v}
 // The five initiatives. r is added sales, c is contribution, in US dollars for a full year.
 function calc(v){
-const gm=v.gm/100;
-const r1=v.s1*v.u1*v.p1, c1=v.s1*v.u1*(v.p1*gm-v.x1), b1=v.p1*gm;
-const h2=v.h2/100, l2=v.l2/100;
-const r2=v.s2*h2*v.u2*v.p2, left2=r2*(1-gm)*l2, c2=r2*gm-left2;
-const v3=v.v3/100, i3=v.i3/100;
-const r3=v.w3*v.n3*v3*v.p3*i3, c3=r3*gm;
-const v4=v.v4/100, i4=v.i4/100;
-const r4=v.d4*v.a4*v4*v.k4*i4, c4=r4*gm;
-const t5=v.t5/100, q5=v.q5/100;
-const r5=v.o5*t5*q5*v.k5, c5=v.o5*t5*q5*(v.k5*gm-v.x5);
-return {r:[r1,r2,r3,r4,r5],c:[c1,c2,c3,c4,c5],R:r1+r2+r3+r4+r5,C:c1+c2+c3+c4+c5,b1:b1,left2:left2};
+const gm=v.gm/100, cv=v.cv/100;
+const vy=v.vis*12, oy=vy*cv;
+// 1 right size in stock: a) move stock between warehouses, b) each region its own size mix
+const r1a=v.s1*v.u1*v.p1, c1a=v.s1*v.u1*(v.p1*gm-v.x1), b1=v.p1*gm;
+const r1b=v.s2*(v.h2/100)*v.u2*v.p2, left=r1b*(1-gm)*(v.l2/100), c1b=r1b*gm-left;
+const r1=r1a+r1b, c1=c1a+c1b;
+// 2 get found before other shops
+const v2=vy*(v.org/100)*(v.g2/100), r2=v2*cv*v.ip, c2=r2*gm;
+// 3 reserve before the race
+const r3=v.w3*v.n3*(v.v3/100)*v.p3*(v.i3/100), c3=r3*gm;
+// 4 win back leaving fans, grow baskets: a) a matching item, b) the match in stock on sold-out pages
+const r4a=oy*(v.a4/100)*v.k4, r4b=vy*(v.s4/100)*(v.m4/130)*cv*(v.b4/100)*(v.t4/100)*v.ip;
+const free=oy*(v.a4/100)*(v.f4/100)*v.d4, r4=r4a+r4b, c4=r4*gm-free;
+// 5 bring fans back all year: a) early access through the pass, b) the off-season calendar
+const r5a=v.d5*v.a5*(v.v5/100)*v.k5*(v.i5/100), r5b=oy*v.w5/52*(v.o5/100)*v.ip;
+const r5=r5a+r5b, c5=r5*gm;
+return {r:[r1,r2,r3,r4,r5],c:[c1,c2,c3,c4,c5],R:r1+r2+r3+r4+r5,C:c1+c2+c3+c4+c5,b1:b1,left:left,vy:vy,oy:oy,r1a:r1a,c1a:c1a,r1b:r1b,c1b:c1b,v2:v2,r4a:r4a,r4b:r4b,free:free,r5a:r5a,r5b:r5b};
 }
 // One input at a time from its low to its high value, every other input at base. Largest change first.
 function sensitivity(){
 const b=preset('base'), base=calc(b).C;
 return INPUTS.filter(d=>d.lo!==d.hi).map(d=>{
 const lo=calc(Object.assign({},b,{[d.id]:d.lo})).C, hi=calc(Object.assign({},b,{[d.id]:d.hi})).C;
-return {id:d.id,g:d.g,k:d.k,label:d.label,vlo:d.lo,vhi:d.hi,lo:lo,hi:hi,base:base,swing:hi-lo};
+return {id:d.id,g:d.g,who:d.who||'Initiative '+d.g,k:d.k,label:d.label,vlo:d.lo,vhi:d.hi,lo:lo,hi:hi,base:base,swing:hi-lo};
 }).sort((p,q)=>Math.abs(q.swing)-Math.abs(p.swing));
 }
 // US cost of one item sent from UK stock. Inputs with a low and a high estimate have two values.
@@ -582,41 +606,60 @@ usd:{dp:2,step:.01,pre:'$',unit:'US dollars',f:usd2,box:x=>x.toFixed(2)},
 gbp:{dp:2,step:.01,pre:'£',unit:'pounds',f:x=>'£'+num(x,2),box:x=>x.toFixed(2)},
 pct:{dp:0,step:1,suf:'%',unit:'per cent',f:x=>num(x,0)+'%',box:x=>String(x)},
 pct1:{dp:1,step:.1,suf:'%',unit:'per cent',f:x=>num(x,1)+'%',box:x=>x.toFixed(1)},
-fx:{dp:3,step:.001,pre:'$',unit:'US dollars for one pound',f:x=>'$'+num(x,3),box:x=>x.toFixed(3)}
+fx:{dp:3,step:.001,pre:'$',unit:'US dollars for one pound',f:x=>'$'+num(x,3),box:x=>x.toFixed(3)},
+of:{dp:0,step:1,unit:'of 130 products',f:x=>num(x,0)+' of 130',box:x=>String(x)}
 };
 const BY={};INPUTS.forEach(d=>{BY[d.id]=d});
 const N=x=>num(x,0), D=usd2, P=x=>num(x,0)+'%', P1=x=>num(x,1)+'%';
 const SCN={lo:'Low case',base:'Base case',hi:'High case',custom:'Custom'};
 const RANGE={lo:calc(preset('lo')),hi:calc(preset('hi'))};
 
+// t = name, sh = a shorter name for narrow charts, parts = headings for the inputs of an initiative with two parts
+const SHARED=[
+{k:'Visits a year',w:`visits a month ${TIMES} 12`,x:v=>`${N(v.vis)} ${TIMES} 12`,val:(v,m)=>N(m.vy),neg:()=>0},
+{k:'Orders a year on these numbers',w:`visits a year ${TIMES} visits that become an order`,x:(v,m)=>`${N(m.vy)} ${TIMES} ${P1(v.cv)}`,val:(v,m)=>N(m.oy),neg:()=>0,y:()=>'My estimate, not a team figure. The store knows the real one.'}
+];
 const INI=[
-{n:1,t:'Move stock between warehouses',logic:'Sizes the US has sold out and the UK still holds move in bulk to the US warehouse. Each US order they fill is an added sale, less the extra duty, freight and handling.',
+{n:1,t:'Right size in stock',sh:'Right size in stock',grows:'More visits end in a sale.',logic:'Sizes the US has sold out and the UK still holds move in bulk to the US warehouse now. Then the next order gives each region its own size mix, so a share of the sizes that sold out in both stores are bought deeper.',
+parts:{a:'a) Move stock between warehouses',b:'b) Give each region its own size mix'},
 calc:[
-{k:'Added sales',main:1,w:`sizes ${TIMES} US orders per size ${TIMES} typical US price`,x:v=>`${N(v.s1)} ${TIMES} ${N(v.u1)} ${TIMES} ${D(v.p1)}`,val:(v,m)=>usd0(m.r[0]),neg:(v,m)=>m.r[0]},
-{k:'Contribution',main:1,w:`sizes ${TIMES} US orders per size ${TIMES} (typical US price ${TIMES} gross margin ${MINUS} extra cost per item)`,x:v=>`${N(v.s1)} ${TIMES} ${N(v.u1)} ${TIMES} (${D(v.p1)} ${TIMES} ${P(v.gm)} ${MINUS} ${D(v.x1)})`,val:(v,m)=>usd0(m.c[0]),neg:(v,m)=>m.c[0]},
-{k:'Break-even extra cost per item',w:`typical US price ${TIMES} gross margin`,x:v=>`${D(v.p1)} ${TIMES} ${P(v.gm)}`,val:(v,m)=>usd2(m.b1),neg:(v,m)=>m.b1,
-y:(v,m)=>{const k=roundTo(m.b1-v.x1,2);return `At ${D(v.x1)} of extra cost, each item ${k>0?'keeps '+D(k):k<0?'loses '+D(-k):'breaks even'}.`}}
+{k:'a) Move stock: sales',w:`sizes ${TIMES} US orders per size ${TIMES} typical US price`,x:v=>`${N(v.s1)} ${TIMES} ${N(v.u1)} ${TIMES} ${D(v.p1)}`,val:(v,m)=>usd0(m.r1a),neg:(v,m)=>m.r1a},
+{k:'a) Move stock: contribution',w:`sizes ${TIMES} US orders per size ${TIMES} (typical US price ${TIMES} gross margin ${MINUS} extra cost per item)`,x:v=>`${N(v.s1)} ${TIMES} ${N(v.u1)} ${TIMES} (${D(v.p1)} ${TIMES} ${P(v.gm)} ${MINUS} ${D(v.x1)})`,val:(v,m)=>usd0(m.c1a),neg:(v,m)=>m.c1a},
+{k:'a) Break-even extra cost per item',w:`typical US price ${TIMES} gross margin`,x:v=>`${D(v.p1)} ${TIMES} ${P(v.gm)}`,val:(v,m)=>usd2(m.b1),neg:(v,m)=>m.b1,
+y:(v,m)=>{const k=roundTo(m.b1-v.x1,2);return `At ${D(v.x1)} of extra cost, each item ${k>0?'keeps '+D(k):k<0?'loses '+D(-k):'breaks even'}.`}},
+{k:'b) Own size mix: sales',w:`sizes sold out in both stores ${TIMES} share worth buying deeper ${TIMES} extra units sold per size ${TIMES} typical US price`,x:v=>`${N(v.s2)} ${TIMES} ${P(v.h2)} ${TIMES} ${N(v.u2)} ${TIMES} ${D(v.p2)}`,val:(v,m)=>usd0(m.r1b),neg:(v,m)=>m.r1b},
+{k:'b) Cost of extra units left over',w:`sales ${TIMES} (1 ${MINUS} gross margin) ${TIMES} extra units left over and written off`,x:(v,m)=>`${usd0(m.r1b)} ${TIMES} (1 ${MINUS} ${P(v.gm)}) ${TIMES} ${P(v.l2)}`,val:(v,m)=>usd0(m.left),neg:()=>0},
+{k:'b) Own size mix: contribution',w:`sales ${TIMES} gross margin ${MINUS} cost of extra units left over`,x:(v,m)=>`${usd0(m.r1b)} ${TIMES} ${P(v.gm)} ${MINUS} ${usd0(m.left)}`,val:(v,m)=>usd0(m.c1b),neg:(v,m)=>m.c1b},
+{k:'Added sales',main:1,w:'a) + b)',x:(v,m)=>`${usd0(m.r1a)} + ${usd0(m.r1b)}`,val:(v,m)=>usd0(m.r[0]),neg:(v,m)=>m.r[0]},
+{k:'Contribution',main:1,w:'a) + b)',x:(v,m)=>`${usd0(m.c1a)} + ${usd0(m.c1b)}`,val:(v,m)=>usd0(m.c[0]),neg:(v,m)=>m.c[0]}
 ]},
-{n:2,t:'Spot size demand early',logic:'Spotting demand by size early lets the store buy deeper on a share of the sizes that sell out in both stores, so each of those sizes sells extra units, less the cost of any extra units left over.',
+{n:2,t:'Get found before other shops',sh:'Get found first',grows:'More visits.',logic:'When the store\'s own products show in free product cards, search results and AI answers, more of the fans who are already searching land on the official store.',
 calc:[
-{k:'Added sales',main:1,w:`sizes sold out in both stores ${TIMES} share worth buying deeper ${TIMES} extra units sold per size ${TIMES} typical US price`,x:v=>`${N(v.s2)} ${TIMES} ${P(v.h2)} ${TIMES} ${N(v.u2)} ${TIMES} ${D(v.p2)}`,val:(v,m)=>usd0(m.r[1]),neg:(v,m)=>m.r[1]},
-{k:'Cost of extra units left over',w:`added sales ${TIMES} (1 ${MINUS} gross margin) ${TIMES} extra units left over and written off`,x:(v,m)=>`${usd0(m.r[1])} ${TIMES} (1 ${MINUS} ${P(v.gm)}) ${TIMES} ${P(v.l2)}`,val:(v,m)=>usd0(m.left2),neg:()=>0},
-{k:'Contribution',main:1,w:`added sales ${TIMES} gross margin ${MINUS} cost of extra units left over`,x:(v,m)=>`${usd0(m.r[1])} ${TIMES} ${P(v.gm)} ${MINUS} ${usd0(m.left2)}`,val:(v,m)=>usd0(m.c[1]),neg:(v,m)=>m.c[1]}
+{k:'Extra visits a year',w:`visits a year ${TIMES} share from organic search ${TIMES} extra visits from search`,x:(v,m)=>`${N(m.vy)} ${TIMES} ${P(v.org)} ${TIMES} ${P(v.g2)}`,val:(v,m)=>N(m.v2),neg:()=>0},
+{k:'Added sales',main:1,w:`extra visits a year ${TIMES} visits that become an order ${TIMES} typical price of an item in stock`,x:(v,m)=>`${N(m.v2)} ${TIMES} ${P1(v.cv)} ${TIMES} ${D(v.ip)}`,val:(v,m)=>usd0(m.r[1]),neg:(v,m)=>m.r[1]},
+{k:'Contribution',main:1,w:`added sales ${TIMES} gross margin`,x:(v,m)=>`${usd0(m.r[1])} ${TIMES} ${P(v.gm)}`,val:(v,m)=>usd0(m.c[1]),neg:(v,m)=>m.c[1]}
 ]},
-{n:3,t:'Reserve before the race',logic:'Fans reserve a race-win T-shirt before the race, a share of the reservations become orders, and only orders that would not have happened anyway count as added sales.',
+{n:3,t:'Reserve before the race',sh:'Reserve before the race',grows:'More visits end in a sale.',logic:'Fans reserve a race-win T-shirt before the race and a share of the reservations become orders. The first run is ready as it is today, unclaimed shirts go to waiting fans, and only what is still short is printed again. Only orders that would not have happened anyway count as added sales.',
 calc:[
 {k:'Added sales',main:1,w:`race-win drops in a year ${TIMES} fans who reserve per drop ${TIMES} reservations that become orders ${TIMES} T-shirt price ${TIMES} share that would not have bought anyway`,x:v=>`${N(v.w3)} ${TIMES} ${N(v.n3)} ${TIMES} ${P(v.v3)} ${TIMES} ${D(v.p3)} ${TIMES} ${P(v.i3)}`,val:(v,m)=>usd0(m.r[2]),neg:(v,m)=>m.r[2]},
 {k:'Contribution',main:1,w:`added sales ${TIMES} gross margin`,x:(v,m)=>`${usd0(m.r[2])} ${TIMES} ${P(v.gm)}`,val:(v,m)=>usd0(m.c[2]),neg:(v,m)=>m.c[2]}
 ]},
-{n:4,t:'Early access for predictions',logic:'Predictor points build a fan pass, higher pass levels get an earlier window to buy limited drops at full price, and only orders that would not have happened anyway count as added sales.',
+{n:4,t:'Win back leaving fans, grow baskets',sh:'Win back, grow baskets',grows:'More visits end in a sale, and orders get bigger.',logic:'A sold-out page shows the closest match that is in stock, so some of the fans who would leave buy that instead. The bag then suggests one item that goes with it.',
+parts:{a:'a) Add a matching item to the bag',b:'b) Show the match on sold-out pages'},
 calc:[
-{k:'Added sales, at full price',main:1,w:`pass holders with an early window ${TIMES} limited drops in a year ${TIMES} pass holders who buy in their window ${TIMES} average basket at full price ${TIMES} share that would not have bought anyway`,x:v=>`${N(v.d4)} ${TIMES} ${N(v.a4)} ${TIMES} ${P(v.v4)} ${TIMES} ${D(v.k4)} ${TIMES} ${P(v.i4)}`,val:(v,m)=>usd0(m.r[3]),neg:(v,m)=>m.r[3]},
-{k:'Contribution',main:1,w:`added sales ${TIMES} gross margin`,x:(v,m)=>`${usd0(m.r[3])} ${TIMES} ${P(v.gm)}`,val:(v,m)=>usd0(m.c[3]),neg:(v,m)=>m.c[3]}
+{k:'a) Matching item: sales',w:`orders a year ${TIMES} orders that add a matching item ${TIMES} price of the matching item`,x:(v,m)=>`${N(m.oy)} ${TIMES} ${P(v.a4)} ${TIMES} ${D(v.k4)}`,val:(v,m)=>usd0(m.r4a),neg:(v,m)=>m.r4a},
+{k:'a) Delivery charges given up',w:`orders a year ${TIMES} orders that add a matching item ${TIMES} share that now ship free ${TIMES} delivery charge`,x:(v,m)=>`${N(m.oy)} ${TIMES} ${P(v.a4)} ${TIMES} ${P(v.f4)} ${TIMES} ${D(v.d4)}`,val:(v,m)=>usd0(m.free),neg:()=>0},
+{k:'b) Match on sold-out pages: sales',w:`visits a year ${TIMES} visits that reach a sold-out product ${TIMES} products with a close match ${TIMES} visits that become an order ${TIMES} fans who leave ${TIMES} fans who buy the match instead ${TIMES} typical price of an item in stock`,x:(v,m)=>`${N(m.vy)} ${TIMES} ${P(v.s4)} ${TIMES} ${N(v.m4)}/130 ${TIMES} ${P1(v.cv)} ${TIMES} ${P(v.b4)} ${TIMES} ${P(v.t4)} ${TIMES} ${D(v.ip)}`,val:(v,m)=>usd0(m.r4b),neg:(v,m)=>m.r4b},
+{k:'Added sales',main:1,w:'a) + b)',x:(v,m)=>`${usd0(m.r4a)} + ${usd0(m.r4b)}`,val:(v,m)=>usd0(m.r[3]),neg:(v,m)=>m.r[3]},
+{k:'Contribution',main:1,w:`added sales ${TIMES} gross margin ${MINUS} delivery charges given up`,x:(v,m)=>`${usd0(m.r[3])} ${TIMES} ${P(v.gm)} ${MINUS} ${usd0(m.free)}`,val:(v,m)=>usd0(m.c[3]),neg:(v,m)=>m.c[3]}
 ]},
-{n:5,t:'Easier size exchanges',logic:'When an order comes back because of its size, an easier exchange turns some refunds into swaps, which keeps the sale for the price of one more postage.',
+{n:5,t:'Bring fans back all year',sh:'Bring fans back all year',grows:'More repeat orders.',logic:'Points from predictions, off-season games and orders build a fan pass, and higher pass levels get an earlier window to buy limited drops at full price. An off-season calendar gives fans a reason to come back in the weeks without a race.',
+parts:{a:'a) Early access through Pole Pass',b:'b) An off-season calendar'},
 calc:[
-{k:'Added sales, as sales kept',main:1,w:`orders in the trial ${TIMES} orders returned for size ${TIMES} refunds turned into swaps ${TIMES} average item price`,x:v=>`${N(v.o5)} ${TIMES} ${P(v.t5)} ${TIMES} ${P(v.q5)} ${TIMES} ${D(v.k5)}`,val:(v,m)=>usd0(m.r[4]),neg:(v,m)=>m.r[4]},
-{k:'Contribution',main:1,w:`orders in the trial ${TIMES} orders returned for size ${TIMES} refunds turned into swaps ${TIMES} (average item price ${TIMES} gross margin ${MINUS} postage per swap)`,x:v=>`${N(v.o5)} ${TIMES} ${P(v.t5)} ${TIMES} ${P(v.q5)} ${TIMES} (${D(v.k5)} ${TIMES} ${P(v.gm)} ${MINUS} ${D(v.x5)})`,val:(v,m)=>usd0(m.c[4]),neg:(v,m)=>m.c[4]}
+{k:'a) Early access: sales, at full price',w:`pass holders with an early window ${TIMES} limited drops in a year ${TIMES} pass holders who buy in their window ${TIMES} average basket at full price ${TIMES} share that would not have bought anyway`,x:v=>`${N(v.d5)} ${TIMES} ${N(v.a5)} ${TIMES} ${P(v.v5)} ${TIMES} ${D(v.k5)} ${TIMES} ${P(v.i5)}`,val:(v,m)=>usd0(m.r5a),neg:(v,m)=>m.r5a},
+{k:'b) Off-season calendar: sales',w:`orders a year ${TIMES} weeks without a race ÷ 52 ${TIMES} extra orders in those weeks ${TIMES} typical price of an item in stock`,x:(v,m)=>`${N(m.oy)} ${TIMES} ${N(v.w5)} ÷ 52 ${TIMES} ${P(v.o5)} ${TIMES} ${D(v.ip)}`,val:(v,m)=>usd0(m.r5b),neg:(v,m)=>m.r5b},
+{k:'Added sales',main:1,w:'a) + b)',x:(v,m)=>`${usd0(m.r5a)} + ${usd0(m.r5b)}`,val:(v,m)=>usd0(m.r[4]),neg:(v,m)=>m.r[4]},
+{k:'Contribution',main:1,w:`added sales ${TIMES} gross margin`,x:(v,m)=>`${usd0(m.r[4])} ${TIMES} ${P(v.gm)}`,val:(v,m)=>usd0(m.c[4]),neg:(v,m)=>m.c[4]}
 ]}
 ];
 
@@ -648,24 +691,27 @@ const same=d.lo===d.hi;
 const ticks=same?`<i class="b" style="--p:${pos(d.base)}"></i>`:`<i style="--p:${pos(d.lo)}"></i><i style="--p:${pos(d.hi)}"></i><i class="b" style="--p:${pos(d.base)}"></i>`;
 return `<div class="inp${same?' fix':''}" id="row-${d.id}" role="group" aria-labelledby="lab-${d.id}">
 <label class="lab" id="lab-${d.id}" for="n-${d.id}">${d.label}</label>
-<div class="sl">${same?`<p class="fixv">Fixed at the store's ${d.k==='usd'?'price':'count'}</p>`:''}<input type="range" id="s-${d.id}" autocomplete="off" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.base}" aria-labelledby="lab-${d.id}"><span class="ticks" aria-hidden="true">${ticks}</span></div>
+<div class="sl">${same?`<p class="fixv">${d.fix||`Fixed at the store's ${d.k==='usd'?'price':'count'}`}</p>`:''}<input type="range" id="s-${d.id}" autocomplete="off" min="${d.min}" max="${d.max}" step="${d.step}" value="${d.base}" aria-labelledby="lab-${d.id}"><span class="ticks" aria-hidden="true">${ticks}</span></div>
 <div class="num">${boxHTML('n-'+d.id,K,d,d.base,'','u-'+d.id+' m-'+d.id)}<span class="u${d.u?'':' vh'}" id="u-${d.id}">${d.u||K.unit}</span></div>
 ${same?`<dl class="lbh one"><div data-p="base"><dt>Every case</dt><dd>${K.f(d.base)}</dd></div></dl>`:`<dl class="lbh"><div data-p="lo"><dt>Low</dt><dd>${K.f(d.lo)}</dd></div><div data-p="base"><dt>Base</dt><dd>${K.f(d.base)}</dd></div><div data-p="hi"><dt>High</dt><dd>${K.f(d.hi)}</dd></div></dl>`}
-<p class="src">${d.tag==='s'?'<a class="tag snap" href="../stock/" title="Open the stock tracker this number comes from">Store snapshot</a>':'<span class="tag">Assumption</span>'}${d.note}</p>
+<p class="src">${d.tag==='s'?'<a class="tag snap" href="../stock/" title="Open the stock tracker this number comes from">Store snapshot</a>':d.tag==='l'?'<span class="tag snap">Store snapshot</span>':d.tag==='p'?'<span class="tag pub">Public source</span>':'<span class="tag">Assumption</span>'}${d.note}</p>
 <p class="msg" id="m-${d.id}" role="status" hidden></p>
 </div>`;
 }
 function buildSections(){
 const head='<div class="ihead" aria-hidden="true"><span>Input</span><span class="yv">Your value</span><span class="l3"><span>Low</span><span>Base</span><span>High</span></span><span>Where the number comes from</span></div>';
 const rows=g=>INPUTS.filter(d=>d.g===g).map(rowHTML).join('');
-let h=`<section class="ini" id="shared" aria-labelledby="h-shared"><div class="inih"><h3 id="h-shared">Shared by all five initiatives</h3></div><p class="logic">The gross margin turns added sales into contribution in every initiative.</p><div class="inputs">${head}${rows(0)}</div></section>`;
+const adds=(id,list)=>`<dl class="calc" aria-labelledby="au${id}">${list.map((c,j)=>`<div${c.main?' class="main"':''}><dt>${c.k}</dt><dd class="w">${c.w}</dd><dd class="x" id="x${id}-${j}"></dd>${c.y?`<dd class="y" id="y${id}-${j}"></dd>`:''}<dd class="v" id="v${id}-${j}"></dd></div>`).join('')}</dl>`;
+const blocks=I=>I.parts?Object.keys(I.parts).map(p=>`<h4 class="part">${I.parts[p]}</h4><div class="inputs">${head}${INPUTS.filter(d=>d.g===I.n&&d.pt===p).map(rowHTML).join('')}</div>`).join(''):`<div class="inputs">${head}${rows(I.n)}</div>`;
+let h=`<section class="ini" id="shared" aria-labelledby="h-shared"><div class="inih"><h3 id="h-shared">Shared inputs</h3></div><p class="logic">The gross margin turns added sales into contribution in every initiative. Visits, conversion and the typical price feed initiatives 2, 4 and 5.</p><div class="inputs">${head}${rows(0)}</div>
+<h4 class="addup" id="au0">What they add up to</h4>${adds(0,SHARED)}</section>`;
 INI.forEach(I=>{
 h+=`<section class="ini" id="i${I.n}" aria-labelledby="h-i${I.n}"><div class="inih"><h3 id="h-i${I.n}"><span class="no">${I.n}</span>${I.t}</h3>
 <dl class="res"><div><dt>Added sales</dt><dd id="r${I.n}"></dd></div><div><dt>Contribution</dt><dd id="c${I.n}"></dd></div>${I.n===1?'<div><dt>Break-even extra cost per item</dt><dd id="b1"></dd></div>':''}</dl></div>
-<p class="logic">${I.logic}</p>
-<div class="inputs">${head}${rows(I.n)}</div>
+<p class="logic"><b>${I.grows}</b> ${I.logic}</p>
+${blocks(I)}
 <h4 class="addup" id="au${I.n}">How it adds up</h4>
-<dl class="calc" aria-labelledby="au${I.n}">${I.calc.map((c,j)=>`<div${c.main?' class="main"':''}><dt>${c.k}</dt><dd class="w">${c.w}</dd><dd class="x" id="x${I.n}-${j}"></dd>${c.y?`<dd class="y" id="y${I.n}-${j}"></dd>`:''}<dd class="v" id="v${I.n}-${j}"></dd></div>`).join('')}</dl></section>`;
+${adds(I.n,I.calc)}</section>`;
 });
 $('sections').innerHTML=h;
 // When the page last scrolled, so a finger that lands while it is still gliding can be told apart from a tap on a page at rest.
@@ -715,14 +761,16 @@ const sc=['lo','base','hi'].find(k=>INPUTS.every(d=>v[d.id]===d[k]))||'custom';
 $('tS').textContent=SCN[sc];
 idle($('reset'),sc==='base');
 document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sc===sc)));
+const lines=(id,list)=>list.forEach((c,j)=>{
+$('x'+id+'-'+j).textContent=c.x(v,m);
+put($('v'+id+'-'+j),c.val(v,m),c.neg(v,m));
+if(c.y)$('y'+id+'-'+j).textContent=c.y(v,m);
+});
+lines(0,SHARED);
 INI.forEach((I,i)=>{
 put($('r'+I.n),usd0(m.r[i]),m.r[i]);put($('c'+I.n),usd0(m.c[i]),m.c[i]);
 put($('sr'+I.n),usd0(m.r[i]),m.r[i]);put($('sc'+I.n),usd0(m.c[i]),m.c[i]);
-I.calc.forEach((c,j)=>{
-$('x'+I.n+'-'+j).textContent=c.x(v,m);
-put($('v'+I.n+'-'+j),c.val(v,m),c.neg(v,m));
-if(c.y)$('y'+I.n+'-'+j).textContent=c.y(v,m);
-});
+lines(I.n,I.calc);
 });
 put($('b1'),usd2(m.b1),m.b1);
 put($('sR'),usd0(m.R),m.R);put($('sC'),usd0(m.C),m.C);
@@ -750,7 +798,7 @@ let s=`<title id="cht">Contribution by initiative in a full year, US dollars</ti
 INI.forEach((I,i)=>{
 const y=i*ROW, top=y+BY0, cy=top+BH/2, v=val[i], z=X(0), xv=X(v);
 const a=Math.min(lo[i],hi[i]), b=Math.max(lo[i],hi[i]);
-s+=`<text x="0" y="${y+17}">${I.n} ${I.t}</text><text class="v${roundTo(v,0)<0?' neg':''}" x="${W}" y="${y+17}" text-anchor="end">${usd0(v)}</text>`;
+s+=`<text x="0" y="${y+17}">${I.n} ${W<350?I.sh:I.t}</text><text class="v${roundTo(v,0)<0?' neg':''}" x="${W}" y="${y+17}" text-anchor="end">${usd0(v)}</text>`;
 s+=`<path class="grid" d="${ticks.filter(t=>t!==0).map(t=>`M${X(t)+.5} ${top-4}v${BH+8}`).join('')}"/>`;
 s+=`<path class="rng" d="M${X(a)} ${cy}H${X(b)}M${X(a)} ${cy-5}v10M${X(b)} ${cy-5}v10"/>`;
 if(v!==0){
@@ -778,21 +826,21 @@ $('chart').innerHTML=`<svg role="img" aria-labelledby="cht chd" width="${W}" hei
 
 /* ---------- what moves the total most ---------- */
 function buildMoves(){
-const S=sensitivity(), top=S.slice(0,8), rest=S.slice(8), base=S[0].base;
+const S=sensitivity(), top=S.slice(0,12), rest=S.slice(12), base=S[0].base;
 const a=Math.min(...top.map(s=>Math.min(s.lo,s.hi,base))), b=Math.max(...top.map(s=>Math.max(s.lo,s.hi,base)));
 const pc=x=>((x-a)/(b-a)*100).toFixed(2)+'%', w=(x,y)=>(Math.abs(y-x)/(b-a)*100).toFixed(2)+'%';
 const seg=(c,x,y)=>`<i class="${c}" style="left:${pc(Math.min(x,y))};width:${w(x,y)}"></i>`;
 let h=`<div class="torh" aria-hidden="true"><span class="hn">Input</span><div class="tk"><span class="bt" style="left:${pc(base)}">Base ${usd0(base)}</span></div><span class="hc">Change</span></div><ol class="tor">`;
 top.forEach(s=>{
 const K=KIND[s.k], l=Math.min(s.lo,s.hi), r=Math.max(s.lo,s.hi);
-h+=`<li data-id="${s.id}"><div class="nm"><b>${s.label}</b><span>${s.g?'Initiative '+s.g:'All five initiatives'}: ${K.f(s.vlo)} at low, ${K.f(s.vhi)} at high</span><span class="vh">Total contribution ${usd0(s.lo)} at low and ${usd0(s.hi)} at high.</span></div>
+h+=`<li data-id="${s.id}"><div class="nm"><b>${s.label}</b><span>${s.who}: ${K.f(s.vlo)} at low, ${K.f(s.vhi)} at high</span><span class="vh">Total contribution ${usd0(s.lo)} at low and ${usd0(s.hi)} at high.</span></div>
 <div class="tk" aria-hidden="true">${seg('lo',s.lo,base)}${seg('hi',base,s.hi)}<i class="bl" style="left:${pc(base)}"></i><span class="e l" style="right:calc(100% - ${pc(l)})">${usd0(l)}</span><span class="e r" style="left:${pc(r)}">${usd0(r)}</span></div>
 <div class="chg"><span class="vh">Change </span>${s.swing<0?MINUS:'+'}${usd0(Math.abs(s.swing))}</div></li>`;
 });
 $('torbox').innerHTML=h+'</ol>';
-$('mvsub').textContent=`Each bar moves one input from its low value to its high value and keeps every other input at base, where contribution is ${usd0(base)}. The eight largest are shown, with total contribution at each end. These bars stay at the base case and do not move with the sliders.`;
-const flat=INPUTS.length-S.length, WORD=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
-$('mvrest').textContent=`The first two move the total most, so I would replace those with real numbers first. The other ${rest.length} inputs with a range each move the total by ${usd0(Math.max(...rest.map(s=>Math.abs(s.swing))))} or less. ${WORD[flat]||flat} input${flat===1?' has':'s have'} one value in every case, so ${flat===1?'it moves':'they move'} nothing here.`;
+$('mvsub').textContent=`Each bar moves one input from its low value to its high value and keeps every other input at base, where contribution is ${usd0(base)}. The twelve largest are shown, with total contribution at each end. These bars stay at the base case and do not move with the sliders.`;
+const flat=INPUTS.length-S.length, WORD=['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen'];
+$('mvrest').textContent=`The first three move the total most, so I would replace those with real numbers first. The other ${rest.length} inputs with a range each move the total by ${usd0(Math.max(...rest.map(s=>Math.abs(s.swing))))} or less. ${WORD[flat]||flat} input${flat===1?' has':'s have'} one value in every case, so ${flat===1?'it moves':'they move'} nothing here.`;
 }
 
 /* ---------- US cost ---------- */

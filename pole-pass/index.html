@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Pole Pass | E-commerce challenge tools by Oscar Leung</title>
-<meta name="description" content="A concept for a fan pass: predict each race, earn points and move up levels that open limited drops early, never at a lower price.">
+<meta name="description" content="A concept for a fan pass: race predictions, off-season games and orders earn points that open limited drops early, never at a lower price.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
@@ -184,8 +184,53 @@ tr.me td:first-child{box-shadow:inset 2px 0 0 var(--teal)}
 .bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .6s var(--out)}
 .bar i.s{background:var(--silver)}
 .drawn .bar i{transform:scaleX(1)}
+/* breadcrumb, as on the other tool pages */
+.crumb{padding-top:6px;font-size:13px;color:var(--soft)}
+.crumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.crumb li{display:flex;align-items:center;gap:8px}
+.crumb li+li::before{content:"/";color:var(--silver)}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin-left:-10px;padding-left:10px}
+.crumb [aria-current]{color:var(--ink)}
+.crumb+.head{padding-top:6px}
+@media(max-width:600px){.crumb li:nth-child(2){display:none}}
+/* off-season: one card a month */
+.months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.mon{border:1px solid var(--rule);border-radius:4px;padding:18px 20px 20px;display:flex;flex-direction:column}
+.mon.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center}
+.mon .mh{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:24px}
+.mon.wide .mh{grid-column:1/-1}.mon.wide h3,.mon.wide .why{grid-column:1}.mon.wide .btn,.mon.wide .note{grid-column:2;grid-row:2/4}
+.mon h3{font-size:20px;font-weight:700;margin-top:4px}
+.mon .why{color:var(--soft);font-size:14px;margin-top:4px}
+.mon .do{margin-top:auto;padding-top:16px}
+.qq{font-weight:600;font-size:16px;line-height:1.35}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.opts button{border:1px solid var(--ink);border-radius:2px;min-height:50px;padding:4px 6px;font-weight:600;line-height:1.2}
+.opts button:not(:disabled):hover{background:var(--q)}
+.opts button:disabled{cursor:default;border-color:var(--rule);color:var(--soft)}
+.opts .ok:disabled{border:2px solid var(--teal);color:var(--ink)}
+.opts .no:disabled{border:1px solid var(--ink);color:var(--ink);text-decoration:line-through}
+.ck2{display:inline-block;width:11px;height:6px;border:2px solid var(--teal);border-top:0;border-right:0;transform:rotate(-45deg) translate(2px,-2px);margin-right:8px}
+.res{font-size:14px;margin-top:12px;min-height:44px}.res b{color:var(--teal)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+.lnk{font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:10px 0;min-height:44px}
+.kit{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;align-items:center}
+.kit .ph{background:#eaeef0;aspect-ratio:4/5}.kit img{width:100%;height:100%;object-fit:contain;display:block}
+.kit .when{margin:0}
+.kit .when div.you span:first-child::after{content:""}
+.kit .when div.you{box-shadow:inset 2px 0 0 var(--teal);padding-left:8px}
+.vote{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vote button{border:1px solid var(--rule);border-radius:4px;overflow:hidden;font-weight:600;text-align:center;padding:0 0 10px}
+.vote button:not(:disabled):hover{border-color:var(--ink)}
+.vote button:disabled{cursor:default}
+.vote [aria-pressed=true]{border:2px solid var(--teal)}
+.vote svg{display:block;width:100%;height:auto;aspect-ratio:1;margin-bottom:8px}
+.vote small{display:block;font:400 13px Inter,sans-serif;color:var(--soft)}
+.first{display:grid;grid-template-columns:168px minmax(0,1fr);gap:18px;align-items:center}
+.first svg{display:block;width:100%;height:auto}
+.first p{font-size:14px;margin-bottom:14px}
 .lst{margin:10px 0 0;padding-left:18px;font-size:14px}.lst li{padding:3px 0}
 footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);font-size:13px;padding:20px max(4vw,16px)}
+@media(max-width:1180px){.months{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:980px){.play{grid-template-columns:minmax(0,1fr);gap:24px}.side{position:static}.passw{max-width:360px;margin:0 auto}.split,.split.eq{grid-template-columns:minmax(0,1fr);gap:36px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){
  .pass .band{padding-top:12px}.pass .lvl{font-size:36px}
@@ -197,7 +242,9 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
  nav.views{flex-wrap:wrap;gap:0 22px}nav.views a{padding:11px 0 9px}
  .cmp{min-width:0}.cmp th,.cmp td{padding-left:3px;padding-right:3px}.cmp th{font-size:11px;letter-spacing:0}
  .race h2{font-size:26px}
+ .mon{padding:16px 16px 18px}.mon.wide{grid-template-columns:minmax(0,1fr)}.mon.wide .btn,.mon.wide .note{grid-column:1;grid-row:auto;margin-top:10px}.kit,.first{grid-template-columns:120px minmax(0,1fr);gap:14px}
 }
+@media(max-width:360px){.kit{grid-template-columns:84px minmax(0,1fr);gap:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tally li{opacity:1;transform:none}.stamp.on{opacity:1;transform:rotate(-8deg)}}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
@@ -209,18 +256,21 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
 <a href="../stock/">Stock tracker</a>
 <a href="../forecast/">Demand forecast</a>
 <a href="../drop/">Race-win drop</a>
+<a href="../basket/">Basket builder</a>
 <a href="../pole-pass/" aria-current="page">Pole Pass</a>
 <a href="../model/">Impact model</a>
 </div></div></nav>
 <div class="unoff"><span>Unofficial concept by Oscar Leung. Not affiliated with or endorsed by the Mercedes F1 team.</span></div>
 
 <div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><ol role="list"><li><a href="../">Tools</a></li><li>Initiative 5: bring fans back all year</li><li aria-current="page">Pole Pass</li></ol></nav>
   <div class="head">
     <h1>Pole Pass</h1>
-    <p>Predict each race of the 2027 season. Correct calls add points to your fan pass, and higher pass levels can buy limited products earlier. Points are never a discount.</p>
+    <p>Race predictions, off-season games and orders all add points to one fan pass. Higher pass levels can buy limited products earlier. Points are never a discount.</p>
   </div>
   <nav class="views" aria-label="Sections">
     <a href="#predict" id="n-predict">Predict</a>
+    <a href="#offseason" id="n-offseason">Off-season</a>
     <a href="#leaderboard" id="n-leaderboard">Leaderboard</a>
     <a href="#drops" id="n-drops">Pass levels and drops</a>
     <a href="#store" id="n-store">Store team view</a>
@@ -229,8 +279,8 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
 
 <main class="wrap">
   <section class="view" id="v-predict" aria-label="Predict">
-    <div class="play">
-      <aside class="side">
+    <div class="play" id="playPredict">
+      <aside class="side" id="side">
         <div class="passw"><div class="pass" id="pass" role="img" aria-label="Your fan pass"></div></div>
         <p class="sidenote">Sample fan. Your pass and points stay in this browser. <button type="button" class="again" id="again" hidden>Start over</button></p>
       </aside>
@@ -238,11 +288,29 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
     </div>
   </section>
 
+  <section class="view" id="v-offseason" aria-labelledby="h-off">
+    <div class="play" id="playOff">
+      <div>
+        <div class="race"><div><span class="lab">After the 2026 season</span><h2 id="h-off">14 weeks without a race</h2><p class="meta">Last race: Abu Dhabi, 6 December. First race: Bahrain, 14 March.</p></div>
+        <div class="closes"><span class="lab">Added since December</span><b class="num" id="offPts">0 points</b></div></div>
+        <div class="months">
+          <section class="mon" id="m-dec" aria-labelledby="t-dec"></section>
+          <section class="mon" id="m-jan" aria-labelledby="t-jan"></section>
+          <section class="mon" id="m-feb" aria-labelledby="t-feb"></section>
+          <section class="mon" id="m-mar" aria-labelledby="t-mar"></section>
+          <section class="mon wide" id="m-any" aria-labelledby="t-any"></section>
+        </div>
+        <p class="note" style="margin-top:14px">In this demo every month is open at once. The quiz answers and the kit's launch date are real; the vote, the points and the drop times are sample data.</p>
+        <p class="vh" role="status" id="offSay"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="view" id="v-leaderboard" aria-labelledby="h-lb">
     <h2 id="h-lb">Leaderboard</h2>
     <div class="lbtools">
-      <p class="note" id="lbNote">Top 10 of 48,210 players this season, then you. Names, scores and places are sample data.</p>
-      <div class="tabs" role="group" aria-label="Range"><button id="lb-season" aria-pressed="true">Season</button><button id="lb-round" aria-pressed="false">Last round</button></div>
+      <p class="note" id="lbNote">Top 10 of 48,210 pass holders, then you. Names, scores and places are sample data.</p>
+      <div class="tabs" role="group" aria-label="Range"><button id="lb-season" aria-pressed="true">All points</button><button id="lb-round" aria-pressed="false">Last round</button></div>
     </div>
     <table><thead><tr><th class="r" style="width:3.5em">Pos</th><th>Player</th><th>Pass level</th><th class="r">Points</th></tr></thead><tbody id="lbBody"></tbody></table>
   </section>
@@ -251,7 +319,7 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
     <div class="split">
       <div>
         <h2 id="h-dr">Pass levels</h2>
-        <p class="note" style="margin-top:6px">Points come only from predictions. Buying never earns points.</p>
+        <p class="note" style="margin-top:6px">Points come from race predictions, off-season games and orders, at 1 point for each $1. Fans who never buy can still climb.</p>
         <div style="overflow-x:auto"><table class="cmp"><thead id="cmpHead"></thead><tbody id="cmpBody"></tbody></table></div>
       </div>
       <div id="levelNow"></div>
@@ -268,7 +336,7 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
 
   <section class="view" id="v-store" aria-labelledby="h-st">
     <h2 id="h-st">Store team view</h2>
-    <p class="note" style="margin-top:6px">Pole Pass is pitched as an upgrade to the team's existing race predictors: fans keep predicting each race, and their points also build a pass level that opens early access to drops, never discounts. The picks in this demo are simplified, and a real version would keep the team's own questions. This view shows how a merch team would check that it sells. All figures are sample data for one made-up drop of 600 special-edition caps, sized to sit inside the ranges of the <a href="../model/">impact model</a>: 300 to 2,500 fans with an early window, and 5% to 15% of them buying.</p>
+    <p class="note" style="margin-top:6px">Pole Pass builds on the team's existing race predictors. Fans keep predicting each race, and off-season games and orders add points too. Points build a level that opens drops early, never a discount. The picks in this demo are simplified, and a real version would keep the team's own questions. This view shows how a merch team would check that it sells. All figures are sample data for one made-up drop of 600 special-edition caps, sized to sit inside the ranges of the <a href="../model/">impact model</a>: 300 to 2,500 fans with an early window, and 5% to 15% of them buying.</p>
     <div class="sum">
       <div><strong class="num">80%</strong><span>of units sold in early windows, the most allowed</span></div>
       <div><strong class="num">11 min</strong><span>for the public 20% to sell out</span></div>
@@ -279,7 +347,7 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
       <div>
         <h3>From playing to buying</h3>
         <table style="margin-top:10px"><thead><tr><th>Step</th><th class="r">Fans</th><th class="r">Of previous</th><th style="width:28%"></th></tr></thead><tbody id="funnel"></tbody></table>
-        <p class="note" style="margin-top:8px">Grey bars are a share of all players. Black bars are a share of the fans who had an early window.</p>
+        <p class="note" style="margin-top:8px">Grey bars are a share of all pass holders. The other bars are a share of the fans who had an early window.</p>
       </div>
       <div>
         <h3>Bought in their window, by level</h3>
@@ -288,8 +356,8 @@ footer{border-top:1px solid var(--rule);background:var(--q);color:var(--soft);fo
       </div>
     </div>
     <div class="split eq" style="margin-top:40px">
-      <div><h3>Settings the store team controls</h3><ul class="lst"><li>Points needed for each level</li><li>How long each early window lasts</li><li>Which drops are for one level only</li><li>Share of stock held for the public, and the per-fan limit</li><li>Which results trigger a drop, for example a Mercedes win</li></ul></div>
-      <div><h3>What a trial would measure</h3><ul class="lst"><li>Early-window conversion by level</li><li>Time to sell out, and stock left unsold</li><li>Share of buyers new to the store</li><li>Players who come back the next round</li><li>Complaints about access and fairness</li></ul></div>
+      <div><h3>Settings the store team controls</h3><ul class="lst"><li>Points for a prediction, a game and each $1 spent, and the points each level needs</li><li>How long each early window lasts</li><li>Which drops are for one level only</li><li>Share of stock held for the public, and the per-fan limit</li><li>Which results trigger a drop, for example a Mercedes win</li></ul></div>
+      <div><h3>What a trial would measure</h3><ul class="lst"><li>Orders per fan, against a random half of fans without early access</li><li>Visits between the last race and the first</li><li>Early-window conversion by level</li><li>Time to sell out, and stock left unsold</li><li>Share of buyers new to the store</li><li>Complaints about access and fairness</li></ul></div>
     </div>
   </section>
 </main>
@@ -371,6 +439,15 @@ const TIERS=[
  {k:'Garage',a:'G',min:400,perk:'2 h early on race specials'},
  {k:'Pit Wall',a:'PW',min:1200,perk:'24 h early, plus limited replicas'},
  {k:'Grid',a:'GR',min:2500,perk:'48 h early, plus Grid-only runs'}];
+/* Off-season: one thing to do in each month between the last race and the first. The quiz answers and the 2026 kit's launch date are real
+   (checked 31 December 2026); the shares of the vote, the points and the drop times are sample data. */
+const QUIZ=[
+ {q:'How many races did the team win in 2026?',o:['11','13','15'],a:1,w:'Ten for Kimi Antonelli and three for George Russell.'},
+ {q:"Where did Kimi Antonelli win the Drivers' title?",o:['Mexico City','Monza','Abu Dhabi'],a:0,w:'On 1 November, a week before the team title.'},
+ {q:"How many Constructors' titles does the team have?",o:['7','8','9'],a:2,w:'The ninth came in Brazil on 8 November.'}];
+const VOTE={black:61,white:39};   // sample result, in percent
+const BAG=121;                    // the example bag from the basket builder page: T-shirt $45, cap $55 and pin badge $21
+const KITPUB=[3,10];              // the sample team kit drop opens to everyone on a Thursday at 10:00
 const PERKS=[['Drop reminders',1,1,1,1],['Reserve a race winner tee before the race',1,1,1,1],['Early window on race specials',0,'2 h','24 h','48 h'],['Early window on limited replicas',0,0,'24 h','48 h'],['Grid-only runs',0,0,0,1],['Items per fan in early windows','–',2,2,2]];
 const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 /* Five of the six drops are real products from the team's public US store (names, photos and prices as listed on 23 December 2026).
@@ -378,7 +455,7 @@ const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
    so it has steps instead of level windows. Drop sizes, times and level rules are sample data. */
 const SHOT='https://cdn.shopify.com/s/files/1/0665/3126/2712/files/';
 const DROPS=[
- {n:'Race winner tee',price:45,sub:'Printed only if Russell or Antonelli wins. Anyone can reserve a size before the race.',flag:1,h:{},steps:[['Reserve a size','Before the race'],['After a Mercedes win','Held for 72 hours'],['Everyone else','When the holds end']],sh:'tee',c:'#eceef1',bg:'#f3f3f3'},
+ {n:'Race winner tee',price:45,sub:'On sale only if Russell or Antonelli wins. Anyone can reserve a size before the race.',flag:1,h:{},steps:[['Reserve a size','Before the race'],['After a Mercedes win','Held for 72 hours'],['Everyone else','When the holds end']],sh:'tee',c:'#eceef1',bg:'#f3f3f3'},
  {n:'2026 Special Edition Miami Driver Cap Pink',price:55,im:'KR2383_1_Photography_Front.jpg?v=1775125454',bg:'#ecedef',sub:'Race special. Sample drop: 600 caps.',pub:[4,18],h:{Grid:48,'Pit Wall':24,Garage:2},sh:'cap',c:'#16181c'},
  {n:'Kimi Antonelli 2026 Mini Bell Helmet Replica 1:2',price:240,im:'4100527_KA_Mini_Helmet_1.jpg?v=1774973906',bg:'#ecedef',sub:'Half-scale replica. Sample drop: 300 helmets.',pub:[3,18],h:{Grid:48,'Pit Wall':24},sh:'helm',c:'#d4d8de'},
  {n:'Mens Las Vegas Jacket Black',price:200,im:'KT6348_1_APPAREL_Photography_Front_Center_View_grey.jpg?v=1789555620',bg:'#e9eef2',sub:'Race special. Sample drop: 400 jackets.',pub:[5,10],h:{Grid:48,'Pit Wall':24,Garage:2},sh:'jacket',c:'#16181c'},
@@ -389,7 +466,7 @@ const DROPS=[
    so 2,400 had an early window for the cap (the model uses 300 to 2,500) and 300 of them bought (12.5%; the model uses 5% to 15%). */
 const POP=48210,LOCKED=31900;
 const FANS=[['Rhea_Laps',4960,81],['boxboxbex',4815,90],['apexhunter',4700,75],['DRSzone_Dan',4540,85],['Mila.K',4425,71],['torque_tom',4310,80],['slipstreamSam',4180,86],['NoorRaces',4075,76],['lateBraker',3960,70],['ChiaraP',3850,80],['gridwalk_gus',3790,75],['jules_sector3',3705,85]];
-const FUNNEL=[['Players this season',POP,1],['Locked picks for the round',LOCKED,1],['Had an early window for the cap',2400,0],['Opened the drop in their window',1560,0],['Bought in an early window',300,0]];
+const FUNNEL=[['Pass holders',POP,1],['Locked picks for the round',LOCKED,1],['Had an early window for the cap',2400,0],['Opened the drop in their window',1560,0],['Bought in an early window',300,0]];
 const BYTIER=[['Grid','48 h',100,60],['Pit Wall','24 h',500,120],['Garage','2 h',1800,120]];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -400,10 +477,11 @@ const frac=p=>{const t=tierOf(p),n=nextTier(p);return n?(p-t.min)/(n.min-t.min):
 const fmt=n=>n.toLocaleString('en-US');
 let S;
 const blank=()=>({pod:[null,null,null],fl:'',sc:null});
-const fresh=()=>({pts:1085,ri:0,streak:1,pick:blank(),locked:false,last:null,lastPts:0,lb:'season'});
-const isFresh=()=>S.ri===0&&S.pts===1085&&!S.locked&&!S.last&&!S.pick.pod.some(Boolean)&&!S.pick.fl&&!S.pick.sc;
+const blankOff=()=>({q:0,ans:[null,null,null],vote:'',order:false,pts:0});
+const fresh=()=>({pts:1085,ri:0,streak:1,pick:blank(),locked:false,last:null,lastPts:0,lb:'season',off:blankOff()});
+const isFresh=()=>S.ri===0&&S.pts===1085&&!S.off.pts&&!S.locked&&!S.last&&!S.pick.pod.some(Boolean)&&!S.pick.fl&&!S.pick.sc;
 let gen=0;   // goes up on "Start over", so anything still waiting from an earlier round stops
-function save(){try{localStorage.setItem('pole-pass-v5',JSON.stringify(S))}catch(e){}const b=$('again');if(b)b.hidden=isFresh()}
+function save(){try{localStorage.setItem('pole-pass-v6',JSON.stringify(S))}catch(e){}const b=$('again');if(b)b.hidden=isFresh()}
 
 /* pass */
 function passHTML(pts){
@@ -527,13 +605,14 @@ function showAfter(quiet){
  const w=drv(L.R.res[0]),more=S.ri+1<RACES.length;
  a.innerHTML=`<div class="tally"><ul>${L.lines.map(l=>`<li><span><span class="${l[2]?'y':''}">${esc(l[0])}</span> <span class="z">· ${esc(l[1])}</span></span><span class="num ${l[2]?'y':'z'}">${l[2]?'+'+l[2]:'0'}</span></li>`).join('')}</ul>
  <div class="total"><span class="lab">Points this round</span><strong class="num" id="rtot">0</strong></div></div>
- ${w.ours?`<div class="buy"><div class="ph">${teeSVG({id:'buy'+L.r,side:'front',color:'black',no:w.no,name:w.n.split(' ').pop().toUpperCase(),race:teeRace(L),label:'Black T-shirt, front: '+w.n.split(' ').pop().toUpperCase()+' '+w.no+', race winner '+teeRace(L)+' 2027. Concept design'})}</div><div><span class="tag t">Drop open</span><h3 style="margin-top:8px">Race winner tee, ${esc(w.n)}</h3><p>$45 (sample price). The tee is printed only after a Mercedes win. Fans who reserved a size before the race now have it held for 72 hours, and what is left goes on general sale after that.</p></div><a class="btn" href="${DROP_URL}">See the race-win drop demo</a></div>`
- :`<div class="buy"><div class="ph">${teeSVG({id:'buy'+L.r,side:'front',color:'black',blank:1,label:'Plain black T-shirt: nothing was printed'})}</div><div><span class="tag s">No drop</span><h3 style="margin-top:8px">${esc(w.n)} won, so no race winner tee is printed this time</h3><p>Reservations carry over to the next race. Your points still move you towards earlier windows on the next drops.</p></div><a class="btn ghost" href="#drops">See upcoming drops</a></div>`}
+ ${w.ours?`<div class="buy"><div class="ph">${teeSVG({id:'buy'+L.r,side:'front',color:'black',no:w.no,name:w.n.split(' ').pop().toUpperCase(),race:teeRace(L),label:'Black T-shirt, front: '+w.n.split(' ').pop().toUpperCase()+' '+w.no+', race winner '+teeRace(L)+' 2027. Concept design'})}</div><div><span class="tag t">Drop open</span><h3 style="margin-top:8px">Race winner tee, ${esc(w.n)}</h3><p>$35 (sample price). The tee goes on sale only after a Mercedes win. Reserved sizes are held for 72 hours, and waiting fans get unclaimed shirts or one from a second print run.</p></div><a class="btn" href="${DROP_URL}">See the race-win drop demo</a></div>`
+ :`<div class="buy"><div class="ph">${teeSVG({id:'buy'+L.r,side:'front',color:'black',blank:1,label:'Plain black T-shirt: no race winner tee this time'})}</div><div><span class="tag s">No drop</span><h3 style="margin-top:8px">${esc(w.n)} won, so no race winner tee goes on sale this time</h3><p>Reservations carry over to the next race. Your points still move you towards earlier windows on the next drops.</p></div><a class="btn ghost" href="#drops">See upcoming drops</a></div>`}
  <div class="act"><button class="btn" id="next">${more?`Next: ${esc(RACES[S.ri+1].name)}`:'Finish the demo'}</button></div>`;
  const lis=[...a.querySelectorAll('.tally li')];
  lis.forEach((li,i)=>setTimeout(()=>li.classList.add('in'),RM.matches?0:i*60));
  setTimeout(()=>{
   if(g!==gen)return;
+  if(quiet){$('rtot').textContent=fmt(L.total);renderLB();renderDrops();return}
   tweenNum($('rtot'),0,L.total);
   tweenNum($('passPts'),L.before,S.pts,600);
   if(L.up){$('meter').style.transform='scaleX(1)';setTimeout(()=>{if(g===gen)reissue()},RM.matches?0:650)}
@@ -541,6 +620,46 @@ function showAfter(quiet){
   renderLB();renderDrops();
   if(!quiet&&document.activeElement===document.body&&$('next'))$('next').focus({preventScroll:true});
  },RM.matches?0:lis.length*60+150);
+}
+
+/* off-season */
+const head=(id,m,tag,on,h,why)=>`<div class="mh"><span class="lab">${m}</span><span class="tag ${on?'t':'s'}">${tag}</span></div><h3 id="t-${id}">${h}</h3><p class="why">${why}</p>`;
+/* adds points outside the race predictions, and lets the pass count up or change level as it does after a race */
+function award(n,say){
+ const before=S.pts,tb=tierOf(before).k,g=gen;S.pts+=n;S.off.pts+=n;save();
+ const up=tierOf(S.pts).k!==tb;
+ tweenNum($('passPts'),before,S.pts,600);
+ if(up){$('meter').style.transform='scaleX(1)';setTimeout(()=>{if(g===gen)reissue()},RM.matches?0:650)}
+ else{$('meter').style.transform=`scaleX(${frac(S.pts).toFixed(3)})`;setTimeout(()=>{if(g===gen)renderPass()},RM.matches?0:700)}
+ $('offSay').textContent=`${say} ${n} points added, ${fmt(S.pts)} in total.${up?` You are now at ${tierOf(S.pts).k} level.`:''}`;
+ renderLB();renderDrops();renderOff();
+}
+function renderOff(){
+ const o=S.off,t=tierOf(S.pts),i=Math.min(o.q,QUIZ.length-1),Q=QUIZ[i],a=o.ans[i],all=o.ans.every(x=>x!==null),right=o.ans.filter((x,j)=>x===QUIZ[j].a).length;
+ $('offPts').textContent=(o.pts?'+':'')+fmt(o.pts)+' points';
+ const qp=o.ans.reduce((s,x,j)=>s+(x===null?0:x===QUIZ[j].a?20:5),0);
+ $('m-dec').innerHTML=head('dec','December',all?`Done: +${qp}`:'+20 each',1,'Season quiz','Three questions on the season just gone.')+
+  `<div class="do"><p class="qq" id="qq">${esc(Q.q)}</p><div class="opts" role="group" aria-labelledby="qq">${Q.o.map((x,j)=>`<button type="button" data-q="${j}" ${a!==null?'disabled':''} class="${a===null?'':j===Q.a?'ok':j===a?'no':''}">${a!==null&&j===Q.a?'<span class="ck2" aria-hidden="true"></span>':''}${esc(x)}</button>`).join('')}</div>
+  <p class="res">${a===null?'':`${a===Q.a?'<b>Right, +20.</b>':'<b>Not this time, +5 for playing.</b>'} ${esc(Q.w)}`}</p>
+  <div class="foot"><span class="note">${all&&i===QUIZ.length-1&&a!==null?`${right} of ${QUIZ.length} right`:`Question ${i+1} of ${QUIZ.length}`}</span>${a!==null&&i<QUIZ.length-1?'<button type="button" class="lnk" id="qNext">Next question</button>':''}</div></div>`;
+ const kd={pub:KITPUB},early={Grid:48,'Pit Wall':24,Garage:2};
+ $('m-jan').innerHTML=head('jan','January',early[t.k]?`You: ${early[t.k]} h early`:'You: launch day',!!early[t.k],'Team kit drop',"The 2026 kit went on sale on 15 January. Pass holders would shop first.")+
+  `<div class="do kit"><div class="ph"><img src="${SHOT}KF0161_1_APPAREL_Photography_Front_Center_View_grey.jpg?v=1767868252&amp;width=640" width="640" height="800" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="Mens 2026 Team Driver Tee Black, product photo from the team's US store"></div><div class="when">${Object.entries(early).map(([k,h])=>`<div class="${k===t.k?'you':''}"><span>${k}</span><span>${when(kd,h)}</span></div>`).join('')}<div class="${early[t.k]?'':'you'}"><span>Everyone</span><span>${when(kd,0)}</span></div></div></div>`;
+ $('m-feb').innerHTML=head('feb','February',o.vote?'Done: +20':'+20',1,'Vote on the first race tee','The store team sees what fans want before it prints.')+
+  `<div class="do"><div class="vote" role="group" aria-label="Which colour should the first race winner tee be?">${['black','white'].map(c=>`<button type="button" data-vote="${c}" aria-pressed="${o.vote===c}" ${o.vote?'disabled':''}>${teeSVG({id:'v'+c,side:'front',color:c,label:c+' race winner T-shirt, concept design'})}${c==='black'?'Black':'White'}${o.vote?`<small class="num">${VOTE[c]}% of votes</small>`:'<small>Vote for this one</small>'}</button>`).join('')}</div></div>`;
+ $('m-mar').innerHTML=head('mar','March','Bahrain, 14 March',0,'Reserve the first race tee','Pick a size before the race. Pay only if the team wins.')+
+  `<div class="do first"><div>${teeSVG({id:'mar',side:'front',color:'black',no:12,name:'ANTONELLI',race:'BAHRAIN',label:'Black T-shirt, front: ANTONELLI 12, race winner BAHRAIN 2027. Concept design'})}</div><div><p>Reservations show the store team which sizes the second print run needs.</p><a class="btn" href="${DROP_URL}">Reserve a size</a></div></div>`;
+ $('m-any').innerHTML=head('any','Any month',o.order?`Done: +${BAG}`:'1 point for each $1',1,'Orders count too',`The $${BAG} bag from the <a href="../basket/">basket builder</a> is worth ${BAG} points.`)+
+  (o.order?`<p class="note" tabindex="-1" id="orderDone">Sample order added</p>`:`<button type="button" class="btn" id="orderBtn">Add the $${BAG} order</button>`);
+ /* the two T-shirt pictures share one drawing: keep each picture square around the shirt */
+ $('m-feb').querySelectorAll('svg').forEach(s=>s.setAttribute('viewBox','0 60 800 860'));
+}
+function offClick(b){
+ const o=S.off;
+ if(b.dataset.q!==undefined&&o.ans[o.q]===null){const Q=QUIZ[o.q],hit=+b.dataset.q===Q.a;o.ans[o.q]=+b.dataset.q;award(hit?20:5,hit?'Right.':`The answer was ${Q.o[Q.a]}.`);const n=$('qNext');if(n)n.focus({preventScroll:true});return}
+ if(b.id==='qNext'){o.q++;save();renderOff();$('m-dec').querySelector('[data-q]').focus({preventScroll:true});return}
+ if(b.dataset.vote&&!o.vote){o.vote=b.dataset.vote;award(20,`You voted for ${o.vote}.`);return}
+ if(b.id==='orderBtn'&&!o.order){o.order=true;award(BAG,'Sample order added.');$('orderDone').focus({preventScroll:true})}
 }
 
 /* leaderboard */
@@ -555,7 +674,7 @@ function renderLB(){
  else{show=rows.slice(0,10).map((r,i)=>[i+1,r]);
   show.push([played?fmt(placeAt(mine,season?[[low,rows.length+1],[2500,100],[1200,600],[400,2400],[0,POP]]:[[low,rows.length+1],[60,400],[40,4000],[20,16000],[0,LOCKED]])):'–',me])}
  $('lbBody').innerHTML=show.map(([pos,r])=>`<tr class="${r.me?'me':''}"><td class="r">${pos}</td><td>${esc(r.n)}</td><td>${season?esc(tierOf(r.p).k):'–'}</td><td class="r">${r.me&&!played?'–':fmt(r.p)}</td></tr>`).join('');
- $('lbNote').textContent=season?`Top 10 of ${fmt(POP)} players this season, then you. Names, scores and places are sample data.`:`Top 10 of the ${fmt(LOCKED)} players who locked picks for the last round, then you. Names, scores and places are sample data.`;
+ $('lbNote').textContent=season?`Top 10 of ${fmt(POP)} pass holders, then you. Names, scores and places are sample data.`:`Top 10 of the ${fmt(LOCKED)} players who locked picks for the last round, then you. Names, scores and places are sample data.`;
  $('lb-season').setAttribute('aria-pressed',m==='season');$('lb-round').setAttribute('aria-pressed',m==='round');
 }
 
@@ -597,12 +716,15 @@ function renderStore(){
 let drawn=false;
 function drawBars(){if(drawn)return;drawn=true;requestAnimationFrame(()=>requestAnimationFrame(()=>$('v-store').classList.add('drawn')))}
 
-const VIEWS=['predict','leaderboard','drops','store'];
+const VIEWS=['predict','offseason','leaderboard','drops','store'];
 let viewNow=null;
 function route(){
  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'predict';
  for(const k of VIEWS){$('v-'+k).classList.toggle('on',k===v);const a=$('n-'+k);k===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')}
  if(v==='store')drawBars();
+ /* the pass stands beside both the race picks and the off-season cards */
+ const host=v==='offseason'?$('playOff'):v==='predict'?$('playPredict'):null;
+ if(host&&$('side').parentNode!==host)host.prepend($('side'));
  /* a section always opens at its top: if the section tabs are out of sight, bring them back */
  if(viewNow&&viewNow!==v){const top=document.querySelector('nav.views').getBoundingClientRect().top;if(top<0||top>innerHeight-80)scrollTo({top:scrollY+top-8,behavior:'auto'})}
  viewNow=v;
@@ -611,7 +733,7 @@ function route(){
 const toSlip=()=>{if($('slip').getBoundingClientRect().top<0)$('slip').scrollIntoView({behavior:RM.matches?'auto':'smooth',block:'start'})};
 function again(){
  gen++;S=fresh();save();
- renderPass();renderSlip();renderLB();renderDrops();toSlip();dropIn();
+ renderPass();renderSlip();renderLB();renderDrops();renderOff();toSlip();dropIn();
 }
 let hit={t:-1e9,x:0,y:0};
 document.addEventListener('click',e=>{
@@ -622,6 +744,7 @@ document.addEventListener('click',e=>{
   hit={t:e.timeStamp,x:e.clientX,y:e.clientY}}
  if(b.id==='again'||b.id==='againEnd'){again();return}
  if(b.id==='lb-season'||b.id==='lb-round'){S.lb=b.id==='lb-season'?'season':'round';renderLB();save();return}
+ if($('v-offseason').contains(b)&&!$('side').contains(b)){offClick(b);return}
  if(!$('slip').contains(b))return;
  const p=S.pick;
  if(b.dataset.k==='sc'&&!S.locked){p.sc=b.dataset.v;renderSlip();save();return}
@@ -640,9 +763,10 @@ addEventListener('hashchange',route);
 
 function start(d){
  S=d&&d.pick&&d.pick.pod&&d.pick.pod.length===3?d:null;
- if(!S){try{const x=JSON.parse(localStorage.getItem('pole-pass-v5'));if(x&&x.pick&&x.pick.pod&&x.pick.pod.length===3)S=x}catch(e){}}
+ if(!S){try{const x=JSON.parse(localStorage.getItem('pole-pass-v6'));if(x&&x.pick&&x.pick.pod&&x.pick.pod.length===3)S=x}catch(e){}}
  if(!S)S=fresh();
- renderPass();renderSlip();renderLB();renderDrops();renderStore();route();dropIn();
+ if(!S.off||!Array.isArray(S.off.ans))S.off=blankOff();
+ renderPass();renderSlip();renderLB();renderDrops();renderOff();renderStore();route();dropIn();
  $('again').hidden=isFresh();
  /* a result that was on screen when the page was closed or reloaded is shown again */
  if(S.show&&S.last&&S.locked&&!over())playReplay(true);
