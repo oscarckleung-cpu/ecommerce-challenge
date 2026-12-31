@@ -502,9 +502,9 @@ function renderFlow(){
   /* orders and the second print run show only once they have happened */
   const over=S.won&&left().ms<=0,h=S.won?Math.min(HOLD_H,(now()-S.wonAt)/3600e3):0,sold=s=>Math.round(n[s]*claimFrac(h))+(S.claimed&&s===S.size?1:0);
   const at=over?3:S.won?2:S.lost?1:0;
-  const st=[['Before the race',`The fan reserves a size and pays nothing. A first run of ${fmt(sum(s=>STOCK[s]))} shirts is printed and ready.`,L.length,'reserved'],
-    ['The race',`If ${d.last} wins, the fans who reserved hear within minutes. If not, nothing is charged and the reservation moves to the next race.`,sum(s=>n[s]),`for ${d.last}`],
-    ['The next 72 hours',`Fans buy the size held for them. It is already printed, so it ships within ${SHIP_WD} working days.`,S.won?sum(sold):null,over||!S.won?'bought':'bought so far'],
+  const st=[['Before the race',`The fan reserves a size and pays nothing. A first run of ${fmt(sum(s=>STOCK[s]))} shirts is printed, without the race name.`,L.length,'reserved'],
+    ['The race',`If ${d.last} wins, the fans who reserved hear within minutes. If not, nothing is charged, the reservation moves to the next race and the first run sells as driver shirts.`,sum(s=>n[s]),`for ${d.last}`],
+    ['The next 72 hours',`Fans buy the size held for them. Only the race name is added, so it ships within ${SHIP_WD} working days.`,S.won?sum(sold):null,over||!S.won?'bought':'bought so far'],
     ['After 72 hours','Unclaimed shirts go to waiting fans, then on general sale. Only the sizes still short are printed again, and they ship within three weeks.',over?sum(s=>Math.max(0,end(s)-STOCK[s])):null,'printed again']];
   $('flow').innerHTML=st.map(([t,p,v,c],i)=>`<li${i===at?' aria-current="step"':''}><span class="n" aria-hidden="true">${i+1}</span><div><b>${t}${i===at?'<span class="now">Now</span>':''}</b><p>${p}</p></div><div class="q"><b>${v==null?'–':fmt(v)}</b> ${c}</div></li>`).join('');
 }
