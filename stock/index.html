@@ -38,28 +38,17 @@ main [tabindex="-1"]:focus:not(:focus-visible){outline:0}
 .crumb a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin-left:-10px;padding-left:10px}
 @media(max-width:560px){.crumb li:nth-child(2){display:none}}
 .crumb [aria-current]{color:var(--ink)}
-.head{padding:2px 0 22px}
+.head{padding:2px 0 18px}
 .head h1{margin-bottom:12px}
-.head .lede{font-size:16px;max-width:70ch;margin:0}
+.head .lede{font-size:16px;max-width:none;margin:0;text-wrap:pretty}
 
-/* the four figures */
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
-.figs>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:14px 16px 14px 0;margin-right:16px;border-right:1px solid var(--rule)}
-.figs>div:last-child{border-right:0;margin-right:0;padding-right:0}
-.figs dd{margin:0;font:600 clamp(30px,4vw,44px)/1.05 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.figs dt{margin-top:6px;font-size:14px;line-height:1.35;color:var(--soft)}
-.figs dt i,.cov i{display:inline-block;width:10px;height:10px;background:var(--teal);margin-right:7px}
 .note{font-size:14px;color:var(--soft);margin:10px 0 0;max-width:none}
-@media(max-width:640px){
-.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
-.figs>div:nth-child(2){border-right:0;margin-right:0;padding-right:0}
-.figs>div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
-}
-
 /* sections */
 main section{padding-top:36px}
+main .try+section{padding-top:0}
+main .try+section>h2{border-top:0;padding-top:0}
 main section>h2{padding-top:18px;border-top:1px solid var(--rule);margin-bottom:6px}
-.sub{color:var(--soft);font-size:14px;margin-bottom:16px}
+main .sub{color:var(--soft);font-size:14px;margin-bottom:16px;max-width:none;text-wrap:pretty}
 
 /* buttons and form controls */
 main button,a.btn{font:600 14px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background-color .15s}
@@ -97,7 +86,7 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 .ctl .f{display:grid;gap:6px}
 .ctl label{font-size:13px;color:var(--soft)}
 @media(max-width:1000px){.ctl{grid-template-columns:repeat(2,minmax(0,1fr))}.ctl .f.s{grid-column:1/-1}.ctl #reset{justify-self:start}}
-@media(max-width:520px){.ctl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ctl .f:nth-child(4){grid-column:1/-1}}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 28px;padding:12px 0;border-top:1px solid var(--rule)}
 .count{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
 .legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--soft)}
@@ -129,6 +118,7 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 .pr .p{display:inline-block;margin-right:16px;white-space:nowrap}
 .pr b{font-weight:600}
 .pr s{color:var(--soft);margin-left:3px}
+.cov i{display:inline-block;width:10px;height:10px;background:var(--teal);margin-right:7px}
 .info .cov{display:flex;align-items:center;margin-top:6px}
 .cov i{flex:none}
 .sz{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
@@ -152,6 +142,7 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 }
 .empty{padding:28px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
 .empty p{margin:0 0 14px}
+.dl{margin:16px 0 0;font-size:14px}
 .more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:16px}
 .more span{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 .nojs{padding:16px 0;border-top:1px solid var(--ink);max-width:none}
@@ -163,13 +154,13 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 .how ul{margin:0;padding-left:18px;max-width:70ch}
 .how li{margin-bottom:6px}
 .how li::marker{color:var(--mid)}
-.how .dl{margin:14px 0 4px}
 @media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
 /* the shared frame's brand line is wider than a narrow phone screen: on this page the byline may drop to a second line */
 @media(max-width:405px){nav.sitenav a.brand{white-space:normal}nav.sitenav a.brand small{white-space:nowrap;margin-left:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/start.css">
 <noscript><style>#ctl,.bar,#rows,#bysize,.blkb .ic,.js{display:none}.blkb{pointer-events:none}</style></noscript>
 </head>
 <body>
@@ -199,20 +190,14 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 
 <header class="head">
 <h1>198 of the 631 sizes sold out in the US store were in stock in the UK</h1>
-<p class="lede">This page compares the UK and US online stores of the Mercedes F1 team, size by size, for 181 products from the 2026 season that both stores list. It is a snapshot of the public store pages taken on 23 December 2026, so it is not live and it is not sales data.</p>
+<p class="lede">The Mercedes F1 team’s UK and US stores, compared size by size on 23 December 2026: 181 products, 811 sizes.</p>
 </header>
 
-<dl class="figs" id="figures">
-<div><dt>sizes listed on both stores</dt><dd id="f-sizes">811</dd></div>
-<div><dt>sold out in the US</dt><dd id="f-usout">631</dd></div>
-<div><dt><i aria-hidden="true"></i>of those in stock in the UK</dt><dd id="f-cover">198</dd></div>
-<div><dt>their value at US prices</dt><dd id="f-value">$18,941</dd></div>
-</dl>
-<p class="note">A size in stock tells you it can be sold, not how many are left. The store pages do not show quantities.</p>
+<div class="try js"><span class="k">Try this</span><p><b>Choose a bar</b> to list the products behind it, or <b>search for a product</b> you know.</p></div>
 
 <section id="picture" aria-labelledby="pic-h">
 <h2 id="pic-h">Where the 811 sizes were in stock</h2>
-<p class="sub">The teal bar is the opportunity: sizes the US had sold out while the UK still had them. <span class="js">Choose a bar to see its products in the list below.</span></p>
+<p class="sub">Teal is the opportunity: the US had sold out while the UK still had the size. Store pages show whether a size can be bought, not how many are left.</p>
 <div class="pic" role="group" aria-labelledby="pic-h">
 <div class="grp"><h3>Sold out in the US <span><span id="n-usout">631</span> sizes</span></h3>
 <button type="button" class="blkb" data-status="cover"><span class="l">In stock in the UK</span><span class="v"><span class="bar1" id="bar-cover" style="--w:0.4573"></span><b id="n-cover">198</b><span class="vh"> sizes</span></span><span class="vh js">. Show these products in the list.</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></button>
@@ -225,13 +210,7 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 </div>
 </section>
 
-<section id="bysize" aria-labelledby="bys-h">
-<h2 id="bys-h">Which sizes were sold out</h2>
-<p class="sub">Share of the products in each size that were sold out, for clothing sold in letter sizes.</p>
-<ul class="lg" role="list"><li><i></i>US store</li><li><i class="k"></i>UK store</li></ul>
-<ul class="bys" id="bys" role="list"></ul>
-<p class="note">Sold out can mean strong demand or a small order. The <a href="../forecast/">demand forecast</a> looks at which sizes each region is likely to need.</p>
-</section>
+
 
 <section id="list" aria-labelledby="list-h">
 <h2 id="list-h" tabindex="-1">Check it product by product</h2>
@@ -268,12 +247,18 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 <button type="button" id="reset2">Reset filters</button>
 </div>
 <div class="more" id="pager" hidden><button type="button" class="pri" id="more">Show 20 more</button><span id="shown"></span></div>
+<p class="dl"><a href="../files/stock-tracker.xlsx" download>Download all 811 sizes (Excel)</a></p>
 <p class="vh" id="say" role="status" aria-live="polite"></p>
 <noscript><p class="nojs">The product list needs JavaScript. The figures, the picture and the Excel download work without it.</p></noscript>
 </section>
 
-<section id="how" aria-labelledby="how-h">
-<h2 id="how-h">How to read this</h2>
+<div class="folds">
+<details class="fold" id="bysize"><summary><h2>Which sizes were sold out</h2><span class="d">The share of products sold out in each letter size, UK and US.</span></summary><div class="in">
+<ul class="lg" role="list"><li><i></i>US store</li><li><i class="k"></i>UK store</li></ul>
+<ul class="bys" id="bys" role="list"></ul>
+<p class="note">Clothing sold in letter sizes only. Sold out can mean strong demand or a small order. The <a href="../forecast/">demand forecast</a> looks at which sizes each region is likely to need.</p>
+</div></details>
+<details class="fold" id="how"><summary><h2>How to read this</h2><span class="d">How the snapshot was taken, what the numbers mean and what they cannot show.</span></summary><div class="in">
 <div class="how">
 <div>
 <h3>How the snapshot was taken</h3>
@@ -310,12 +295,12 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 <ul>
 <li>Every product links to its page on both stores. The links open in a new tab.</li>
 <li>If the US page shows prices in pounds, change the shipping location on that page to United States.</li>
-<li>The Excel workbook holds the full table, with one row for each of the 811 sizes.</li>
+<li>The <a href="../files/stock-tracker.xlsx" download>Excel workbook</a> holds the full table, with one row for each of the 811 sizes.</li>
 </ul>
-<p class="dl"><a class="btn" href="../files/stock-tracker.xlsx" download>Download the full table (Excel)</a></p>
 </div>
 </div>
-</section>
+</div></details>
+</div>
 </main>
 
 <footer class="sitefoot"><div class="in">
@@ -327,7 +312,7 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 (function(){
 'use strict';
 var P=JSON.parse(document.getElementById('data').textContent);
-var TOTAL=P.length,STEP=20;
+var TOTAL=P.length,FIRST=6,STEP=20;
 var UK='https://shop.mercedesamgf1.com/products/',US='https://shop-us.mercedesamgf1.com/products/';
 var GROUPS=['cover','bothout','bothin','usonly'];
 var SIZE={'ADULT':'Adult','YOUTH':'Youth','One Size':'One size'};
@@ -435,11 +420,11 @@ function rowHTML(p){
     '</div></li>';
 }
 
-/* filter, sort and show 20 at a time */
+/* filter, sort, show 6 and then 20 at a time */
 var found=[],shown=0,applied='';
 function stateKey(){return[q.value,rangeSel.value,statusSel.value,sortSel.value].join('\n')}
 function add(){
-  var next=found.slice(shown,shown+STEP),left;
+  var next=found.slice(shown,shown+(shown?STEP:FIRST)),left;
   rows.insertAdjacentHTML('beforeend',next.map(rowHTML).join(''));
   shown+=next.length;
   left=found.length-shown;

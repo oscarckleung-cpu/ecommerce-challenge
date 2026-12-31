@@ -1,0 +1,37 @@
+/* The "Try this" strip and the folded sections that every tool page uses.
+   Load it after the page's own styles and site.css. Colours follow the visitor's light or dark setting. */
+:root{--t-tint:#e6f4f2;--t-ink:#0a0a0a;--t-soft:#55585c;--t-teal:#0b7168;--t-line:#e3e3e3;--t-btn:#0a0a0a;--t-btnt:#fff;--t-btnh:#2a2a2a}
+@supports (color:light-dark(#000,#fff)){
+:root{--t-tint:light-dark(#e6f4f2,#10231f);--t-ink:light-dark(#0a0a0a,#f2f2f2);--t-soft:light-dark(#55585c,#a6a9ad);--t-teal:light-dark(#0b7168,#25d0bf);--t-line:light-dark(#e3e3e3,#2a2a2a);--t-btn:light-dark(#0a0a0a,#f2f2f2);--t-btnt:light-dark(#fff,#0a0a0a);--t-btnh:light-dark(#2a2a2a,#d6d6d6)}
+}
+/* one instruction per tool, under the title */
+.try{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin:0 0 28px;padding:16px 20px;background:var(--t-tint);color:var(--t-ink);border-radius:2px}
+.try *{box-sizing:border-box}
+.try[hidden],.try [hidden]{display:none}
+.try .k{flex:none;font:600 14px/1.4 Inter,system-ui,sans-serif;color:var(--t-teal)}
+.try p{flex:1 1 300px;margin:0;max-width:none;font:400 17px/1.45 Inter,system-ui,sans-serif;text-wrap:pretty}
+.try p b{font-weight:600}
+.try .do{display:flex;flex-wrap:wrap;gap:10px;flex:none}
+body .try button,body .try a.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid var(--t-btn);border-radius:2px;background:var(--t-btn);color:var(--t-btnt);font:600 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+body .try button:hover:not(:disabled),body .try a.go:hover{background:var(--t-btnh);border-color:var(--t-btnh)}
+body .try button.alt{background:transparent;color:var(--t-ink)}
+body .try button.alt:hover:not(:disabled){background:var(--t-line);border-color:var(--t-btn)}
+body .try button:disabled{opacity:.4;cursor:default}
+/* the long detail stays on the page, one click away */
+.folds{margin-top:44px;border-bottom:1px solid var(--t-line)}
+.fold{border-top:1px solid var(--t-line)}
+.fold>summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:0 20px;align-items:center;min-height:64px;padding:12px 0;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";grid-column:2;grid-row:1/span 2;justify-self:center;width:9px;height:9px;margin-top:-5px;border:solid var(--t-ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.fold[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+main .fold>summary h2,main .fold>summary h3{grid-column:1;margin:0;padding:0;border:0;font-size:18px}
+.fold>summary .d{grid-column:1;color:var(--t-soft);font:400 14px/1.45 Inter,system-ui,sans-serif}
+.fold>summary:hover h2,.fold>summary:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.fold>summary:focus-visible{outline:2px solid var(--t-teal);outline-offset:2px}
+.fold>.in{padding:4px 0 28px}
+@media(max-width:620px){
+.try{padding:14px 16px 16px;margin-bottom:24px}
+.try .k{flex-basis:100%}
+.try .do{flex-basis:100%}
+.try .do>*{flex:1 1 auto}
+}

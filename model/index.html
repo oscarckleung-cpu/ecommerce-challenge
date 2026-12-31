@@ -39,11 +39,14 @@ main [hidden]{display:none!important}
 .nw{white-space:nowrap}
 /* The shared brand line is wider than a phone, so on phones its byline drops to a second line. */
 @media(max-width:420px){nav.sitenav a.brand{white-space:normal}nav.sitenav a.brand small{display:block;margin-left:0}}
-.crumb{font-size:13px;color:var(--soft);padding-top:6px}
-.crumb a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;margin-left:-5px}
-.crumb span{color:var(--ink)}
-.lede{font-size:17px;max-width:62ch}
-.lede2{color:var(--soft)}
+.crumb{padding-top:6px;font-size:13px;color:var(--soft)}
+.crumb ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}
+.crumb li{display:flex;align-items:center;gap:8px}
+.crumb li+li::before{content:"/";color:var(--mid)}
+.crumb li[aria-current]{color:var(--ink)}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin-left:-10px;padding-left:10px}
+main .lede{font-size:17px;max-width:none;text-wrap:pretty}
+main .try{margin:14px 0 0}
 main button,.btn{font:600 15px/1 Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:2px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;transition:background-color .15s}
 main button:hover,.btn:hover{background:var(--quiet)}
 main .pri{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
@@ -82,11 +85,11 @@ main #reset{padding:0 14px}
 }
 
 /* sections */
-section.blk{padding-top:40px}
+section.blk{padding-top:36px}
 section.blk>h2{padding-top:20px;border-top:1px solid var(--rule);margin-bottom:6px}
 #by-initiative{padding-top:14px}
 #by-initiative>h2{border-top:0}
-.sub{color:var(--soft);margin-bottom:16px}
+main .sub{color:var(--soft);margin-bottom:16px;max-width:110ch;text-wrap:pretty}
 .small{font-size:13px;color:var(--soft)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 48px;align-items:start}
 @media(min-width:1160px){.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,640px)}.cgrid.c2{grid-template-columns:minmax(0,1fr) minmax(0,460px)}}
@@ -124,25 +127,21 @@ main tfoot th,main tfoot td,main tr.sumrow th,main tr.sumrow td{font-weight:600}
 main tfoot th,main tfoot td{border-bottom:0;border-top:1px solid var(--ink)}
 .no{color:var(--soft);margin-right:.35em}
 @media(min-width:640px){.sumt tbody th{white-space:nowrap}}
-@media(max-width:639px){
-.sumt thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.sumt,.sumt tbody,.sumt tfoot{display:block}
-.sumt tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--rule)}
-.sumt tfoot tr{border-bottom:0;border-top:1px solid var(--ink)}
-.sumt th,.sumt td{display:block;padding:0;border:0;text-align:left}
-.sumt tfoot th,.sumt tfoot td{border:0}
-.sumt th[scope=row]{grid-column:1/-1;font-weight:600}
-.sumt td::before{content:attr(data-l);display:block;font-size:13px;font-weight:400;color:var(--soft)}
-}
+/* on a phone the chart, the scenario buttons and the rows below already give these numbers */
+@media(max-width:639px){.sumt{display:none}}
 
 /* initiative blocks */
-.ini{padding-top:26px;margin-top:30px;border-top:1px solid var(--rule)}
-.ini:first-child{margin-top:8px}
-.inih{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 32px;margin-bottom:8px}
-.inih h3{margin-right:auto}
-.res{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0}
-.res dt{font-size:13px;line-height:1.4;color:var(--soft)}
-.res dd{margin:0;font:600 20px/1.2 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.01em}
+#sections{border-bottom:1px solid var(--rule)}
+main .ini>summary{grid-template-columns:minmax(0,1fr) auto 20px;gap:4px 28px}
+main .ini>summary::after{grid-column:3;grid-row:1}
+main .ini>summary .res{grid-column:2}
+.res{display:flex;flex-wrap:wrap;gap:2px 28px;font-size:14px}
+.res .k,.res.d{color:var(--soft)}
+.res b{display:inline-block;min-width:74px;margin-left:4px;text-align:right;font:600 17px/1.3 "Inter Tight",Inter,system-ui,sans-serif}
+@media(max-width:760px){main .ini>summary{grid-template-columns:minmax(0,1fr) 20px}main .ini>summary::after{grid-column:2;grid-row:1/span 2}main .ini>summary .res{grid-column:1}.res b{min-width:0}}
+.folds .sub:first-child{margin-top:0}
+main .get{max-width:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:28px}
+.get span{color:var(--soft)}
 .logic{margin-bottom:14px}
 
 /* one row per input: label, slider, number box, low base high, source */
@@ -298,6 +297,8 @@ main p.src{align-self:center}
 @media(prefers-reduced-motion:reduce){main *,main ::before,main ::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/start.css">
+<noscript><style>.try{display:none}</style></noscript>
 </head>
 <body>
 <nav class="sitenav" aria-label="E-commerce challenge tools"><div class="in">
@@ -313,10 +314,10 @@ main p.src{align-self:center}
 <p class="sitenote"><span>Unofficial concept by Oscar Leung. Not affiliated with or endorsed by the Mercedes F1 team. Volumes and margins are illustrative assumptions, not team figures.</span></p>
 
 <main class="wrap" id="main">
-<nav class="crumb" aria-label="Breadcrumb"><a href="../">Tools</a> / <span aria-current="page">Impact model</span></nav>
+<nav class="crumb" aria-label="Breadcrumb"><ol role="list"><li><a href="../">Tools</a></li><li>All five initiatives</li><li aria-current="page">Impact model</li></ol></nav>
 <h1>Base case: about $565,000 of added sales and $234,000 of contribution in a full year</h1>
-<p class="lede">An illustrative estimate, built on one line: sales = visits × conversion × basket × repeat orders. Each initiative moves at least one of the four. Move an input within its range and the totals update.</p>
-<p class="lede2">The model covers one full year, in US dollars, with all five initiatives running, so the first year would come in lower. Each input has a tag. Store snapshot is a count or a price from the public stores on 23 December 2026, as in the <a href="../stock/">stock tracker</a>. Public source is a figure someone else publishes, such as Similarweb's estimate of visits. Assumption is mine, and none of them is a team figure.</p>
+<p class="lede">My estimate for one full year with all five initiatives running, in US dollars. None of the inputs is a team figure.</p>
+<div class="try"><span class="k">Try this</span><p>Press <b>Low</b>, then <b>High</b>, to see how far the totals move. Then <b>open an initiative</b> below to change its inputs.</p></div>
 <noscript><p>This page needs JavaScript to recalculate. The base case is about $565,000 of added sales and $234,000 of contribution in a full year, and the full model is in the <a href="../files/initiative-model.xlsx">workbook (Excel)</a>.</p></noscript>
 
 <div class="bar" id="bar" role="region" aria-label="Scenario and totals">
@@ -337,7 +338,7 @@ main p.src{align-self:center}
 
 <section class="blk" id="by-initiative" aria-labelledby="h-ch">
 <h2 id="h-ch">Contribution by initiative</h2>
-<p class="sub">A full year, before set-up cost. Each bar is the contribution with the inputs as they are now. The thin line behind it runs from every input at low to every input at high.</p>
+<p class="sub">A full year, before set-up cost.</p>
 <div class="cgrid">
 <figure class="ch">
 <div id="chart"></div>
@@ -357,14 +358,13 @@ main p.src{align-self:center}
 </section>
 
 <section class="blk" id="inputs" aria-labelledby="h-in">
-<h2 id="h-in">Inputs and results, initiative by initiative</h2>
-<p class="sub">Each slider runs from its low case to its high case, and the tall mark is the base. The note beside it says where the number comes from.</p>
-<p class="sub"><b>Why prices are fixed.</b> Raising a price here would only show more sales. In the store some fans would stop buying, and I do not know how many, so prices stay at what the store charged on 23 December 2026.</p>
+<h2 id="h-in">Change the inputs</h2>
+<p class="sub">Each input has a tag. Store snapshot is a count or a price from the public stores on 23 December 2026. Public source is a figure someone else publishes. Assumption is mine.</p>
 <div id="sections"></div>
 </section>
 
-<section class="blk" id="moves" aria-labelledby="h-mv">
-<h2 id="h-mv">What moves the total most</h2>
+<div class="folds">
+<details class="fold" id="moves"><summary><h2>What moves the total most</h2><span class="d">The twelve inputs with the biggest effect on contribution.</span></summary><div class="in">
 <p class="sub" id="mvsub"></p>
 <div id="torbox"></div>
 <ul class="key">
@@ -373,11 +373,9 @@ main p.src{align-self:center}
 <li><i class="ln"></i>Base case</li>
 </ul>
 <p class="small" id="mvrest" style="margin-top:12px"></p>
-</section>
-
-<section class="blk" id="us-cost" aria-labelledby="h-us">
-<h2 id="h-us">Why initiative 1 moves stock in bulk</h2>
-<p class="sub">What it costs to get one typical item from UK stock to a US customer, sent two ways. This is my estimate. The starting inputs describe the typical (median) item among the 198 sizes in initiative 1: $75.00 and 0.258&nbsp;kg.</p>
+</div></details>
+<details class="fold" id="us-cost"><summary><h2>Why initiative 1 moves stock in bulk</h2><span class="d">What it costs to get one item from UK stock to a US customer, sent two ways.</span></summary><div class="in">
+<p class="sub">This is my estimate. The starting inputs describe the typical (median) item among the 198 sizes in initiative 1: $75.00 and 0.258&nbsp;kg.</p>
 <div class="cgrid c2">
 <div>
 <figure>
@@ -422,11 +420,9 @@ main p.src{align-self:center}
 </ul>
 </div>
 </div>
-</section>
-
-<section class="blk" id="how" aria-labelledby="h-how">
-<h2 id="h-how">How it is worked out</h2>
-<p class="sub">Each initiative has its own short formula, shown under its inputs. The total is the five results added together.</p>
+</div></details>
+<details class="fold" id="how"><summary><h2>How it is worked out</h2><span class="d">What is counted, what is not, and the limits.</span></summary><div class="in">
+<p class="sub">One line sits behind all five: sales = visits × conversion × basket × repeat orders. Each initiative moves at least one of the four, and its own short formula is under its inputs. The total is the five results added together.</p>
 <div class="f2">
 <div>
 <h3>What is included</h3>
@@ -464,13 +460,15 @@ main p.src{align-self:center}
 <li>The Store snapshot inputs are from one day, 23 December 2026, in the winter sale. US dollars, marked-down prices included.</li>
 <li>The prices of the 198 and the 433 sizes are medians. The averages are $95.66 and $123.68, because 15 of the 198 sizes and 48 of the 433 cost $200 or more.</li>
 <li>Some of the 198 sizes would have sold in the UK anyway. Counted only as the gain over a UK sale on the 129 marked-down sizes, the stock move adds about $25,000 a year, not $43,000.</li>
+<li>Prices stay at what the store charged on 23 December 2026. Raising one here would only show more sales. In the store some fans would stop buying, and I do not know how many.</li>
 <li>Figures are rounded for display, so parts can differ from a total by a dollar.</li>
 </ul>
 </div>
 </div>
 <p class="dl">The same model is in the workbook, on the sheets Model, Bulk transfer and Sensitivity. At low, base and high this page gives the same totals as the workbook. The other sheets hold the scores, the store visits, the search check, the close matches for sold-out products, and a US sale against the UK sale price for each of the 198 sizes.</p>
-<p><a class="btn pri" href="../files/initiative-model.xlsx" download>Download the workbook (Excel)</a></p>
-</section>
+</div></details>
+</div>
+<p class="get"><a class="btn pri" href="../files/initiative-model.xlsx" download>Download the workbook (Excel)</a><span>The same model as a spreadsheet, with the scores and the sources.</span></p>
 </main>
 
 <footer class="sitefoot"><div class="in">
@@ -510,7 +508,7 @@ const INPUTS=[
 {id:'v3',g:3,k:'pct',lo:15,base:25,hi:35,min:0,max:60,step:1,tag:'a',label:'Reservations that become orders',note:MINE},
 {id:'p3',g:3,k:'usd',lo:35,base:35,hi:35,min:20,max:80,step:1,tag:'l',label:'T-shirt price',note:'US price of the store\'s Monza race winner T-shirt, <span class="nw">31 Dec 2026</span>.'},
 {id:'i3',g:3,k:'pct',lo:40,base:50,hi:60,min:0,max:100,step:1,tag:'a',label:'Share that would not have bought anyway',note:MINE},
-{id:'a4',g:4,pt:'a',k:'pct',lo:1,base:3,hi:5,min:0,max:20,step:1,tag:'a',label:'Orders that add a matching item',note:MINE},
+{id:'a4',g:4,pt:'a',k:'pct',lo:1,base:3,hi:5,min:0,max:20,step:1,tag:'a',label:'Extra orders that add a matching item',note:'My assumption, on top of what the UK checkout already suggests.'},
 {id:'k4',g:4,pt:'a',k:'usd',lo:25,base:35,hi:45,min:10,max:90,step:1,tag:'a',label:'Price of the matching item',note:'My assumption. The median in-stock accessory in the US store cost $34.50 on <span class="nw">23 Dec 2026</span>.'},
 {id:'f4',g:4,pt:'a',k:'pct',lo:50,base:50,hi:50,min:0,max:100,step:1,tag:'a',fix:'Fixed at one half',label:'Share of those orders that now ship free',note:MINE},
 {id:'d4',g:4,pt:'a',k:'usd',lo:6.95,base:6.95,hi:6.95,min:0,max:30,step:.5,tag:'p',label:'Delivery charge the store gives up on them',note:`US store: standard delivery $6.95, free over $120 (${LK('https://shop-us.mercedesamgf1.com/pages/delivery','delivery page')}).`},
@@ -565,7 +563,7 @@ const COST=[
 {id:'duty',k:'pct1',lo:26.5,hi:44.5,min:0,max:100,label:'US duty rate',note:'Low: cotton T-shirt from Bangladesh, 16.5% + 10%. High: man-made fibre T-shirt from Vietnam, 32% + 12.5% (US tariff schedule; Falmoran, 15 Oct 2026).'},
 {id:'share',k:'pct',lo:35,hi:50,min:0,max:100,label:'Stock value used for duty in bulk, as a share of the US price',note:MINE},
 {id:'freight',k:'usd',lo:3,hi:5,min:0,max:50,label:'Air freight and handling in bulk, per item',note:'Typical weight of 0.258&nbsp;kg (store product data, 23 Dec 2026) at $7 to $14 a kg is about $2 to $4, plus about $1 an item for handling, which is my assumption. These are the USA to UK air rates AVIO publishes (Dec 2026), used as a guide for the UK to USA lane.'},
-{id:'post',k:'gbp',lo:12.17,hi:14.25,min:0,max:50,label:'Postage for a single parcel',note:'Royal Mail online price, small parcel up to 250&nbsp;g and 500&nbsp;g, 2026.'},
+{id:'post',k:'gbp',v:14.25,min:0,max:50,label:'Postage for a single parcel',note:'Royal Mail online price, small parcel up to 500&nbsp;g, 2026.'},
 {id:'fee',k:'gbp',v:.5,min:0,max:10,label:'Handling fee for prepaid duty',note:'Royal Mail, per parcel.'},
 {id:'fx',k:'fx',v:1.277,min:.5,max:3,label:'Exchange rate, US dollars for one pound',note:'Wise, 24 Dec 2026.'}
 ];
@@ -578,7 +576,7 @@ o.bulkDuty[i]=k.price*share*duty;
 o.bulkFreight[i]=k['freight'+s];
 o.bulk[i]=o.bulkDuty[i]+o.bulkFreight[i];
 o.oneDuty[i]=k.price*duty;
-o.onePost[i]=(k['post'+s]+k.fee)*k.fx;
+o.onePost[i]=(k.post+k.fee)*k.fx;
 o.one[i]=o.oneDuty[i]+o.onePost[i];
 });
 o.margin=k.price*(k.gmc/100);
@@ -644,7 +642,7 @@ calc:[
 {k:'Added sales',main:1,w:`race-win drops in a year ${TIMES} fans who reserve per drop ${TIMES} reservations that become orders ${TIMES} T-shirt price ${TIMES} share that would not have bought anyway`,x:v=>`${N(v.w3)} ${TIMES} ${N(v.n3)} ${TIMES} ${P(v.v3)} ${TIMES} ${D(v.p3)} ${TIMES} ${P(v.i3)}`,val:(v,m)=>usd0(m.r[2]),neg:(v,m)=>m.r[2]},
 {k:'Contribution',main:1,w:`added sales ${TIMES} gross margin`,x:(v,m)=>`${usd0(m.r[2])} ${TIMES} ${P(v.gm)}`,val:(v,m)=>usd0(m.c[2]),neg:(v,m)=>m.c[2]}
 ]},
-{n:4,t:'Win back leaving fans, grow baskets',sh:'Win back, grow baskets',grows:'More visits end in a sale, and orders get bigger.',logic:'A sold-out page shows the closest match that is in stock, so some of the fans who would leave buy that instead. The bag then suggests one item that goes with it.',
+{n:4,t:'Win back leaving fans, grow baskets',sh:'Win back, grow baskets',grows:'More visits end in a sale, and orders get bigger.',logic:'A sold-out page shows the closest match that is in stock, so some of the fans who would leave buy that instead. The page and the bag then suggest one item that goes with it, as the UK checkout already does.',
 parts:{a:'a) Add a matching item to the bag',b:'b) Show the match on sold-out pages'},
 calc:[
 {k:'a) Matching item: sales',w:`orders a year ${TIMES} orders that add a matching item ${TIMES} price of the matching item`,x:(v,m)=>`${N(m.oy)} ${TIMES} ${P(v.a4)} ${TIMES} ${D(v.k4)}`,val:(v,m)=>usd0(m.r4a),neg:(v,m)=>m.r4a},
@@ -703,16 +701,16 @@ const head='<div class="ihead" aria-hidden="true"><span>Input</span><span class=
 const rows=g=>INPUTS.filter(d=>d.g===g).map(rowHTML).join('');
 const adds=(id,list)=>`<dl class="calc" aria-labelledby="au${id}">${list.map((c,j)=>`<div${c.main?' class="main"':''}><dt>${c.k}</dt><dd class="w">${c.w}</dd><dd class="x" id="x${id}-${j}"></dd>${c.y?`<dd class="y" id="y${id}-${j}"></dd>`:''}<dd class="v" id="v${id}-${j}"></dd></div>`).join('')}</dl>`;
 const blocks=I=>I.parts?Object.keys(I.parts).map(p=>`<h4 class="part">${I.parts[p]}</h4><div class="inputs">${head}${INPUTS.filter(d=>d.g===I.n&&d.pt===p).map(rowHTML).join('')}</div>`).join(''):`<div class="inputs">${head}${rows(I.n)}</div>`;
-let h=`<section class="ini" id="shared" aria-labelledby="h-shared"><div class="inih"><h3 id="h-shared">Shared inputs</h3></div><p class="logic">The gross margin turns added sales into contribution in every initiative. Visits, conversion and the typical price feed initiatives 2, 4 and 5.</p><div class="inputs">${head}${rows(0)}</div>
-<h4 class="addup" id="au0">What they add up to</h4>${adds(0,SHARED)}</section>`;
+let h='';
 INI.forEach(I=>{
-h+=`<section class="ini" id="i${I.n}" aria-labelledby="h-i${I.n}"><div class="inih"><h3 id="h-i${I.n}"><span class="no">${I.n}</span>${I.t}</h3>
-<dl class="res"><div><dt>Added sales</dt><dd id="r${I.n}"></dd></div><div><dt>Contribution</dt><dd id="c${I.n}"></dd></div>${I.n===1?'<div><dt>Break-even extra cost per item</dt><dd id="b1"></dd></div>':''}</dl></div>
+h+=`<details class="fold ini" id="i${I.n}"><summary><h3><span class="no">${I.n}</span>${I.t}</h3><span class="res"><span><span class="k">Added sales</span> <b id="r${I.n}"></b></span><span><span class="k">Contribution</span> <b id="c${I.n}"></b></span></span></summary><div class="in">
 <p class="logic"><b>${I.grows}</b> ${I.logic}</p>
 ${blocks(I)}
 <h4 class="addup" id="au${I.n}">How it adds up</h4>
-${adds(I.n,I.calc)}</section>`;
+${adds(I.n,I.calc)}</div></details>`;
 });
+h+=`<details class="fold ini" id="shared"><summary><h3>Shared inputs</h3><span class="res d">Margin, visits, conversion and price</span></summary><div class="in"><p class="logic">The gross margin turns added sales into contribution in every initiative. Visits, conversion and the typical price feed initiatives 2, 4 and 5.</p><div class="inputs">${head}${rows(0)}</div>
+<h4 class="addup" id="au0">What they add up to</h4>${adds(0,SHARED)}</div></details>`;
 $('sections').innerHTML=h;
 // When the page last scrolled, so a finger that lands while it is still gliding can be told apart from a tap on a page at rest.
 let scrolled=-1e9;
@@ -772,7 +770,6 @@ put($('r'+I.n),usd0(m.r[i]),m.r[i]);put($('c'+I.n),usd0(m.c[i]),m.c[i]);
 put($('sr'+I.n),usd0(m.r[i]),m.r[i]);put($('sc'+I.n),usd0(m.c[i]),m.c[i]);
 lines(I.n,I.calc);
 });
-put($('b1'),usd2(m.b1),m.b1);
 put($('sR'),usd0(m.R),m.R);put($('sC'),usd0(m.C),m.C);
 $('keyneg').hidden=!m.c.some(x=>roundTo(x,0)<0);
 drawChart();
@@ -985,5 +982,6 @@ window.addEventListener('resize',later);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
 })();
 </script>
+<script src="../assets/start.js"></script>
 </body>
 </html>

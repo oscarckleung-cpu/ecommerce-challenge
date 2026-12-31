@@ -10,9 +10,9 @@
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
 /* Colours: plain light values first, then light and dark where the browser supports light-dark() */
-:root{--bg:#fff;--quiet:#f3f3f3;--ink:#0a0a0a;--soft:#6b6b6b;--rule:#e3e3e3;--silver:#c3c8cf;--teal:#0e9e92;--mid:#8e939a;--press:#2a2a2a}
+:root{--bg:#fff;--quiet:#f3f3f3;--ink:#0a0a0a;--soft:#6b6b6b;--rule:#e3e3e3;--silver:#c3c8cf;--teal:#0e9e92;--tealt:#0b7168;--mid:#8e939a;--press:#2a2a2a}
 @supports (color:light-dark(#000,#fff)){
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--quiet:light-dark(#f3f3f3,#161616);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e3e3e3,#2a2a2a);--silver:light-dark(#c3c8cf,#5d636b);--teal:light-dark(#0e9e92,#25d0bf);--mid:light-dark(#8e939a,#6c727a);--press:light-dark(#2a2a2a,#d9d9d9)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--quiet:light-dark(#f3f3f3,#161616);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e3e3e3,#2a2a2a);--silver:light-dark(#c3c8cf,#5d636b);--teal:light-dark(#0e9e92,#25d0bf);--tealt:light-dark(#0b7168,#25d0bf);--mid:light-dark(#8e939a,#6c727a);--press:light-dark(#2a2a2a,#d9d9d9)}
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -39,24 +39,12 @@ main [tabindex="-1"]:focus:not(:focus-visible){outline:0}
 .crumb a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin-left:-10px;padding-left:10px}
 @media(max-width:560px){.crumb li:nth-child(2){display:none}}
 .crumb [aria-current]{color:var(--ink)}
-.head{padding:2px 0 22px}
+.head{padding:2px 0 18px}
 .head h1{margin-bottom:12px}
-.head .lede{font-size:16px;max-width:70ch;margin:0}
-
-/* the four figures */
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
-.figs>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:14px 16px 14px 0;margin-right:16px;border-right:1px solid var(--rule)}
-.figs>div:last-child{border-right:0;margin-right:0;padding-right:0}
-.figs dd{margin:0;font:600 clamp(30px,4vw,44px)/1.05 "Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.figs dt{margin-top:6px;font-size:14px;line-height:1.35;color:var(--soft)}
-@media(max-width:640px){
-.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
-.figs>div:nth-child(2){border-right:0;margin-right:0;padding-right:0}
-.figs>div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
-}
+.head .lede{font-size:16px;max-width:none;margin:0;text-wrap:pretty}
 
 /* sections, buttons and form controls */
-main section{padding-top:36px}
+main .try+section{padding-top:0}
 main section>h2,.col>h2{margin-bottom:6px}
 .sub{color:var(--soft);font-size:14px;margin-bottom:16px}
 main button{font:600 14px/1.2 Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:2px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background-color .15s}
@@ -140,7 +128,7 @@ main .list button[aria-pressed=true]{background:var(--quiet);box-shadow:inset 3p
 .th.no img{opacity:0}
 .list .t{font-weight:600;line-height:1.35}
 .list .m{color:var(--soft);font-size:14px;line-height:1.35}
-.list .m b{color:var(--teal);font-weight:600}
+.list .m b{color:var(--tealt);font-weight:600}
 .more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:16px}
 .more span{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
 .empty{padding:20px 0;border-top:1px solid var(--ink)}
@@ -158,6 +146,8 @@ main .list button[aria-pressed=true]{background:var(--quiet);box-shadow:inset 3p
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/start.css">
+<noscript><style>.try,.demo .device,.seg,.after,.ctl,.count{display:none}</style></noscript>
 </head>
 <body>
 <nav class="sitenav" aria-label="E-commerce challenge tools"><div class="in">
@@ -185,15 +175,10 @@ main .list button[aria-pressed=true]{background:var(--quiet);box-shadow:inset 3p
 
 <header class="head">
 <h1>For 87 of 130 <span class="nw">sold-out</span> products, a close match was in stock</h1>
-<p class="lede">When every size is gone, the page can still help the fan. This demo shows the closest match in stock, then items that go with it, and how far the bag is from free delivery. Choose any sold-out product from the US store to try it.</p>
+<p class="lede">When every size is gone, show the closest product that is in stock, then what goes with it.</p>
 </header>
 
-<dl class="figs" id="figures">
-<div><dt>products sold out in every size</dt><dd id="f-all">130</dd></div>
-<div><dt>with a close match in stock</dt><dd id="f-match">87</dd></div>
-<div><dt>of those reach free delivery with two extras</dt><dd id="f-free">81</dd></div>
-<div><dt>bag size for free US delivery</dt><dd>$120</dd></div>
-</dl>
+<div class="try"><span class="k">Try this</span><p>Press <b>Today</b>, then <b>With the plan</b>, to see what the fan gets. Then <b>choose another product</b> from the list.</p></div>
 
 <section aria-labelledby="demo-h">
 <h2 id="demo-h" class="vh">Try it</h2>
@@ -220,14 +205,14 @@ main .list button[aria-pressed=true]{background:var(--quiet);box-shadow:inset 3p
 </div>
 </section>
 
-<section id="how" aria-labelledby="how-h">
-<h2 id="how-h">How it works</h2>
+<div class="folds"><details class="fold" id="how"><summary><h2>How it works</h2><span class="d">How the match is chosen, what the pages show today and what this cannot show.</span></summary><div class="in">
 <div class="how">
 <div><h3>The closest match</h3><ul>
 <li>The same kind of product, for the same shopper: men's, women's, unisex or kids'.</li>
 <li>The same driver, when the sold-out product has one. A product with no driver only gets a match with no driver.</li>
 <li>A price within 50% of the sold-out product, and the nearest price first.</li>
 <li>At least three sizes in stock, or its only size.</li>
+<li>Of the <span id="f-all">130</span> products sold out in every size, <span id="f-match">87</span> have a match like this. With two of the extras, <span id="f-free">81</span> of those reach free US delivery, at $120.</li>
 </ul></div>
 <div><h3>What goes with it</h3><ul>
 <li>One matching piece of another kind: a cap with a top, a T-shirt with a cap. The same driver comes first, then this season's title items.</li>
@@ -242,11 +227,12 @@ main .list button[aria-pressed=true]{background:var(--quiet);box-shadow:inset 3p
 </ul></div>
 <div><h3>What the pages show today</h3><ul>
 <li>On the sold-out US pages I opened on 31 December 2026, the next step offered was an email when the product is back in stock.</li>
-<li>That email stays in the plan. The match is an extra choice for a fan who does not want to wait.</li>
+<li>The UK checkout already suggests items that go together, each with an Add button. I did not see any at the US checkout that day. This brings the same idea to sold-out pages and to the US store.</li>
+<li>The email stays in the plan. The match is an extra choice for a fan who does not want to wait.</li>
 <li>For the 43 products with no close match, the page shows other items for the same driver or the team.</li>
 </ul></div>
 </div>
-</section>
+</div></details></div>
 </main>
 
 <footer class="sitefoot"><div class="in">
@@ -257,7 +243,7 @@ main .list button[aria-pressed=true]{background:var(--quiet);box-shadow:inset 3p
 <script>
 (function(){
 'use strict';
-var D=JSON.parse(document.getElementById('data').textContent),P=D.p,R=D.r,FREE=120,STEP=10,START='2026-mens-kimi-antonelli-graphic-tee-black';
+var D=JSON.parse(document.getElementById('data').textContent),P=D.p,R=D.r,FREE=120,FIRST=matchMedia('(max-width:859px)').matches?5:10,STEP=10,START='2026-mens-kimi-antonelli-graphic-tee-black';
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
 function usd(v){return'$'+v.toFixed(2)}
@@ -298,7 +284,7 @@ function rowHTML(r){var p=P[r.h],m=r.m[0]&&P[r.m[0]];
   return'<li><button type="button" data-h="'+r.h+'" aria-pressed="'+(S.r===r)+'"><span class="th"><img src="'+esc(p.im)+'&amp;width=120" width="48" height="60" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt=""></span><span class="t">'+esc(p.t)+'</span><span class="m">'+(m?'<b>Match:</b> '+esc(m.t)+', '+usd(m.p):'No close match: email alert and other items')+'</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-next"/></svg></button></li>'}
 function draw(more){
   if(!more){var w=plain($('q').value).split(' ').filter(Boolean),f=$('flt').value;found=R.filter(function(r){return(f===''||(f==='1')===(r.m.length>0))&&w.every(function(x){return r.f.indexOf(x)>=0||r.f.replace(/ /g,'').indexOf(x)>=0})});rows.innerHTML='';shown=0}
-  var a=found.slice(shown,shown+STEP);rows.insertAdjacentHTML('beforeend',a.map(rowHTML).join(''));shown+=a.length;
+  var a=found.slice(shown,shown+(shown?STEP:FIRST));rows.insertAdjacentHTML('beforeend',a.map(rowHTML).join(''));shown+=a.length;
   var c=found.length+(found.length===1?' product':' products');if($('count').textContent!==c)$('count').textContent=c;
   $('empty').hidden=found.length>0;rows.hidden=!found.length;$('pager').hidden=shown>=found.length;$('shown').textContent='Showing '+shown+' of '+found.length;
 }

@@ -23,14 +23,14 @@ main p{margin:0 0 10px;max-width:72ch}main a{color:inherit;text-underline-offset
 .crumb li{display:flex;align-items:center;gap:8px}.crumb li+li::before{content:"/";color:var(--mid)}
 .crumb a{display:inline-flex;align-items:center;min-height:44px}.crumb [aria-current]{color:var(--ink)}
 @media(max-width:560px){.crumb li:nth-child(2){display:none}}
-.lede{font-size:16px}.soft{color:var(--soft);font-size:14px}
+main .lede{font-size:16px;max-width:none;margin-bottom:18px;text-wrap:pretty}.soft{color:var(--soft);font-size:14px}
 section{padding-top:32px}section>h2{padding-top:18px;border-top:1px solid var(--rule);margin-bottom:6px}
-.first{padding-top:14px}.first>h2{border-top-color:var(--ink)}
+.first{padding-top:0}
 .key{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px}
 .key li{display:flex;align-items:center;gap:7px}.key i{width:12px;height:12px;flex:none}.key .l{width:3px;height:16px;background:var(--ink)}
 .uk{background:var(--uk)}.us{background:var(--us)}
 .cols{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 clamp(6px,2vw,28px);margin:0;padding:0;list-style:none}
-.cols li{display:grid;grid-template-columns:1fr 1fr;gap:0 3px;align-items:end;grid-template-rows:230px auto}
+.cols li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 3px;align-items:end;grid-template-rows:230px auto}
 .cols .b{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
 .cols .b i{display:block;margin-top:3px;height:calc(var(--h)*var(--k,200px))}
 .cols .n{grid-column:1/-1;text-align:center;font-weight:600;padding-top:6px;border-top:1px solid var(--ink)}
@@ -57,10 +57,13 @@ input[type=number]{font:16px Inter,system-ui,sans-serif;width:120px;min-height:4
 .how ul{margin:8px 0 16px;padding-left:18px}.how li{margin-bottom:6px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:520px){.cols{--k:140px;gap:0 5px}.cols li{grid-template-rows:165px auto;gap:0 2px}.cols .b{font-size:10px}}
+@media(max-width:360px){.cols{gap:0 3px}.cols .b{font-size:9px;letter-spacing:-.03em}}
 @media(max-width:405px){nav.sitenav a.brand{white-space:normal}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/start.css">
+<noscript><style>.try,.first,.cols,.take,.calc{display:none}</style></noscript>
 </head>
 <body>
 <nav class="sitenav" aria-label="E-commerce challenge tools"><div class="in">
@@ -77,26 +80,29 @@ input[type=number]{font:16px Inter,system-ui,sans-serif;width:120px;min-height:4
 <main>
 <nav class="crumb" aria-label="Breadcrumb"><ol role="list"><li><a href="../">Tools</a></li><li>Initiative 1: right size in stock</li><li aria-current="page">Demand forecast</li></ol></nav>
 <h1>The US and the UK are likely to need different sizes</h1>
-<p class="lede">If both warehouses get the same size split, the US would run short of the largest sizes and the UK would be left with them. This page estimates a split for each region.</p>
+<p class="lede">If both warehouses get the same size split, the US runs short of the largest sizes and the UK is left with them.</p>
 
-<section class="first" aria-labelledby="h1"><h2 id="h1">Estimated share of men who need each size</h2>
+<div class="try"><span class="k">Try this</span><p>Press <b>A split for each region</b> and watch the shortages disappear.</p></div>
+
+<section class="first" aria-labelledby="h0"><h2 id="h0" class="vh">What each split does to an order</h2>
+<div class="ctl"><fieldset><legend>How the order is split by size</legend><div class="pick">
+<label><input type="radio" name="m" value="same" checked>The same split for both</label><label><input type="radio" name="m" value="own">A split for each region</label></div></fieldset>
+<div><label for="q">T-shirts ordered per region</label><input id="q" type="number" min="100" max="20000" step="100" value="1000" inputmode="numeric"></div></div>
+<ul class="key" role="list"><li><i class="us"></i><i class="uk" style="margin-left:-4px"></i>Fans who need the size</li><li><i class="l"></i>T-shirts ordered</li></ul>
+<div class="two" id="regs"></div>
+<p class="vh" id="say" role="status" aria-live="polite"></p>
+<p class="soft" style="margin-top:12px">The example assumes each region has as many buyers as T-shirts, so any gap comes from the size split alone. "The same split for both" is the average of the two regions.</p>
+</section>
+
+<section aria-labelledby="h1"><h2 id="h1">Estimated share of men who need each size</h2>
 <ul class="key" role="list"><li><i class="us"></i>United States</li><li><i class="uk"></i>United Kingdom (survey of England)</li></ul>
 <ol class="cols" id="cols" role="list"></ol>
 <p class="take" id="take"></p>
 <p class="soft">Worked out from waist measurements in national health surveys and the adidas size chart. It is a starting point until the store's own sales replace it.</p>
 </section>
 
-<section aria-labelledby="h2"><h2 id="h2">What that does to an order</h2>
-<div class="ctl"><fieldset><legend>How the order is split by size</legend><div class="pick">
-<label><input type="radio" name="m" value="same" checked>The same for both regions</label><label><input type="radio" name="m" value="own">A split for each region</label></div></fieldset>
-<div><label for="q">T-shirts ordered per region</label><input id="q" type="number" min="100" max="20000" step="100" value="1000" inputmode="numeric"></div></div>
-<ul class="key" role="list"><li><i class="us"></i><i class="uk" style="margin-left:-4px"></i>Fans who need the size</li><li><i class="l"></i>T-shirts ordered</li></ul>
-<div class="two" id="regs"></div>
-<p class="vh" id="say" role="status" aria-live="polite"></p>
-<p class="soft" style="margin-top:12px">The example assumes each region has as many buyers as T-shirts, so any gap comes from the size split alone. "The same for both" is the average of the two regions.</p>
-</section>
-
-<section aria-labelledby="h3"><h2 id="h3">Correct it with real sales</h2>
+<div class="folds">
+<details class="fold" id="fix"><summary><h2>Correct it with real sales</h2><span class="d">A size that sells out early looks less popular than it is. Work out what it would have sold.</span></summary><div class="in">
 <p>A size that sells out early looks less popular than it is, because sales stop when the stock does. Type in one size to see what it would have sold. The starting numbers are an example.</p>
 <div class="calc"><div><label for="sold">Units sold</label><input id="sold" type="number" min="0" max="100000" step="1" value="60" inputmode="numeric"></div>
 <div><label for="wk">Weeks on sale</label><input id="wk" type="number" min="1" max="52" step="1" value="4" inputmode="numeric"></div>
@@ -104,9 +110,8 @@ input[type=number]{font:16px Inter,system-ui,sans-serif;width:120px;min-height:4
 <output id="out" for="sold wk ins"></output></div>
 <p class="soft">Units sold ÷ weeks in stock × weeks on sale. It assumes the size would have kept selling at the same pace, so a launch-week rush would make it too high. Sign-ups for restock alerts are a second check.</p>
 <p>I would start with women's sizes. On 23 December 2026 the 12 women's products in the <a href="../stock/">stock tracker</a> had no XS, S or M left in the US store.</p>
-</section>
-
-<section aria-labelledby="h4"><h2 id="h4">Where the numbers come from</h2>
+</div></details>
+<details class="fold" id="sources"><summary><h2>Where the numbers come from</h2><span class="d">The two health surveys, the adidas size chart, and what this cannot show.</span></summary><div class="in">
 <div class="how"><div><h3>Sources</h3><ul>
 <li>US waists: men aged 20 and over, measured August 2021 to August 2023. <a href="https://stacks.cdc.gov/view/cdc/174595">CDC, Vital and Health Statistics, Series 3 No. 50, Table 12</a>.</li>
 <li>UK waists: men aged 16 and over in England, 2022. <a href="https://digital.nhs.uk/data-and-information/publications/statistical/health-survey-for-england/2022-part-2">NHS England, Health Survey for England, Table 7</a>.</li>
@@ -117,7 +122,8 @@ input[type=number]{font:16px Inter,system-ui,sans-serif;width:120px;min-height:4
 <li>T-shirts are usually chosen by chest. These surveys publish waists, so the split is approximate.</li>
 <li>It does not cover women's sizes, returns, or fans who take the next size up.</li>
 </ul></div></div>
-</section>
+</div></details>
+</div>
 </main>
 <footer class="sitefoot"><div class="in"><p>Unofficial concept by Oscar Leung for an F1 e-commerce application. Not affiliated with or endorsed by the Mercedes F1 team or adidas. The size shares are my estimate from public surveys. The orders are examples.</p></div></footer>
 <script>
