@@ -9,11 +9,11 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../assets/fonts.css">
 <style>
-/* Plain light values first. Browsers that know light-dark() also follow the visitor's dark setting. */
+/* Plain light values first. The pages stay light for everyone, like the deck, so the phones are easy to see. */
 :root{color-scheme:light;--bg:#fff;--sub:#f3f3f3;--ink:#0a0a0a;--soft:#6b6b6b;--line:#e3e3e3;--line2:#cfcfcf;--teal:#0e9e92;--tealt:#0b7168;--red:#c8102e;--silver:#c3c8cf;
 --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.4,.5,1)}
 @supports (color:light-dark(#000,#fff)){
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--sub:light-dark(#f3f3f3,#161616);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#6b6b6b,#9a9a9a);
+:root{color-scheme:light;--bg:light-dark(#fff,#0b0b0b);--sub:light-dark(#f3f3f3,#161616);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#6b6b6b,#9a9a9a);
 --line:light-dark(#e3e3e3,#2a2a2a);--line2:light-dark(#cfcfcf,#3a3a3a);--teal:light-dark(#0e9e92,#25d0bf);--tealt:light-dark(#0b7168,#25d0bf);--red:light-dark(#c8102e,#ff5a6e)}
 }
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -73,17 +73,23 @@ main{display:block;max-width:calc(1280px + 2*max(4vw,16px));margin:0 auto;paddin
 .flow .now{color:var(--t-teal);font:600 13px/1.35 Inter,sans-serif;margin-left:10px}
 .fan .note{padding:10px 16px 0}
 @media(min-width:860px){
- /* on a short window the phone gets shorter, so the whole of it stays in view under the strip */
- #fanP .screen{height:clamp(440px,calc(100vh - var(--demoH,76px) - 68px),780px)}
- #fanP .short .gal svg{height:clamp(200px,calc(100vh - 512px),465px)}
+ /* the phone stands beside the title and the buttons, so all of it is in view when the page opens */
+ main.fanv{display:grid;grid-template-columns:392px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:0 52px;align-items:start}
+ main.fanv>*{grid-column:2}
+ main.fanv .fan{display:contents}
+ main.fanv .device{grid-column:1;grid-row:1/span 4;position:sticky;top:12px;width:100%;margin:6px 0 0}
+ main.fanv .fl{grid-column:2}
+ main.fanv .head h1{font-size:clamp(24px,2.6vw,34px)}
+ #fanP .screen{height:clamp(440px,calc(100vh - 178px),780px)}
+ #fanP .gal svg{height:clamp(190px,calc(100vh - 546px),420px)}
 }
-@media(max-width:1060px){.fan{gap:0 32px}.flow li{grid-template-columns:24px minmax(0,1fr)}.flow .q{grid-column:2;text-align:left;margin-top:8px}.flow .q b{display:inline;font-size:20px}}
+@media(max-width:1060px){main.fanv{grid-template-columns:330px minmax(0,1fr)!important;column-gap:28px!important}.flow li{grid-template-columns:24px minmax(0,1fr)}.flow .q{grid-column:2;text-align:left;margin-top:8px}.flow .q b{display:inline;font-size:20px}}
 @media(max-width:859px){.fan{grid-template-columns:minmax(0,1fr);gap:32px}}
 @media(max-width:599px){.demo{position:static;min-height:0}.tabs{max-width:none;margin:0 0 16px}}
 @media(max-height:520px){.demo{position:static}}
 
 /* device */
-.device{border:10px solid #0a0a0a;border-radius:48px;background:#0a0a0a;max-width:392px;margin:0 auto;position:relative}
+.device{box-shadow:0 18px 40px -14px rgba(0,0,0,.45);border:10px solid #0a0a0a;border-radius:48px;background:#0a0a0a;max-width:392px;margin:0 auto;position:relative}
 .screen{border-radius:38px;overflow:hidden;background:var(--bg);height:780px;overflow-y:auto;position:relative;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
 .notch{position:absolute;top:8px;left:50%;width:96px;height:26px;margin-left:-48px;background:#0a0a0a;border-radius:20px;z-index:5}
@@ -112,6 +118,11 @@ main{display:block;max-width:calc(1280px + 2*max(4vw,16px));margin:0 auto;paddin
 .chip{position:absolute;left:12px;top:12px;background:#fff;color:#0a0a0a;border:1px solid #d6d6d6;font-size:12px;padding:3px 8px}
 .gdots{position:absolute;left:16px;bottom:22px;display:flex;gap:6px}
 .gdots i{width:18px;height:2px;background:#bdbdbd}.gdots i.on{background:#0a0a0a}
+.pin{position:sticky;bottom:0;z-index:3;margin:0 -16px;padding:10px 16px 12px;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 14px -8px rgba(0,0,0,.2)}.pin .sizes{margin-bottom:8px}
+@media(max-height:820px) and (min-width:601px){.pin2{position:sticky;bottom:0;z-index:3;margin:0 -16px;padding:10px 16px 12px;background:var(--bg);border-top:1px solid var(--line)}}
+.sheet{position:sticky;top:93px;height:0;z-index:5}.sheet>div{background:var(--bg);border-bottom:1px solid var(--ink);box-shadow:0 14px 24px -12px rgba(0,0,0,.4);padding:8px 16px 14px}.sheet a,.sheet button{display:block;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:16px;text-decoration:none}.sheet p{margin:8px 0 12px;font-size:15px}.sheet .btn{text-align:center;border:0}
+@media(max-width:600px){.sheet{top:53px}}
+button.ico:hover,.gnav button:hover:not(:disabled){background:var(--sub)}.opt:hover,.sz:hover{border-color:var(--ink)}.btn:hover:not(:disabled){opacity:.85}.gal{cursor:pointer}
 .pinfo{padding:16px 16px 8px;display:grid;gap:14px}
 .crumb{font-size:12px;color:var(--soft)}
 .ptitle h2{font-size:22px}
@@ -123,11 +134,11 @@ main{display:block;max-width:calc(1280px + 2*max(4vw,16px));margin:0 auto;paddin
 .lbl{font-size:13px;font-weight:600}
 .link{font-size:13px;text-decoration:underline;text-underline-offset:3px;color:var(--ink);min-height:32px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.opt{border:1px solid var(--line2);padding:10px 12px;text-align:left;min-height:48px;font-size:14px;transition:border-color .15s var(--ease),background .15s var(--ease)}
+.opt{border:1px solid #8d9299;padding:10px 12px;text-align:left;min-height:48px;font-size:14px;transition:border-color .15s var(--ease),background .15s var(--ease)}
 .opt span{color:var(--soft)}
 .opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .sizes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.sz{border:1px solid var(--line2);min-height:46px;font-size:14px;font-weight:500;transition:background .15s var(--ease),color .15s var(--ease)}
+.sz{border:1px solid #8d9299;min-height:46px;font-size:14px;font-weight:500;transition:background .15s var(--ease),color .15s var(--ease)}
 .sz[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .guide{width:100%;border-collapse:collapse;font-size:13px}
 .guide td,.guide th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center;font-weight:400}
@@ -277,7 +288,7 @@ svg.chart{width:100%;height:200px;display:block}
 </div></div></nav>
 <p class="unoff"><span>Unofficial concept by Oscar Leung. Not affiliated with or endorsed by the Mercedes F1 team. Sales figures are sample data; no real payments.</span></p>
 <nav class="trail" aria-label="Breadcrumb"><ol role="list"><li><a href="../">Tools</a></li><li>Initiative 3: reserve before the race</li><li aria-current="page">Race-win drop</li></ol></nav>
-<main>
+<main class="fanv">
 <noscript><p style="padding:16px 0">This demo needs JavaScript to run.</p></noscript>
 <header class="head"><h1>A race win turns reservations into orders</h1><p class="lede">Fans pick a size before the race and pay nothing. If their driver wins, they have 72 hours to buy.</p></header>
 <div class="try demo" id="demo" role="region" aria-label="Demo controls"><span class="k">Try this</span><p id="demoNext" role="status"></p>
@@ -285,7 +296,7 @@ svg.chart{width:100%;height:200px;display:block}
 <nav class="tabs" aria-label="View"><button type="button" id="tFan" aria-pressed="true">What the fan sees</button><button type="button" id="tStaff" aria-pressed="false">What the store team sees</button></nav>
 <section id="fanP" class="fan" aria-label="What the fan sees">
   <div class="device"><div class="notch" aria-hidden="true"></div><div class="screen" id="phone"></div></div>
-  <div><ol class="flow" id="flow" role="list"></ol><p class="note">Sample data: reservations, stock and purchase rates are made up to show how it works.</p></div>
+  <div class="fl"><ol class="flow" id="flow" role="list"></ol><p class="note">Sample data: reservations, stock and purchase rates are made up to show how it works.</p></div>
 </section>
 <section id="staffP" aria-label="What the store team sees" hidden><div class="admin" id="panel"></div></section>
 </main>
@@ -393,10 +404,16 @@ function gallery(d,key){return `<div class="gwrap${key==='w'?' short':''}"><div 
  <div class="gnav"><button id="gPrev" aria-label="Previous image" disabled>${ico.prev}</button><button id="gNext" aria-label="Next image">${ico.next}</button></div></div>`}
 function thumb(d,qty){return `<div class="th">${teeSVG({id:'th'+d.id,side:'back',no:d.no,name:d.up,gp:race().back.toUpperCase(),label:'T-shirt'})}${qty?'<i>1</i>':''}</div>`}
 
+/* the menu and the bag open a small panel under the phone's top bar */
+let sheet='';
+function sheetHTML(d){if(!sheet)return '';
+  if(sheet==='menu')return `<div class="sheet"><div><button type="button" id="closeS">Race winner tee</button><a href="../basket/">Sold-out products and their matches</a><a href="${GAME}">Pole Pass</a></div></div>`;
+  const open_=S.won&&!S.claimed&&left().ms>0;
+  return `<div class="sheet"><div><p>${S.claimed?'Your order is placed, so the bag is empty.':open_?`<b>${esc(d.last)} ${d.no} race winner tee, ${S.size}</b><br>${usd(PRICE)}`:S.joined?`Size ${S.size} is reserved. You pay only if ${esc(d.last)} wins and you buy.`:'Your bag is empty. Reserve a size first.'}</p>${open_?`<button type="button" class="btn" id="${S.checkout?'closeS':'claim'}">${S.checkout?'Back to checkout':'Go to checkout'}</button>`:''}</div></div>`}
 function renderFan(){
   const d=drv(S.driver),P=$('phone'),held=myPlace()<=STOCK[S.size];
   const same=soFar();
-  let h=`<div class="sbar" aria-hidden="true"></div><div class="snav"><span class="ico" aria-hidden="true">${ico.menu}</span><b>TEAM STORE</b><span class="ico" aria-hidden="true">${ico.bag}${S.checkout&&!S.claimed?'<i>1</i>':''}</span></div>`;
+  let h=`<div class="sbar" aria-hidden="true"></div><div class="snav"><button type="button" class="ico" id="menuB" aria-label="Menu" aria-expanded="${sheet==='menu'}">${ico.menu}</button><b>TEAM STORE</b><button type="button" class="ico" id="bagB" aria-label="Bag" aria-expanded="${sheet==='bag'}">${ico.bag}${S.checkout&&!S.claimed?'<i>1</i>':''}</button></div>${sheetHTML(d)}`;
   if(S.won&&!S.pushSeen&&!S.claimed)h+=`<button class="push" id="push" aria-label="Open the alert"><span class="ap">STORE</span><span><b>Team store</b><small>now</small><p>${esc(d.last)} won in ${race().c}. ${held?`Your ${S.size} race winner tee is held until ${dshort(S.wonAt+HOLD_H*3600e3)}.`:`You can order your ${S.size} until ${dshort(S.wonAt+HOLD_H*3600e3)}. It ships by ${run2Day()} at the latest.`}</p></span></button>`;
   let body='';
   if(!S.joined){
@@ -405,20 +422,18 @@ function renderFan(){
       <div class="crumb">Race winner collection</div>
       <div class="ptitle"><h2>${race().c} 2027 race winner tee</h2><p>${esc(d.name)} · No. ${d.no}</p></div>
       <div class="price num">${usd(PRICE)}</div>
-      <p class="lead">On sale only if ${esc(d.last)} wins the ${race().gp} on ${race().day}. Reserve your size now and pay only if you buy in the 72 hours after the race.</p>
-      <div><div class="row2" style="margin-bottom:6px"><span class="lbl">Driver</span></div><div class="opts">${DRIVERS.map(x=>`<button type="button" class="opt" data-d="${x.id}" aria-pressed="${x.id===S.driver}">${x.last} <span>${x.no}</span></button>`).join('')}</div></div>
-      <div><div class="row2" style="margin-bottom:6px"><span class="lbl">Size</span><button type="button" class="link" id="guideB" aria-expanded="${S.guide}">Size guide</button></div>
-      <div class="sizes">${SIZES.map(s=>`<button type="button" class="sz" data-s="${s}" aria-pressed="${s===S.size}">${s}</button>`).join('')}</div>
+      <div><div class="row2" style="margin-bottom:6px"><span class="lbl">Size ${S.size}</span><button type="button" class="link" id="guideB" aria-expanded="${S.guide}">Size guide</button></div>
       ${S.guide?`<table class="guide" style="margin-top:8px"><tr><th>Chest width, cm</th>${SIZES.map(s=>`<th>${s}</th>`).join('')}</tr><tr><td>Laid flat</td>${SIZES.map(s=>`<td>${CHEST[s]}</td>`).join('')}</tr></table>`:''}
       <p class="note" style="margin-top:8px">${fmt(same)} people have reserved ${S.size} for ${esc(d.last)} so far. The first run has ${fmt(STOCK[S.size])} in ${S.size}.${same>=STOCK[S.size]?' If you reserve now, you get an unclaimed shirt or one from a second run, with the latest shipping date shown before you pay.':''}</p></div>
+      <div><div class="row2" style="margin-bottom:6px"><span class="lbl">Driver</span></div><div class="opts">${DRIVERS.map(x=>`<button type="button" class="opt" data-d="${x.id}" aria-pressed="${x.id===S.driver}">${x.last} <span>${x.no}</span></button>`).join('')}</div></div>
+      <p class="lead">On sale only if ${esc(d.last)} wins the ${race().gp} on ${race().day}. Reserve your size now and pay only if you buy in the 72 hours after the race.</p>
       <div class="two"><label class="field"><span>First name</span><input id="fName" autocomplete="given-name" maxlength="40" value="${esc(S.name)}"></label>
       <label class="field"><span>Ship to</span><select id="fRegion">${REGIONS.map(r=>`<option${r===S.region?' selected':''}>${r}</option>`).join('')}</select></label></div>
       <label class="field"><span>Email</span><input id="fEmail" type="email" autocomplete="email" maxlength="80" placeholder="you@example.com" value="${esc(S.email)}"></label>
       <label class="check"><input type="checkbox" id="fPush"${S.push?' checked':''}> Also send an app notification if he wins</label>
       <label class="check"><input type="checkbox" id="fNews"${S.news?' checked':''}> Email me other team store news</label>
       <p class="err" id="err" hidden></p>
-      <button class="btn" type="submit">Reserve size ${S.size}</button>
-      <p class="note" style="text-align:center">No payment now. Cancel any time.</p>
+      <div class="pin"><div role="group" aria-label="Size"><div class="sizes">${SIZES.map(s=>`<button type="button" class="sz" data-s="${s}" aria-pressed="${s===S.size}">${s}</button>`).join('')}</div></div><button class="btn" type="submit">Reserve size ${S.size} · pay nothing now</button></div>
     </form>
     <div class="acc">
       <details><summary>Details</summary><div class="in"><p>220 gsm cotton jersey, regular fit.</p><p>Front: ${d.up} ${d.no}, race winner, ${race().print} 2027.</p><p>Back: ${d.up} ${d.no}, ${race().back}, P1.</p></div></details>
@@ -441,7 +456,7 @@ function renderFan(){
       <div class="ptitle"><h2>${race().c} 2027 race winner tee</h2><p>${esc(d.name)} · No. ${d.no}</p></div>
       <div class="price num">${usd(PRICE)}</div>
       <div class="row2"><span class="lbl">Size ${S.size}</span><span class="tag ${open?'':'grey'}"><span class="dot"></span>${open&&held?'Held for you':open?'On the waiting list':'Released'}</span></div>
-      <button class="btn" id="claim"${open?'':' disabled'}>${open&&held?'Buy now':open?'Order now':'Hold ended'}</button>
+      <div class="pin2"><button class="btn" id="claim"${open?'':' disabled'}>${open&&held?'Buy now':open?'Order now':'Hold ended'}</button></div>
       <p class="note">${open?(held?`Hold ends ${dshort(S.wonAt+HOLD_H*3600e3)}. After that, unclaimed shirts go to fans on the waiting list, then on general sale.`:`Order by ${dshort(S.wonAt+HOLD_H*3600e3)}. You get a shirt that another fan did not claim, or one from a second run, shipped by ${run2Day()} at the latest.`):'Unclaimed shirts have gone to waiting fans. Any left are on general sale.'}</p>
     </div>
     <div class="acc"><details><summary>Details</summary><div class="in"><p>220 gsm cotton jersey, regular fit. ${held?`First run: ships within ${SHIP_WD} working days of your order.`:`Ships by ${run2Day()} at the latest, from the first run if a shirt is left unclaimed, otherwise from a second run.`}</p></div></details></div>`;
@@ -601,7 +616,7 @@ function drawChart(pts,hrs,heldTot,bought){const sv=$('chart');if(!sv)return;con
   sv.innerHTML=g+`<path d="${line}" fill="none" stroke="var(--line2)" stroke-width="1.5" stroke-dasharray="3 3"/><path id="cl" d="${solid}" fill="none" stroke="var(--teal)" stroke-width="2"/><circle cx="${x(hrs)}" cy="${y(cy)}" r="4" fill="var(--ink)"/><text x="${lab?x(hrs)-8:x(hrs)+8}" y="${Math.max(y(cy)-8,pt+10)}" text-anchor="${lab?'end':'start'}" font-size="12" font-weight="600" fill="var(--ink)">${fmt(bought)} bought</text>`;
   if(!chartDrawn){const p=$('cl');if(p&&p.getTotalLength){p.style.setProperty('--len',p.getTotalLength());p.classList.add('draw')}chartDrawn=true}}
 
-function show(v){S.view=v;renderStrip();$('fanP').hidden=v!=='fan';$('staffP').hidden=v!=='staff';
+function show(v){S.view=v;renderStrip();$('fanP').hidden=v!=='fan';document.querySelector('main').classList.toggle('fanv',v==='fan');$('staffP').hidden=v!=='staff';
   $('tFan').setAttribute('aria-pressed',v==='fan');$('tStaff').setAttribute('aria-pressed',v==='staff');
   if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(v==='staff')renderStaff()}
 let stage='';
@@ -611,7 +626,7 @@ function showPhone(){const dv=document.querySelector('.device'),bar=$('demo'),r=
   const how=calm.matches?'auto':'smooth';
   /* where the strip does not stay in the window (phones, very short windows), put it at the top with the phone under it */
   if(getComputedStyle(bar).position!=='sticky'){const t=bar.getBoundingClientRect().top;if(Math.abs(t-8)>40)scrollBy({top:t-8,behavior:innerWidth<600?'auto':how});return}
-  const floor=bar.offsetHeight;if(r.top<floor+8||r.bottom>innerHeight+4)scrollBy({top:r.top-floor-24,behavior:how})}
+  const floor=innerWidth>=860?0:bar.offsetHeight;if(r.top<floor-2||r.bottom>innerHeight+4)scrollBy({top:r.top-floor-12,behavior:how})}
 function render(fromDemo){
   /* the phone is redrawn, so remember which of its buttons had the keyboard focus and give it back */
   const a=document.activeElement,inPhone=a&&a.closest&&a.closest('#phone');
@@ -633,10 +648,13 @@ function place(){const err=$('err2'),no=x=>{err.textContent=x;err.hidden=false;e
   if(!S.name.trim()||!S.addr.trim()||!S.city.trim()||!S.post.trim())return no('Enter your name, address, city and postcode.');
   if(left().ms<=0)return no('The 72-hour hold has ended.');
   S.claimed=true;S.checkout=false;S.orderAt=now();return true}
-const act={end(){S.sH=HOLD_H},buy(){if(!S.checkout){act.claim();return true}return place()},guideB(){S.guide=!S.guide},win(){standIn();S.joined=true;S.won=true;S.wonAt=Date.now();S.skip=0;if(S.lost)S.rd=1;S.lost=false;S.pushSeen=false;S.sH=null},lose(){standIn();S.joined=true;S.lost=true;S.rd=1},
+const act={menuB(){sheet=sheet==='menu'?'':'menu'},bagB(){sheet=sheet==='bag'?'':'bag'},closeS(){sheet=''},end(){S.sH=HOLD_H},buy(){if(!S.checkout){act.claim();return true}return place()},guideB(){S.guide=!S.guide},win(){standIn();S.joined=true;S.won=true;S.wonAt=Date.now();S.skip=0;if(S.lost)S.rd=1;S.lost=false;S.pushSeen=false;S.sH=null},lose(){standIn();S.joined=true;S.lost=true;S.rd=1},
   push(){S.pushSeen=true},claim(){S.checkout=true;S.pushSeen=true},back(){S.checkout=false},edit(){S.joined=false},leave(){S.joined=false;S.lost=false},
   skip(){S.skip+=S.claimed?left().ms+1000:24*3600e3;S.pushSeen=true;if(left().ms<=0)S.checkout=false},reset(){const v=S.view;S=fresh();S.view=v}};
-function click(e){const b=e.target.closest('button');if(!b||b.disabled)return;
+function click(e){const b=e.target.closest('button');
+  /* a press on the picture turns the shirt round */
+  if(!b&&e.target.closest('#gal')){const n=$('gNext');(n.disabled?$('gPrev'):n).click();return}
+  if(!b||b.disabled)return;if(b.id!=='menuB'&&b.id!=='bagB')sheet='';
   if(b.dataset.d){S.driver=b.dataset.d;S.sWin=S.driver;render();return}
   if(b.dataset.s){S.size=b.dataset.s;render();return}
   if(b.id==='gPrev'||b.id==='gNext'){const g=$('gal');g.scrollBy({left:(b.id==='gNext'?1:-1)*g.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}

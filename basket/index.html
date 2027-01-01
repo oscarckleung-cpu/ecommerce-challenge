@@ -12,7 +12,7 @@
 /* Colours: plain light values first, then light and dark where the browser supports light-dark() */
 :root{--bg:#fff;--quiet:#f3f3f3;--ink:#0a0a0a;--soft:#6b6b6b;--rule:#e3e3e3;--silver:#c3c8cf;--teal:#0e9e92;--tealt:#0b7168;--mid:#8e939a;--press:#2a2a2a}
 @supports (color:light-dark(#000,#fff)){
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--quiet:light-dark(#f3f3f3,#161616);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e3e3e3,#2a2a2a);--silver:light-dark(#c3c8cf,#5d636b);--teal:light-dark(#0e9e92,#25d0bf);--tealt:light-dark(#0b7168,#25d0bf);--mid:light-dark(#8e939a,#6c727a);--press:light-dark(#2a2a2a,#d9d9d9)}
+:root{color-scheme:light;--bg:light-dark(#fff,#0b0b0b);--quiet:light-dark(#f3f3f3,#161616);--ink:light-dark(#0a0a0a,#f2f2f2);--soft:light-dark(#6b6b6b,#9a9a9a);--rule:light-dark(#e3e3e3,#2a2a2a);--silver:light-dark(#c3c8cf,#5d636b);--teal:light-dark(#0e9e92,#25d0bf);--tealt:light-dark(#0b7168,#25d0bf);--mid:light-dark(#8e939a,#6c727a);--press:light-dark(#2a2a2a,#d9d9d9)}
 }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -61,7 +61,10 @@ main select:hover,main input:hover{border-color:var(--ink)}
 .seg button{flex:1;border:0;border-radius:0}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 /* the phone always keeps the store's light colours: it is a picture of a shop page */
-.device{color-scheme:light;border:10px solid #0a0a0a;border-radius:48px;background:#0a0a0a;max-width:392px;position:relative;color:#0a0a0a}
+.device{color-scheme:light;border:10px solid #0a0a0a;border-radius:48px;background:#0a0a0a;max-width:392px;position:relative;color:#0a0a0a;box-shadow:0 18px 40px -14px rgba(0,0,0,.45)}
+/* with the plan, the sold-out product is one short row, so the match is in view at once */
+.sold.s{grid-template-columns:64px minmax(0,1fr);padding:10px 16px}.sold.s .szs,.sold.s .pr,.sold.s .mail{display:none}.sold.s .flag{margin-bottom:5px}.sold.s .lk{font:600 13px Inter,system-ui,sans-serif;min-height:30px;padding:0;border:0;text-decoration:underline;text-underline-offset:3px}.sold:not(.s) .lk{display:none}
+.device button.bag{border:0;min-height:44px;width:44px;padding:0;margin:-12px -12px -12px 0;display:grid;place-items:center;color:inherit}.device button.bag b{right:3px;bottom:3px}.tb i{width:32px}
 .screen{background:#0a0a0a;border-radius:38px;overflow:hidden}
 .tb,.sold,.blk,.now{background:#fff}
 .notch{position:absolute;top:8px;left:50%;width:96px;height:26px;margin-left:-48px;border-radius:14px;background:#0a0a0a}
@@ -77,6 +80,7 @@ main select:hover,main input:hover{border-color:var(--ink)}
 .sold{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 14px;padding:14px 16px}
 .sold .ph{filter:grayscale(1);opacity:.62;grid-row:1/span 2;align-self:start}
 .flag{display:inline-block;font:600 12px/1 Inter,system-ui,sans-serif;background:#ececec;color:#55585c;padding:5px 8px;border-radius:2px;margin-bottom:7px}
+main .col .head{padding:0 0 14px}main .col .head h1{font-size:clamp(24px,2.6vw,34px)}main .col .try{margin-bottom:22px}
 .pr{font-size:14px;font-variant-numeric:tabular-nums}
 .pr s{color:#6b6b6b;margin-left:5px}
 .szs{list-style:none;display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0;padding:0}
@@ -141,7 +145,7 @@ main .list button[aria-pressed=true]{background:var(--quiet);box-shadow:inset 3p
 .how li{margin-bottom:6px}
 .how li::marker{color:var(--mid)}
 @media(max-width:1000px){.demo{gap:0 28px}main .list button{grid-template-columns:48px minmax(0,1fr) 12px}.list .m{grid-column:2}.th{grid-row:1/span 2}.list .ic{grid-column:3;grid-row:1/span 2}}
-@media(max-width:859px){.demo{grid-template-columns:minmax(0,1fr);gap:32px 0}.seg,.device,.after{margin-left:auto;margin-right:auto;width:100%}}
+@media(max-width:859px){.demo{display:flex;flex-direction:column;align-items:stretch}.demo>.col:last-child{display:contents}main .col .head{order:-2}main .col .try{order:-1}.after{margin-bottom:28px}.seg,.device,.after{margin-left:auto;margin-right:auto;width:100%}}
 @media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.ctl{grid-template-columns:minmax(0,1fr)}.device{border-width:6px;border-radius:40px}.screen{border-radius:34px}.mt{grid-template-columns:104px minmax(0,1fr);gap:0 12px}.mt .szs{gap:4px}.device .szs button{min-width:34px;padding:0 4px}.gw{gap:8px}}
 @media(max-width:405px){nav.sitenav a.brand{white-space:normal}nav.sitenav a.brand small{white-space:nowrap;margin-left:0}}
@@ -175,23 +179,22 @@ main .list button[aria-pressed=true]{background:var(--quiet);box-shadow:inset 3p
 <li aria-current="page">Basket builder</li>
 </ol></nav>
 
-<header class="head">
-<h1>For 87 of 130 <span class="nw">sold-out</span> products, a close match was in stock</h1>
-<p class="lede">When every size is gone, show the closest product that is in stock, then what goes with it.</p>
-</header>
-
-<div class="try"><span class="k">Try this</span><p id="tryT" role="status">Every size of this product is sold out, and today the page offers only an email alert.</p><div class="do"><button type="button" id="go">Show the plan</button></div></div>
-
 <section aria-labelledby="demo-h">
 <h2 id="demo-h" class="vh">Try it</h2>
 <div class="demo">
 <div class="col" id="phone" tabindex="-1" aria-label="The fan's phone">
-<div class="seg" role="group" aria-label="What the page shows"><button type="button" id="v0" aria-pressed="true">Today</button><button type="button" id="v1" aria-pressed="false">With the plan</button></div>
+<div class="seg" role="group" aria-label="What the page shows"><button type="button" id="v0" aria-pressed="false">Today</button><button type="button" id="v1" aria-pressed="true">With the plan</button></div>
 <div class="device"><div class="screen" id="screen"></div><span class="notch"></span></div>
 <dl class="after"><div><dt>This visit today</dt><dd>Email alert, $0.00</dd></div><div><dt>With the plan</dt><dd id="a-now"></dd></div></dl>
 <p class="vh" id="say" role="status" aria-live="polite"></p>
 </div>
 <div class="col">
+<header class="head">
+<h1>For 87 of 130 <span class="nw">sold-out</span> products, a close match was in stock</h1>
+<p class="lede">When every size is gone, show the closest product that is in stock, then what goes with it.</p>
+</header>
+
+<div class="try"><span class="k">Try this</span><p id="tryT" role="status"></p><div class="do"><button type="button" id="go">Add all three</button><button type="button" class="alt" id="back">See the page today</button></div></div>
 <h2>Choose a sold-out product</h2>
 <p class="sub">All 130 products from the 2026 season that the US store had sold out in every size.</p>
 <form class="ctl" id="ctl" role="search" aria-label="Filter the product list" autocomplete="off">
@@ -255,7 +258,7 @@ R.forEach(function(r){r.f=plain(P[r.h].t)});
 $('f-all').textContent=R.length;$('f-match').textContent=R.filter(function(r){return r.m.length}).length;
 $('f-free').textContent=R.filter(function(r){return r.m.length&&P[r.m[0]].p+r.g.slice(0,2).reduce(function(a,h){return a+P[h].p},0)>=FREE}).length;
 
-var S={r:null,plan:false,size:'',bag:[]};
+var S={r:null,plan:true,size:'',bag:[]};
 function find(h){for(var i=0;i<R.length;i++)if(R[i].h===h)return R[i];return null}
 function inStock(p){var o=[];p.z.forEach(function(z,i){if(p.a.charAt(i)==='1')o.push(z)});return o}
 function pic(h,w){var p=P[h];return'<div class="ph"><img src="'+esc(p.im)+'&amp;width='+w+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="'+esc(p.t)+'"></div>'}
@@ -263,12 +266,12 @@ function price(p){return'<p class="pr">'+usd(p.p)+(p.w?' <s><span class="vh">reg
 function total(){return S.bag.reduce(function(a,h){return a+P[h].p},0)}
 function has(h){return S.bag.indexOf(h)>=0}
 function pick(r){S.r=r;S.bag=[];var m=r.m[0]&&inStock(P[r.m[0]]);S.size=m?(m.length===1?m[0]:m.indexOf('M')>=0?'M':m[0]):''}
-var BAG='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 6.5h13v11h-13zM7 6.5V5a3 3 0 0 1 6 0v1.5"/></svg>',MENU='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16"/></svg>';
+var BAG='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 6.5h13v11h-13zM7 6.5V5a3 3 0 0 1 6 0v1.5"/></svg>';
 function phone(){
   var r=S.r,p=P[r.h],m=r.m[0],q=m&&P[m],t=total(),n=S.plan?S.bag.length:0,h='';
-  h+='<div class="tb">'+MENU+'<span>TEAM STORE</span><span class="bag">'+BAG+(n?'<b aria-hidden="true">'+n+'</b>':'')+'<span class="vh">Bag: '+n+(n===1?' item':' items')+'</span></span></div>';
-  h+='<div class="sold">'+pic(r.h,240)+'<div><span class="flag">Sold out in every size</span><h3>'+esc(p.t)+'</h3>'+price(p)+
-     '<ul class="szs" role="list">'+p.z.map(function(z){return'<li class="x">'+esc(z)+'<span class="vh"> sold out</span></li>'}).join('')+'</ul></div>'+
+  h+='<div class="tb"><i></i><span>TEAM STORE</span><button type="button" class="bag" data-x="bag">'+BAG+(n?'<b aria-hidden="true">'+n+'</b>':'')+'<span class="vh">Bag: '+n+(n===1?' item':' items')+'</span></button></div>';
+  h+='<div class="sold'+(S.plan?' s':'')+'">'+pic(r.h,240)+'<div><span class="flag">Sold out in every size</span><h3>'+esc(p.t)+'</h3>'+price(p)+
+     '<ul class="szs" role="list">'+p.z.map(function(z){return'<li class="x">'+esc(z)+'<span class="vh"> sold out</span></li>'}).join('')+'</ul><button type="button" class="lk" data-x="mail">Email me when it’s back</button></div>'+
      '<div class="mail"><button type="button" class="wide" data-x="mail">Email me when it’s back in stock</button></div></div>';
   if(!S.plan){h+='<p class="now">This is where the visit ends today: the next step on the sold-out pages I opened was the email alert.</p>';$('screen').innerHTML=h;after();return}
   if(q){h+='<div class="blk"><h4>In stock now: the closest match</h4><div class="mt">'+pic(m,400)+'<div><h3>'+esc(q.t)+'</h3>'+price(q)+
@@ -280,8 +283,11 @@ function phone(){
 }
 function after(){var t=total(),n=S.bag.length;$('a-now').textContent=n?n+(n===1?' item, ':' items, ')+usd(t):'Nothing in the bag yet';
   $('v0').setAttribute('aria-pressed',!S.plan);$('v1').setAttribute('aria-pressed',S.plan);
-  var m=S.r.m[0],w=!S.plan?'Every size of this product is sold out, and today the page offers only an email alert.':m?'Now the page also shows the closest match in stock and what goes with it. <b>Add items to the bag</b>, or <b>choose another product</b>.':'No close match was in stock, so the page shows other items for the same fan. <b>Add them to the bag</b>, or <b>choose another product</b>.';
-  if($('tryT').innerHTML!==w)$('tryT').innerHTML=w;$('go').textContent=S.plan?'Back to today':'Show the plan';$('go').className=S.plan?'alt':''}
+  var m=S.r.m[0],all=three(),done=all.every(has),w=!S.plan?'Today, the page for a sold-out product offers only an email alert, and the visit ends.':n?'<b>'+n+(n===1?' item, ':' items, ')+usd(t)+'.</b> '+(t>=FREE?'Free US delivery reached. ':usd(FREE-t)+' to go for free US delivery. ')+'Or <b>choose another product</b> below.':m?'This product is sold out. The phone shows the closest match in stock, and what goes with it.':'This product is sold out and has no close match, so the phone shows other items for the same fan.';
+  if($('tryT').innerHTML!==w)$('tryT').innerHTML=w;
+  $('go').textContent=!S.plan?'Show the plan':done?'Empty the bag':all.length===3?'Add all three':'Add all '+all.length;$('go').className=S.plan&&done?'alt':'';$('back').hidden=!S.plan}
+/* the match and the first two extras, as on the deck's page */
+function three(){return(S.r.m[0]?[S.r.m[0]]:[]).concat(S.r.g.slice(0,S.r.m[0]?2:3))}
 var calm=matchMedia('(prefers-reduced-motion:reduce)');
 /* bring the phone to the top of the window when the part that changed is not all in view */
 function view(){var c=$('phone').getBoundingClientRect(),b=$('screen').querySelector('.blk .mt,.blk'),e=b?b.getBoundingClientRect():c;
@@ -304,10 +310,12 @@ rows.addEventListener('click',function(e){var b=e.target.closest('button[data-h]
 $('screen').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var sel;
   if(b.dataset.z){S.size=b.dataset.z;sel='[data-z="'+b.dataset.z+'"]'}
   else if(b.dataset.b){var h=b.dataset.b,i=S.bag.indexOf(h);if(i<0)S.bag.push(h);else S.bag.splice(i,1);sel='[data-b="'+h+'"]';$('say').textContent='Bag: '+S.bag.length+(S.bag.length===1?' item, ':' items, ')+usd(total())+(total()>=FREE?', free US delivery reached':'')}
-  else{$('say').textContent='Sample page: no email is sent.';b.textContent='Sample page: no email is sent';return}
+  else if(b.dataset.x==='bag'){var f=$('screen').querySelector('.free');if(f)f.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});return}
+  else{$('say').textContent='Sample page: no email is sent.';b.textContent='Alert set (sample, no email sent)';return}
   phone();var n=$('screen').querySelector(sel);if(n)n.focus({preventScroll:true})});
 $('v0').addEventListener('click',function(){plan(false)});$('v1').addEventListener('click',function(){plan(true)});
-$('go').addEventListener('click',function(){plan(!S.plan)});
+$('go').addEventListener('click',function(){if(!S.plan){plan(true);return}var a=three();S.bag=a.every(has)?[]:S.bag.concat(a.filter(function(h){return!has(h)}));phone();view()});
+$('back').addEventListener('click',function(){plan(false);$('go').focus({preventScroll:true})});
 $('more').addEventListener('click',function(){var n=shown;draw(true);var b=rows.querySelectorAll('button')[n];if(b)b.focus({preventScroll:true})});
 $('q').addEventListener('input',function(){draw()});$('flt').addEventListener('change',function(){draw()});$('ctl').addEventListener('submit',function(e){e.preventDefault()});
 /* a photo that does not load is hidden, so the grey frame shows and not a broken picture */
