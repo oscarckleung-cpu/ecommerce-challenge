@@ -78,8 +78,7 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 .bys li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:2px 12px;align-items:center;padding:5px 0;border-bottom:1px solid var(--rule)}
 .bys li>b{font-weight:600}
 .bys .r{display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums;line-height:1.2}
-.bys .r span{white-space:nowrap}.bys .r i{height:13px;background:var(--mid);width:calc((100% - 118px)*var(--w))}.bys .r.k i{background:var(--teal)}
-.lg{list-style:none;display:flex;gap:6px 20px;flex-wrap:wrap;padding:0;margin:0;font-size:14px}.lg li{display:flex;align-items:center;gap:7px}.lg i{width:12px;height:12px;background:var(--mid)}.lg .k{background:var(--teal)}
+.bys .r span{white-space:nowrap}.bys .r .n{flex:none;width:22px;font-weight:600}.bys .r i{height:13px;background:var(--mid);width:calc((100% - 150px)*var(--w))}.bys .r.k i{background:var(--teal)}
 
 /* controls */
 .ctl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.6fr) minmax(0,1.6fr) minmax(0,1.4fr) auto;gap:12px 14px;align-items:end;padding:6px 0 16px}
@@ -89,18 +88,12 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 @media(max-width:520px){.ctl .f:nth-child(4){grid-column:1/-1}}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 28px;padding:12px 0;border-top:1px solid var(--rule)}
 .count{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
-.legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--soft)}
-.legend li{display:flex;align-items:center;gap:6px}
 
-/* size chips: filled is in stock, hollow with a strike is sold out, teal outline is in stock in the UK and sold out in the US */
-.c{display:flex;flex:none;min-width:36px;height:28px;border:1px solid var(--ink);border-radius:2px;font:600 13px/1 Inter,system-ui,sans-serif;color:var(--ink)}
-.c>span{flex:1;display:flex;align-items:center;justify-content:center;padding:0 5px;border-radius:1px;white-space:nowrap}
-.c.in{background:var(--ink);color:var(--bg)}
-.c.out{border-color:var(--mid);color:var(--soft)}
-.c.out>span{text-decoration:line-through;text-decoration-thickness:1.5px}
-.c.cv{border:2px solid var(--teal);padding:1px;background:none}
-.c.cv>span{padding:0 3px}
-.c.cv.in>span{background:var(--ink)}
+/* size chips, grouped under plain words so no legend is needed */
+.c{display:flex;flex:none;align-items:center;justify-content:center;min-width:44px;height:34px;padding:0 9px;border:1px solid transparent;border-radius:2px;font:600 15px/1 Inter,system-ui,sans-serif;white-space:nowrap}
+.g-cover .c{background:#0b7a71;color:#fff}
+.g-bothout .c{background:var(--rule);color:#565656}
+.g-bothin .c,.g-usonly .c{background:var(--bg);border-color:var(--ink);color:var(--ink)}
 
 /* product list */
 .list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
@@ -118,18 +111,16 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 .pr .p{display:inline-block;margin-right:16px;white-space:nowrap}
 .pr b{font-weight:600}
 .pr s{color:var(--soft);margin-left:3px}
-.cov i{display:inline-block;width:10px;height:10px;background:var(--teal);margin-right:7px}
-.info .cov{display:flex;align-items:center;margin-top:6px}
-.cov i{flex:none}
 .sz{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px}
-.szr{grid-column:1;display:flex;align-items:center;gap:8px;min-height:44px}
-.szr .lab{flex:none;width:22px;font-size:13px;font-weight:600}
-.szr ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
-.lk{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:column;margin:0}
+.grps{grid-column:1;display:grid;gap:12px}
+.szg p{margin:0 0 5px;font-size:14px;line-height:1.35;color:var(--soft)}
+.szg p b{font-weight:600;color:var(--ink)}
+.g-cover p b{color:#0b7a71}
+.szg ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.lk{grid-column:2;grid-row:1;display:flex;flex-direction:column;margin:0}
 .lk a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;white-space:nowrap}
 @media(max-width:1000px){
 .row{grid-template-columns:64px minmax(0,1fr) 400px}
-.c{min-width:34px}
 }
 @media(max-width:759px){
 .row{grid-template-columns:64px minmax(0,1fr)}
@@ -137,8 +128,7 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 }
 @media(max-width:520px){
 .sz{grid-template-columns:minmax(0,1fr)}
-.szr{min-height:36px}
-.lk{grid-column:1;grid-row:auto;flex-direction:row;gap:28px}
+.lk{grid-column:1;grid-row:auto;flex-direction:row;gap:28px;margin-top:4px}
 }
 .empty{padding:28px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
 .empty p{margin:0 0 14px}
@@ -214,16 +204,16 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 
 <section id="list" aria-labelledby="list-h">
 <h2 id="list-h" tabindex="-1">Check it product by product</h2>
-<p class="sub">Each product shows the same sizes twice: a UK row and a US row.</p>
+<p class="sub">Each product’s sizes are grouped by where a fan could buy them that day.</p>
 <form class="ctl" id="ctl" role="search" aria-label="Filter the product list" autocomplete="off">
 <div class="f s"><label for="q">Search by product name</label><input type="search" id="q" name="q" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
 <div class="f"><label for="range">Range</label><select id="range" name="range"><option value="">All</option></select></div>
 <div class="f"><label for="status">Status</label><select id="status" name="status">
 <option value="">All products</option>
-<option value="cover">Has sizes the UK could cover</option>
-<option value="bothout">Has sizes sold out in both</option>
-<option value="bothin">Has sizes in stock in both</option>
-<option value="usonly">Has sizes in stock in the US only</option>
+<option value="cover">Sold out in the US, in stock in the UK</option>
+<option value="bothout">Sold out in both</option>
+<option value="bothin">In stock in both</option>
+<option value="usonly">Only the US has it</option>
 <option value="usfull">Fully in stock in the US</option>
 </select></div>
 <div class="f"><label for="sort">Sort by</label><select id="sort" name="sort">
@@ -235,11 +225,6 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 </form>
 <div class="bar">
 <p class="count" id="count" role="status" aria-live="polite">181 products</p>
-<ul class="legend" role="list" aria-label="How to read the size chips">
-<li><span class="c in" aria-hidden="true"><span>M</span></span>In stock</li>
-<li><span class="c out" aria-hidden="true"><span>M</span></span>Sold out</li>
-<li><span class="c in cv" aria-hidden="true"><span>M</span></span><span class="c out cv" aria-hidden="true"><span>M</span></span>Teal outline: in stock in the UK, sold out in the US</li>
-</ul>
 </div>
 <ul class="list" id="rows" role="list"></ul>
 <div class="empty" id="empty" hidden>
@@ -254,7 +239,6 @@ main button.blkb{display:grid;grid-template-columns:270px minmax(0,1fr) 12px;gap
 
 <div class="folds">
 <details class="fold" id="bysize"><summary><h2>Which sizes were sold out</h2><span class="d">The share of products sold out in each letter size, UK and US.</span></summary><div class="in">
-<ul class="lg" role="list"><li><i></i>US store</li><li><i class="k"></i>UK store</li></ul>
 <ul class="bys" id="bys" role="list"></ul>
 <p class="note">Clothing sold in letter sizes only. Sold out can mean strong demand or a small order. The <a href="../forecast/">demand forecast</a> looks at which sizes each region is likely to need.</p>
 </div></details>
@@ -360,7 +344,7 @@ GROUPS.forEach(function(k){setText($('n-'+k),tot[k]);$('bar-'+k).style.setProper
 $('bys').innerHTML=['XS','S','M','L','XL','2XL','3XL'].map(function(z){
   var n=0,u=0,s=0;
   P.forEach(function(p){var i=p.z.indexOf(z);if(i<0)return;n++;if(p.uk.charAt(i)!=='1')u++;if(p.us.charAt(i)!=='1')s++});
-  function row(c,l,v){return '<div class="r'+c+'"><span class="vh">'+l+' </span><i style="--w:'+v/n+'"></i><span>'+Math.round(v/n*100)+'% ('+v+' of '+n+')</span></div>'}
+  function row(c,l,v){return '<div class="r'+c+'"><span class="n">'+l+'</span><i style="--w:'+v/n+'"></i><span>'+Math.round(v/n*100)+'% ('+v+' of '+n+')</span></div>'}
   return '<li><b>'+z+'</b><div>'+row('','US',s)+row(' k','UK',u)+'</div></li>'}).join('');
 setText($('n-usout'),tot.cover+tot.bothout);
 setText($('n-usin'),tot.bothin+tot.usonly);
@@ -395,29 +379,26 @@ function money(v,sym){return sym+(Math.round(v*100)%100?v.toFixed(2):String(Math
 function price(label,v,was,sym){
   return'<span class="p">'+label+' <b>'+money(v,sym)+'</b>'+(was>v?' <s><span class="vh">regular price </span>'+money(was,sym)+'</s>':'')+'</span> ';
 }
-function chips(p,store){
-  var bits=store==='uk'?p.uk:p.us,h='',i,on,cv;
-  for(i=0;i<p.z.length;i++){
-    on=bits.charAt(i)==='1';cv=p.st[i]==='cover';
-    h+='<li class="c '+(on?'in':'out')+(cv?' cv':'')+'"><span>'+esc(SIZE[p.z[i]]||p.z[i])+'<span class="vh">'+(on?' in stock':' sold out')+(cv&&store==='us'?', in stock in the UK':'')+'</span></span></li>';
-  }
-  return h;
+var WORDS={cover:'<b>Sold out in the US, in stock in the UK</b>',bothout:'Sold out in both',bothin:'In stock in both',usonly:'In stock in the US, sold out in the UK'};
+function groups(p){
+  return GROUPS.map(function(k){
+    var z=p.z.filter(function(x,i){return p.st[i]===k});
+    return z.length?'<div class="szg g-'+k+'"><p>'+WORDS[k]+'</p><ul role="list">'+z.map(function(x){return'<li class="c">'+esc(SIZE[x]||x)+'</li>'}).join('')+'</ul></div>':'';
+  }).join('');
 }
 function link(base,p,label,t){
   return'<a href="'+base+p.h+'" target="_blank" rel="noopener">'+label+'<span class="vh">: '+t+' (opens in a new tab)</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>';
 }
 function rowHTML(p){
-  var t=esc(p.t),c=p.n.cover;
+  var t=esc(p.t);
   return'<li class="row" data-h="'+p.h+'">'+
     '<div class="th"><img src="'+esc(p.im)+'&amp;width=160" width="64" height="80" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="'+t+'"></div>'+
     '<div class="info"><h3>'+t.replace(/\S+-\S+/g,'<span>$&</span>')+'</h3>'+
     (p.r?'<p class="meta">'+esc(p.r)+'</p>':'')+
     '<p class="pr">'+price('UK',p.g,p.gw,'£')+price('US',p.usd,p.dw,'$')+'</p>'+
-    (c?'<p class="cov"><i aria-hidden="true"></i>The UK could cover '+c+(c===1?' size':' sizes')+'</p>':'')+
     '</div>'+
     '<div class="sz">'+
-    '<div class="szr"><span class="lab">UK</span><ul role="list">'+chips(p,'uk')+'</ul></div>'+
-    '<div class="szr"><span class="lab">US</span><ul role="list">'+chips(p,'us')+'</ul></div>'+
+    '<div class="grps">'+groups(p)+'</div>'+
     '<p class="lk">'+link(UK,p,'UK page',t)+link(US,p,'US page',t)+'</p>'+
     '</div></li>';
 }
